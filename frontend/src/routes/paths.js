@@ -2,8 +2,17 @@
 // (users, vendors, products).
 export const PATHS = {
   home: '/',
+
   vendors: '/vendors',
   showroom: '/showroom',
+
+  product: '/products/:slug',
+  topProducts: '/top-products',
+  topRated: '/top-rated',
+  hotDeals: '/hot-deals',
+  newArrivals: '/new-arrivals',
+  discounts: '/discounts',
+
   register: '/register',
   verifyEmail: '/verify-email',
   verifyPhone: '/verify-phone',
@@ -11,6 +20,11 @@ export const PATHS = {
   forgotPassword: '/forgot-password',
   verifyResetCode: '/forgot-password/verify',
   resetPassword: '/reset-password',
+
+  about: '/about',
+  careers: '/careers',
+  faqs: '/faqs',
   terms: '/terms',
   privacy: '/privacy',
+  cookies: '/cookies',
 }

@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar and auth screens done |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar, homepage and auth screens done |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -35,7 +35,7 @@ All frontend commands, the folder structure and how to change the navbar are in
 
 ## What is built so far
 
-The navbar and the auth screens, built from the Figma designs for desktop, tablet and mobile.
+The navbar, homepage, footer and auth screens, built from the Figma designs for desktop, tablet and mobile.
 
 **Navbar**
 
@@ -43,6 +43,12 @@ The navbar and the auth screens, built from the Figma designs for desktop, table
 - Links: Vendors (`/vendors`), Showroom (`/showroom`)
 - Auth actions: Sign Up (`/register`), Sign In (`/login`)
 - Mobile: a hamburger menu below 768px
+
+**Homepage** (`/`)
+
+- Search and category filters. The filter is kept in the URL, for example `/?category=shoes` or `/?q=jacket`.
+- Highlights carousel, promo banners, category strip, Hot Deals and Top Rated sections
+- Support chat window, also opened from the footer
 
 **Auth screens**
 
@@ -56,7 +62,8 @@ The navbar and the auth screens, built from the Figma designs for desktop, table
 | `/reset-password` | Create a new password |
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
-any complete code is accepted. Vendors, Showroom, Terms and Privacy still render only the navbar.
+any complete code is accepted. Products, prices, ratings and vendors on the homepage are sample data,
+and support messages are not sent. Pages that are linked but not built show "This page is coming soon."
 
 ## Planned backend
 

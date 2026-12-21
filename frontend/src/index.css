@@ -14,6 +14,8 @@
   --color-brand-blue: #3b82f6;
 
   --color-auth: #0f0d12;
+  --color-footer: #1e192b;
+  --color-card: #202024;
   --color-field: #29282d;
   --color-muted: #8b8792;
   --color-accent: #8f0a9e;
@@ -51,5 +53,17 @@
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
     pointer-events: none;
+  }
+}
+
+@utility page-glow {
+  background-image: radial-gradient(48% 900px at 50% 360px, #2c123b, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

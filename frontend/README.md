@@ -42,8 +42,14 @@ frontend/
     ├── routes/
     │   └── paths.js            ← every URL path in one place
     ├── layouts/
-    │   └── RootLayout.jsx      ← Navbar on top, current page below it
+    │   └── RootLayout.jsx      ← Navbar, current page, footer and support chat
+    ├── assets/images/          ← product and banner photos (WebP)
+    ├── config/
+    │   └── site.js             ← footer contact details and social links
+    ├── data/                   ← sample products, categories and carousel slides
     ├── pages/
+    │   ├── HomePage.jsx
+    │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
     │   └── useForm.js          ← form values, errors and submit handling
@@ -51,7 +57,11 @@ frontend/
     │   └── validation.js       ← validation rules and error messages
     └── components/
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote, TextLink
-        ├── ui/                 ← TextField, PasswordField, OtpInput, SubmitButton
+        ├── home/               ← HeroCarousel, CategoryTabs, CategoryStrip, PromoBanner
+        ├── layout/             ← Footer, SocialIcon
+        ├── product/            ← ProductCard, ProductSection, RatingStars
+        ├── support/            ← SupportChat, QuickActions
+        ├── ui/                 ← TextField, PasswordField, OtpInput, SubmitButton, SearchBar
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
             ├── Logo.jsx        ← "Cartora" gradient text logo
@@ -132,7 +142,9 @@ The mobile menu closes when you pick a link, press `Escape`, or widen the screen
 
 ## Notes
 
-- No backend API is connected yet. Search for `TODO` in `src/pages/auth/` to find where each call goes.
+- No backend API is connected yet. Search for `TODO` in `src/` to find where each call goes.
+- Before launch, replace the placeholder contact details in `src/config/site.js`.
+- Photos are from [Unsplash](https://unsplash.com/license), free to use under its license.
 - The code length is `OTP_LENGTH` in `src/components/auth/OtpForm.jsx`. It must match the backend.
 - The colors were taken from the Figma screenshot. Update them in `src/index.css` if the
   exact Figma values differ.
