@@ -15,6 +15,11 @@ export const PATHS = {
   newArrivals: '/new-arrivals',
   discounts: '/discounts',
 
+  wishlist: '/wishlist',
+  cart: '/cart',
+  checkout: '/checkout',
+  orderPlaced: '/order-placed',
+
   register: '/register',
   verifyEmail: '/verify-email',
   verifyPhone: '/verify-phone',

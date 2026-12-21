@@ -46,22 +46,27 @@ frontend/
     ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
+    ├── context/                ← cart and wishlist state, saved in localStorage
     ├── data/                   ← sample products, vendors, showrooms, categories, slides
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
     │   │   ShowroomsPage.jsx, ShowroomDetailsPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
+    │   ├── shop/               ← wishlist, cart, checkout and order placed pages
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
     │   └── useForm.js          ← form values, errors and submit handling
     ├── utils/
+    │   ├── pricing.js          ← sale prices, totals and price formatting
     │   ├── search.js           ← word matching for the search boxes
     │   └── validation.js       ← validation rules and error messages
     └── components/
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
+        ├── checkout/           ← address, order summary, coupon and tip dialogs
         ├── home/               ← HeroCarousel, CategoryStrip, PromoBanner
         ├── layout/             ← Footer, PageShell, PageIntro, SocialIcon
         ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars
+        ├── shop/               ← rows and buttons shared by the cart and wishlist
         ├── showroom/           ← ShowroomCard, ShowroomFilters, ShowroomLocation
         ├── support/            ← SupportChat, QuickActions
         ├── ui/                 ← shared pieces: form fields, SearchBar, CardGrid, MediaCard, BackButton, TextLink

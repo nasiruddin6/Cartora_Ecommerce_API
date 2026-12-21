@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar, homepage, vendors, showrooms and auth screens done |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Storefront, cart, checkout and auth screens done, on sample data |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -59,6 +59,18 @@ The navbar, homepage, vendor and showroom pages, footer and auth screens, built 
 | `/showroom` | All showrooms, with search and city and category filters |
 | `/showroom/:slug` | One showroom and its products |
 
+**Wishlist, cart and checkout**
+
+| Route | Page |
+| --- | --- |
+| `/wishlist` | Saved products with their stock status |
+| `/cart` | Quantities, subtotals and checkout for one item or the whole cart |
+| `/checkout` | Delivery or pick up, address form, coupon and driver tip |
+| `/order-placed` | Order confirmation |
+
+The cart and wishlist are saved in the browser (`localStorage`). Checkout is a demo: no order is
+stored and no payment is taken. The sample coupon is `CARTORA10`.
+
 **Auth screens**
 
 | Route | Screen |
@@ -83,7 +95,10 @@ Its route paths already follow the planned Django apps:
 | `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login` and the other auth routes |
 | `vendors` | Vendor stores and approval | `/vendors` |
 | `products` | Categories, products, attributes, variants | `/showroom` |
-| `cart`, `orders`, `payments`, `reviews`, `wishlist` | Shopping flow | Not added yet |
+| `wishlist` | Saved products | `/wishlist` |
+| `cart` | Shopping cart | `/cart` |
+| `orders`, `payments` | Orders and payments | `/checkout`, `/order-placed` |
+| `reviews` | Reviews and ratings | Not added yet |
 
 ## Secrets
 

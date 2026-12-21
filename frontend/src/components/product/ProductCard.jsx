@@ -1,24 +1,27 @@
 import { generatePath, Link } from 'react-router'
 import { PATHS } from '../../routes/paths'
+import { formatPrice, getSalePrice } from '../../utils/pricing'
+import ProductActions from './ProductActions'
 import RatingStars from './RatingStars'
-
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+import VendorBadge from './VendorBadge'
 
 export default function ProductCard({ product }) {
   const { slug, name, vendor, image, price, discount, rating, reviews, customizable } = product
-  const salePrice = price * (1 - discount / 100)
 
   return (
     <article className="group relative flex flex-col rounded-lg border border-white/15 bg-card p-1 transition-colors duration-200 hover:border-brand-light">
-      <div className="overflow-hidden rounded-sm bg-white">
-        <img
-          src={image}
-          alt=""
-          width="600"
-          height="600"
-          loading="lazy"
-          className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
-        />
+      <div className="relative">
+        <div className="overflow-hidden rounded-sm bg-white">
+          <img
+            src={image}
+            alt=""
+            width="600"
+            height="600"
+            loading="lazy"
+            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+          />
+        </div>
+        <ProductActions product={product} />
       </div>
 
       {discount > 0 && (
@@ -35,11 +38,11 @@ export default function ProductCard({ product }) {
       <div className="flex flex-1 flex-col gap-1.5 px-2.5 pt-3 pb-2">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-white/85">
-            {usd.format(salePrice)}
+            {formatPrice(getSalePrice(product))}
             {discount > 0 && (
               <s className="ml-2 text-xs text-muted">
                 <span className="sr-only">Original price </span>
-                {usd.format(price)}
+                {formatPrice(price)}
               </s>
             )}
           </p>
@@ -56,15 +59,7 @@ export default function ProductCard({ product }) {
             {name}
           </Link>
         </h3>
-        <p className="flex items-center gap-2 text-sm text-white/70 uppercase">
-          <span
-            aria-hidden="true"
-            className="flex size-5 items-center justify-center rounded-full bg-linear-to-br from-brand-blue to-brand text-[10px] font-medium text-white"
-          >
-            {vendor.name[0]}
-          </span>
-          {vendor.name}
-        </p>
+        <VendorBadge vendor={vendor} />
       </div>
     </article>
   )

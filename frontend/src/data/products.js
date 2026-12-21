@@ -36,11 +36,17 @@ const RAW_PRODUCTS = [
   { slug: 'makeup-set', name: 'Rose Glow Makeup Set', vendor: 'velvet-beauty', price: 45, discount: 10, rating: 4.5, reviews: 36, customizable: false, categories: ['beauty'] },
 ]
 
+const DEFAULT_STOCK = 10
+const STOCK_BY_SLUG = { 'red-gown': 3, 'halo-ring': 2, 'lounge-set': 0, 'floral-heels': 0 }
+
 export const PRODUCTS = RAW_PRODUCTS.map((product) => ({
   ...product,
   vendor: getVendor(product.vendor),
+  stock: STOCK_BY_SLUG[product.slug] ?? DEFAULT_STOCK,
   image: productImage(product.slug),
 }))
+
+export const getProduct = (slug) => PRODUCTS.find((product) => product.slug === slug)
 
 export const getHotDeals = () => PRODUCTS.filter((product) => product.discount > 0)
 

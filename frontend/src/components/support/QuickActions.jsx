@@ -9,7 +9,7 @@ const actionStyle =
 export default function QuickActions({ onOpenSupport }) {
   return (
     <div className="fixed right-4 bottom-4 z-20 flex flex-col gap-3 sm:right-6 sm:bottom-6">
-      <Link to={PATHS.discounts} aria-label="Discounts" className={actionStyle}>
+      <Link to={PATHS.discounts} aria-label="Discounts" className={`${actionStyle} max-sm:hidden`}>
         <Gift aria-hidden="true" className="size-6 text-amber-400" />
       </Link>
       <button type="button" onClick={onOpenSupport} aria-label="Open support chat" className={actionStyle}>

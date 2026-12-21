@@ -67,3 +67,18 @@
     display: none;
   }
 }
+
+@utility draw-line {
+  stroke-dasharray: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: draw-line 600ms ease-out backwards;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}

@@ -13,6 +13,10 @@ import SignUpPage from './pages/auth/SignUpPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import VerifyPhonePage from './pages/auth/VerifyPhonePage'
 import VerifyResetCodePage from './pages/auth/VerifyResetCodePage'
+import CartPage from './pages/shop/CartPage'
+import CheckoutPage from './pages/shop/CheckoutPage'
+import OrderPlacedPage from './pages/shop/OrderPlacedPage'
+import WishlistPage from './pages/shop/WishlistPage'
 import { PATHS } from './routes/paths'
 
 // Pages that are linked but not built yet.
@@ -41,6 +45,11 @@ const router = createBrowserRouter([
       { path: PATHS.vendor, element: <VendorPage /> },
       { path: PATHS.showroom, element: <ShowroomsPage /> },
       { path: PATHS.showroomDetails, element: <ShowroomDetailsPage /> },
+
+      { path: PATHS.wishlist, element: <WishlistPage /> },
+      { path: PATHS.cart, element: <CartPage /> },
+      { path: PATHS.checkout, element: <CheckoutPage /> },
+      { path: PATHS.orderPlaced, element: <OrderPlacedPage /> },
 
       { path: PATHS.login, element: <SignInPage /> },
       { path: PATHS.register, element: <SignUpPage /> },

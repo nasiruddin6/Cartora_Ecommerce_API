@@ -1,0 +1,37 @@
+import { Heart, ShoppingBag } from 'lucide-react'
+import { NavLink } from 'react-router'
+import { useShop } from '../../context/shopContext'
+import { PATHS } from '../../routes/paths'
+
+function ShopLink({ to, label, icon: Icon, iconClass = '', count, onNavigate }) {
+  return (
+    <NavLink
+      to={to}
+      onClick={onNavigate}
+      aria-label={`${label}, ${count} ${count === 1 ? 'item' : 'items'}`}
+      className={({ isActive }) =>
+        `group relative inline-flex size-10.5 items-center justify-center rounded-full border transition-colors duration-200 hover:border-brand-light hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+          isActive ? 'border-brand-light text-brand-light' : 'border-white/25 text-white/70'
+        }`
+      }
+    >
+      <Icon aria-hidden="true" className={`size-5 ${iconClass}`} strokeWidth={1.5} />
+      {count > 0 && (
+        <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border border-white bg-brand px-1 text-[10px] text-white">
+          {count}
+        </span>
+      )}
+    </NavLink>
+  )
+}
+
+export default function ShopLinks({ onNavigate }) {
+  const { cartLines, wishlistProducts } = useShop()
+
+  return (
+    <div className="flex items-center gap-3">
+      <ShopLink to={PATHS.wishlist} label="Wishlist" icon={Heart} iconClass="group-aria-[current=page]:fill-current" count={wishlistProducts.length} onNavigate={onNavigate} />
+      <ShopLink to={PATHS.cart} label="Cart" icon={ShoppingBag} count={cartLines.length} onNavigate={onNavigate} />
+    </div>
+  )
+}
