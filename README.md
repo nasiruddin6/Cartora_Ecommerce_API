@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar done |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar and auth screens done |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -35,14 +35,28 @@ All frontend commands, the folder structure and how to change the navbar are in
 
 ## What is built so far
 
-**Navbar only.** It is built from the Figma design and works on desktop, tablet and mobile.
+The navbar and the auth screens, built from the Figma designs for desktop, tablet and mobile.
+
+**Navbar**
 
 - Logo: "Cartora", links to `/`
 - Links: Vendors (`/vendors`), Showroom (`/showroom`)
 - Auth actions: Sign Up (`/register`), Sign In (`/login`)
 - Mobile: a hamburger menu below 768px
 
-Pages, the backend and API calls are not built yet. Every route renders only the navbar for now.
+**Auth screens**
+
+| Route | Screen |
+| --- | --- |
+| `/login` | Sign in |
+| `/register` | Sign up as a customer or vendor |
+| `/verify-email`, `/verify-phone` | Code verification after sign up |
+| `/forgot-password` | Request a password reset |
+| `/forgot-password/verify` | Enter the reset code |
+| `/reset-password` | Create a new password |
+
+The forms validate input in the browser, but no API is connected yet: no account is created and
+any complete code is accepted. Vendors, Showroom, Terms and Privacy still render only the navbar.
 
 ## Planned backend
 
@@ -50,7 +64,7 @@ Its route paths already follow the planned Django apps:
 
 | Django app | Purpose | Frontend route |
 | --- | --- | --- |
-| `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login` |
+| `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login` and the other auth routes |
 | `vendors` | Vendor stores and approval | `/vendors` |
 | `products` | Categories, products, attributes, variants | `/showroom` |
 | `cart`, `orders`, `payments`, `reviews`, `wishlist` | Shopping flow | Not added yet |

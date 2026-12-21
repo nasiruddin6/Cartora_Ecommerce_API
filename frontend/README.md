@@ -30,20 +30,28 @@ Run every command inside the `frontend/` folder.
 
 ```
 frontend/
-├── index.html                  ← page title and Google Fonts (Poppins, Playfair Display)
+├── index.html                  ← page title and Google Fonts (Poppins, Cormorant Garamond, Playfair Display)
 ├── vite.config.js              ← Vite plugins: React + Tailwind
 ├── package.json                ← dependencies and npm scripts
 ├── public/
 │   └── favicon.svg
 └── src/
     ├── main.jsx                ← entry point, mounts <App />
-    ├── App.jsx                 ← router setup: which URL shows which layout
+    ├── App.jsx                 ← router setup: which URL shows which page
     ├── index.css               ← Tailwind import + theme colors and fonts
     ├── routes/
     │   └── paths.js            ← every URL path in one place
     ├── layouts/
     │   └── RootLayout.jsx      ← Navbar on top, current page below it
+    ├── pages/
+    │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
+    ├── hooks/
+    │   └── useForm.js          ← form values, errors and submit handling
+    ├── utils/
+    │   └── validation.js       ← validation rules and error messages
     └── components/
+        ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote, TextLink
+        ├── ui/                 ← TextField, PasswordField, OtpInput, SubmitButton
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
             ├── Logo.jsx        ← "Cartora" gradient text logo
@@ -68,7 +76,11 @@ All theme values are in [`src/index.css`](src/index.css), inside `@theme`:
 | `--color-brand-hover` | `#7300d6` | Sign In button on hover |
 | `--color-brand-light` | `#9d2bff` | Sign Up text, active link, link hover |
 | `--color-brand-blue` | `#3b82f6` | Start of the logo gradient |
-| `--font-sans` | Poppins | All text |
+| `--color-accent` | `#8f0a9e` | Field icons, code box borders |
+| `--color-accent-light` | `#c02fd3` | Links in the auth forms |
+| `--color-danger` | `#f0386b` | Error messages |
+| `--font-sans` | Poppins | Body text |
+| `--font-heading` | Cormorant Garamond | Auth screen titles |
 | `--font-brand` | Playfair Display | Logo |
 
 When you change a value here, every place that uses it changes too. Each variable becomes a
@@ -89,7 +101,7 @@ Tailwind class: `--color-brand` gives `bg-brand`, `text-brand` and so on.
    ```
 
 The desktop navbar and the mobile menu both read this list, so you only change it once.
-`App.jsx` creates a route for every path in `PATHS`.
+Then add a route for the path in [`src/App.jsx`](src/App.jsx).
 
 ### Replace the text logo with an image
 
@@ -104,7 +116,7 @@ import logo from '../../assets/cartora-logo.svg'
 
 ### Add a page
 
-Pages are not built yet. To add one, create a component (for example `src/pages/VendorsPage.jsx`)
+Create a component (for example `src/pages/VendorsPage.jsx`)
 and set it as the `element` of its route in [`src/App.jsx`](src/App.jsx). It renders under the
 navbar through `<Outlet />` in `RootLayout.jsx`.
 
@@ -120,6 +132,7 @@ The mobile menu closes when you pick a link, press `Escape`, or widen the screen
 
 ## Notes
 
-- No backend API is connected yet. Sign Up and Sign In only change the URL.
+- No backend API is connected yet. Search for `TODO` in `src/pages/auth/` to find where each call goes.
+- The code length is `OTP_LENGTH` in `src/components/auth/OtpForm.jsx`. It must match the backend.
 - The colors were taken from the Figma screenshot. Update them in `src/index.css` if the
   exact Figma values differ.

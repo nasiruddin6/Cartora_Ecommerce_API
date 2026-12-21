@@ -32,7 +32,7 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
+    <header className="relative z-10 border-b border-line px-4 pt-6 pb-4 sm:px-6 lg:px-8 lg:pt-10 lg:pb-5">
       <nav
         aria-label="Main"
         className="relative mx-auto flex h-16 max-w-330 items-center justify-between rounded-full border border-line bg-surface pr-3 pl-6 md:h-18 lg:h-20 lg:pr-4 lg:pl-8"

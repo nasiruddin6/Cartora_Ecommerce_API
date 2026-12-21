@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-brand: "Playfair Display", ui-serif, Georgia, serif;
 
   --color-page: #111111;
@@ -11,10 +12,44 @@
   --color-brand-hover: #7300d6;
   --color-brand-light: #9d2bff;
   --color-brand-blue: #3b82f6;
+
+  --color-auth: #0f0d12;
+  --color-field: #29282d;
+  --color-muted: #8b8792;
+  --color-accent: #8f0a9e;
+  --color-accent-light: #c02fd3;
+  --color-danger: #f0386b;
 }
 
 @layer base {
   body {
     @apply bg-page font-sans text-white antialiased;
+  }
+}
+
+/* Purple glow behind the auth cards */
+@utility auth-glow-center {
+  background-image: radial-gradient(50% 75% at 50% 35%, #371c49, transparent);
+}
+
+@utility auth-glow-bottom {
+  background-image: radial-gradient(50% 70% at 50% 100%, #2f153e, transparent);
+}
+
+/* Rounded blue-to-purple outline that keeps the element's fill translucent */
+@utility gradient-outline {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(to right, #3f8fd6, #8400b8);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
   }
 }
