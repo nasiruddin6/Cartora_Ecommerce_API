@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-page: #111111;
+  --color-surface: #1a1a1a;
+  --color-line: #2b2b2b;
+  --color-brand: #8a00ff;
+  --color-brand-hover: #7300d6;
+  --color-brand-light: #9d2bff;
+  --color-brand-blue: #3b82f6;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-white antialiased;
+  }
+}

@@ -1,0 +1,66 @@
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import Logo from './Logo'
+import NavLinks from './NavLinks'
+import MobileMenu from './MobileMenu'
+import { SignInButton, SignUpLink } from './AuthActions'
+
+const MOBILE_MENU_ID = 'mobile-menu'
+const DESKTOP_QUERY = '(min-width: 768px)'
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    const desktop = window.matchMedia(DESKTOP_QUERY)
+    const onBreakpoint = (event) => {
+      if (event.matches) setMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', onBreakpoint)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', onBreakpoint)
+    }
+  }, [menuOpen])
+
+  return (
+    <header className="px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
+      <nav
+        aria-label="Main"
+        className="relative mx-auto flex h-16 max-w-330 items-center justify-between rounded-full border border-line bg-surface pr-3 pl-6 md:h-18 lg:h-20 lg:pr-4 lg:pl-8"
+      >
+        <Logo />
+
+        <div className="hidden items-center gap-8 md:flex lg:gap-10">
+          <NavLinks
+            className="flex items-center gap-6 lg:gap-8"
+            linkClassName="text-[15px] lg:text-base"
+          />
+          <SignUpLink className="text-lg lg:text-xl" />
+          <SignInButton className="h-11 px-8 text-lg lg:h-12.5 lg:px-11 lg:text-xl" />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls={MOBILE_MENU_ID}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className="inline-flex size-11 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+        >
+          {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+
+        <MobileMenu id={MOBILE_MENU_ID} open={menuOpen} onClose={closeMenu} />
+      </nav>
+    </header>
+  )
+}

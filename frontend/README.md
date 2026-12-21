@@ -1,0 +1,125 @@
+# Cartora Frontend
+
+React + Vite frontend for Cartora E-commerce. For the project overview, see the
+[root README](../README.md).
+
+## Tech stack
+
+| Tool | Used for |
+| --- | --- |
+| React 19 | UI components |
+| Vite | Dev server and production build |
+| Tailwind CSS v4 | Styling (via the `@tailwindcss/vite` plugin, no `tailwind.config.js`) |
+| React Router | Client-side routes |
+| Lucide React | Icons (menu, close, arrow) |
+| Oxlint | Linting |
+
+## Commands
+
+Run every command inside the `frontend/` folder.
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Installs dependencies. Run it once after cloning. |
+| `npm run dev` | Starts the dev server with hot reload at http://localhost:5173 |
+| `npm run build` | Creates a production build in `dist/` |
+| `npm run preview` | Serves the `dist/` build locally to check it |
+| `npm run lint` | Checks the code with Oxlint |
+
+## Folder structure
+
+```
+frontend/
+├── index.html                  ← page title and Google Fonts (Poppins, Playfair Display)
+├── vite.config.js              ← Vite plugins: React + Tailwind
+├── package.json                ← dependencies and npm scripts
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── main.jsx                ← entry point, mounts <App />
+    ├── App.jsx                 ← router setup: which URL shows which layout
+    ├── index.css               ← Tailwind import + theme colors and fonts
+    ├── routes/
+    │   └── paths.js            ← every URL path in one place
+    ├── layouts/
+    │   └── RootLayout.jsx      ← Navbar on top, current page below it
+    └── components/
+        └── navbar/
+            ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
+            ├── Logo.jsx        ← "Cartora" gradient text logo
+            ├── NavLinks.jsx    ← Vendors / Showroom links with active state
+            ├── AuthActions.jsx ← SignUpLink and SignInButton
+            ├── MobileMenu.jsx  ← dropdown menu for small screens
+            └── navConfig.js    ← link labels and their paths
+```
+
+## Common changes
+
+### Change a color or font
+
+All theme values are in [`src/index.css`](src/index.css), inside `@theme`:
+
+| Variable | Value | Used for |
+| --- | --- | --- |
+| `--color-page` | `#111111` | Page background |
+| `--color-surface` | `#1a1a1a` | Navbar background |
+| `--color-line` | `#2b2b2b` | Navbar border |
+| `--color-brand` | `#8a00ff` | Sign In button |
+| `--color-brand-hover` | `#7300d6` | Sign In button on hover |
+| `--color-brand-light` | `#9d2bff` | Sign Up text, active link, link hover |
+| `--color-brand-blue` | `#3b82f6` | Start of the logo gradient |
+| `--font-sans` | Poppins | All text |
+| `--font-brand` | Playfair Display | Logo |
+
+When you change a value here, every place that uses it changes too. Each variable becomes a
+Tailwind class: `--color-brand` gives `bg-brand`, `text-brand` and so on.
+
+### Add or rename a navbar link
+
+1. Add the path to [`src/routes/paths.js`](src/routes/paths.js):
+   ```js
+   export const PATHS = {
+     // ...
+     deals: '/deals',
+   }
+   ```
+2. Add the link to `NAV_LINKS` in [`src/components/navbar/navConfig.js`](src/components/navbar/navConfig.js):
+   ```js
+   { label: 'Deals', to: PATHS.deals },
+   ```
+
+The desktop navbar and the mobile menu both read this list, so you only change it once.
+`App.jsx` creates a route for every path in `PATHS`.
+
+### Replace the text logo with an image
+
+Put the logo file (SVG preferred) in `src/assets/` and use it in
+[`src/components/navbar/Logo.jsx`](src/components/navbar/Logo.jsx) in place of the `<span>`:
+
+```jsx
+import logo from '../../assets/cartora-logo.svg'
+
+<img src={logo} alt="Cartora" className="h-10 w-auto" />
+```
+
+### Add a page
+
+Pages are not built yet. To add one, create a component (for example `src/pages/VendorsPage.jsx`)
+and set it as the `element` of its route in [`src/App.jsx`](src/App.jsx). It renders under the
+navbar through `<Outlet />` in `RootLayout.jsx`.
+
+## Responsive behavior
+
+| Screen width | What shows |
+| --- | --- |
+| Below 768px (mobile) | Logo and a hamburger button. The button opens a dropdown with all links. |
+| 768px to 1023px (tablet) | Full navbar with slightly smaller text and spacing |
+| 1024px and up (desktop) | Full navbar at the Figma sizes |
+
+The mobile menu closes when you pick a link, press `Escape`, or widen the screen past 768px.
+
+## Notes
+
+- No backend API is connected yet. Sign Up and Sign In only change the URL.
+- The colors were taken from the Figma screenshot. Update them in `src/index.css` if the
+  exact Figma values differ.
