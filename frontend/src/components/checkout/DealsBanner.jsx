@@ -6,7 +6,8 @@ import { pillButton } from '../shop/styles'
 
 const BIGGEST_DISCOUNT = Math.max(...getHotDeals().map(({ discount }) => discount))
 
-export default function DealsBanner() {
+/** `action` replaces the default link to the Hot Deals page. */
+export default function DealsBanner({ action }) {
   return (
     <section
       aria-label="Hot deals"
@@ -21,9 +22,11 @@ export default function DealsBanner() {
           </span>
           <span className="text-4xl font-semibold sm:text-5xl">{BIGGEST_DISCOUNT}% OFF</span>
         </p>
-        <Link to={PATHS.hotDeals} className={`${pillButton} mt-7 w-56`}>
-          View deals
-        </Link>
+        {action ?? (
+          <Link to={PATHS.hotDeals} className={`${pillButton} mt-7 w-56`}>
+            View deals
+          </Link>
+        )}
       </div>
       <Megaphone
         aria-hidden="true"

@@ -47,10 +47,13 @@ frontend/
     ├── config/
     │   └── site.js             ← footer contact details and social links
     ├── context/                ← cart, wishlist and events (ShopProvider), messages and design requests (InboxProvider)
-    ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements
+    ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
     │   │   ShowroomsPage.jsx, ShowroomDetailsPage.jsx
+    │   ├── ProductListPage.jsx ← shared template for the product list pages below
+    │   ├── HotDealsPage.jsx, NewArrivalsPage.jsx, TopProductsPage.jsx, TopRatedPage.jsx
+    │   ├── DiscountsPage.jsx, FaqsPage.jsx
     │   ├── ProductDetailsPage.jsx, ProductReviewsPage.jsx
     │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
@@ -162,6 +165,7 @@ The menu closes when you pick a link, press `Escape`, or widen the screen past 1
 - No backend API is connected yet. Search for `TODO` in `src/` to find where each call goes.
 - Before launch, replace the placeholder contact details in `src/config/site.js`.
 - Photos are from [Unsplash](https://unsplash.com/license), free to use under its license.
+- FAQ questions and answers are in `src/data/faqs.js`. Check them against the final policies.
 - Size charts are in `src/data/sizes.js` and the measurement fields in `src/data/measurements.js`.
 - The code length is `OTP_LENGTH` in `src/components/auth/OtpForm.jsx`. It must match the backend.
 - The colors were taken from the Figma screenshot. Update them in `src/index.css` if the

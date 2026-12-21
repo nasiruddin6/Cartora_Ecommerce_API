@@ -5,6 +5,7 @@ export const PATHS = {
 
   vendors: '/vendors',
   vendor: '/vendors/:slug',
+  topVendors: '/top-vendors',
   showroom: '/showroom',
   showroomDetails: '/showroom/:slug',
 

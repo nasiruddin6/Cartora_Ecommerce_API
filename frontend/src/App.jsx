@@ -1,6 +1,12 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
+import DiscountsPage from './pages/DiscountsPage'
+import FaqsPage from './pages/FaqsPage'
+import HotDealsPage from './pages/HotDealsPage'
+import NewArrivalsPage from './pages/NewArrivalsPage'
+import TopProductsPage from './pages/TopProductsPage'
+import TopRatedPage from './pages/TopRatedPage'
 import CustomDesignRequestPage from './pages/CustomDesignRequestPage'
 import CustomDesignsPage from './pages/CustomDesignsPage'
 import MessagePage from './pages/MessagePage'
@@ -26,14 +32,8 @@ import { PATHS } from './routes/paths'
 
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
-  [PATHS.topProducts, 'Top Products'],
-  [PATHS.topRated, 'Top Rated'],
-  [PATHS.hotDeals, 'Hot Deals'],
-  [PATHS.newArrivals, 'New Arrivals'],
-  [PATHS.discounts, 'Discounts'],
   [PATHS.about, 'About Cartora'],
   [PATHS.careers, 'Careers'],
-  [PATHS.faqs, 'FAQs'],
   [PATHS.terms, 'Terms of Service'],
   [PATHS.privacy, 'Privacy Policy'],
   [PATHS.cookies, 'Cookie Policy'],
@@ -46,10 +46,17 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: PATHS.vendors, element: <VendorsPage /> },
+      { path: PATHS.topVendors, element: <VendorsPage top /> },
       { path: PATHS.vendor, element: <VendorPage /> },
       { path: PATHS.showroom, element: <ShowroomsPage /> },
       { path: PATHS.showroomDetails, element: <ShowroomDetailsPage /> },
 
+      { path: PATHS.hotDeals, element: <HotDealsPage /> },
+      { path: PATHS.newArrivals, element: <NewArrivalsPage /> },
+      { path: PATHS.topProducts, element: <TopProductsPage /> },
+      { path: PATHS.topRated, element: <TopRatedPage /> },
+      { path: PATHS.discounts, element: <DiscountsPage /> },
+      { path: PATHS.faqs, element: <FaqsPage /> },
       { path: PATHS.product, element: <ProductDetailsPage /> },
       { path: PATHS.productReviews, element: <ProductReviewsPage /> },
       { path: PATHS.customDesignRequest, element: <CustomDesignRequestPage /> },

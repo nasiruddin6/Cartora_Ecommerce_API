@@ -56,9 +56,24 @@ The customer side of the Figma designs, built for desktop, tablet and mobile. Th
 | Route | Page |
 | --- | --- |
 | `/vendors` | All vendors, with search |
+| `/top-vendors` | Vendors ranked by the rating of their products |
 | `/vendors/:slug` | One vendor and their showrooms |
 | `/showroom` | All showrooms, with search and city and category filters |
 | `/showroom/:slug` | One showroom and its products |
+
+**Product lists and help pages**
+
+| Route | Page |
+| --- | --- |
+| `/hot-deals` | Discounted products, biggest discount first |
+| `/new-arrivals` | Newest products first |
+| `/top-products` | Most reviewed products |
+| `/top-rated` | Highest rated products |
+| `/discounts` | Claim the `CARTORA10` coupon and copy it |
+| `/faqs` | Frequently asked questions |
+
+Each product list has its own search and category filter, kept in the URL (for example
+`/hot-deals?category=shoes`).
 
 **Product details and custom designs**
 
@@ -99,7 +114,7 @@ stored and no payment is taken. The sample coupon is `CARTORA10`.
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
-and support messages are not sent. Pages that are linked but not built show "This page is coming soon."
+and support messages are not sent. The About, Careers, Terms, Privacy and Cookie pages are not built yet and show "This page is coming soon."
 
 ## Planned backend
 

@@ -1,7 +1,7 @@
 import { matchesSearch } from '../utils/search'
 import { PRODUCT_DETAILS } from './productDetails'
 import { getSizes } from './sizes'
-import { getVendor } from './vendors'
+import { getVendor, VENDORS } from './vendors'
 
 // Sample catalog used until the products API is connected.
 // Names, prices, ratings and vendors here are placeholders.
@@ -65,6 +65,25 @@ export const getHotDeals = () => PRODUCTS.filter((product) => product.discount >
 
 export const getTopRated = () =>
   PRODUCTS.toSorted((a, b) => b.rating - a.rating || b.reviews - a.reviews)
+
+// Most reviewed first, then by rating.
+export const getTopProducts = () =>
+  PRODUCTS.toSorted((a, b) => b.reviews - a.reviews || b.rating - a.rating)
+
+// The sample catalog lists the oldest products first.
+// TODO: sort by the date a product was added once the API provides it.
+export const getNewArrivals = () => PRODUCTS.toReversed()
+
+/** Vendors ranked by the average rating of their products, weighted by review count. */
+export const getTopVendors = () => {
+  const score = (vendor) => {
+    const products = getByVendor(vendor.slug)
+    const reviews = products.reduce((sum, { reviews: count }) => sum + count, 0)
+    const total = products.reduce((sum, { rating, reviews: count }) => sum + rating * count, 0)
+    return reviews ? total / reviews : 0
+  }
+  return VENDORS.toSorted((a, b) => score(b) - score(a))
+}
 
 export const getByCategory = (category, products = PRODUCTS) =>
   products.filter((product) => product.categories.includes(category))

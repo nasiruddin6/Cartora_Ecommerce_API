@@ -4,22 +4,29 @@ import PageShell from '../components/layout/PageShell'
 import CardGrid from '../components/ui/CardGrid'
 import SearchBar from '../components/ui/SearchBar'
 import VendorCard from '../components/vendor/VendorCard'
+import { getTopVendors } from '../data/products'
 import { VENDORS } from '../data/vendors'
 import { matchesSearch } from '../utils/search'
 
-export default function VendorsPage() {
+/** All vendors, or the ranked list when `top` is set. */
+export default function VendorsPage({ top = false }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q')?.trim() ?? ''
 
+  const list = top ? getTopVendors() : VENDORS
   const vendors = query
-    ? VENDORS.filter(({ owner, name, bio }) => matchesSearch(query, [owner, name, bio]))
-    : VENDORS
+    ? list.filter(({ owner, name, bio }) => matchesSearch(query, [owner, name, bio]))
+    : list
 
   return (
     <PageShell>
       <PageIntro
-        title="Meet our Vendors"
-        text="Discover talented designers creating authentic fashion."
+        title={top ? 'Meet Our Top Vendors' : 'Meet our Vendors'}
+        text={
+          top
+            ? 'The vendors whose products shoppers rate highest.'
+            : 'Discover talented designers creating authentic fashion.'
+        }
       />
       <SearchBar
         key={query}
@@ -31,7 +38,7 @@ export default function VendorsPage() {
         }
       />
       <h2 className="mt-12 mb-6 font-heading text-[28px] font-medium lg:text-[32px]">
-        {query ? `Results for “${query}”` : 'All Vendors'}
+        {query ? `Results for “${query}”` : top ? 'Top Vendors' : 'All Vendors'}
       </h2>
       <CardGrid
         items={vendors}

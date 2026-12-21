@@ -43,7 +43,7 @@ export default function HomePage() {
           <HeroCarousel />
         </div>
         <div className="flex flex-col gap-3 lg:col-start-1 lg:row-start-1">
-          <PromoBanner title="Top Vendors" to={PATHS.vendors} image={topVendorsImage} />
+          <PromoBanner title="Top Vendors" to={PATHS.topVendors} image={topVendorsImage} />
           <PromoBanner title="Top Products" to={PATHS.topProducts} image={topProductsImage} />
         </div>
         <div className="flex flex-col gap-3 lg:col-start-3 lg:row-start-1">
