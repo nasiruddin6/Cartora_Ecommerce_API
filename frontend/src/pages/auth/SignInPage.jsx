@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { UserRound } from 'lucide-react'
 import AuthCard from '../../components/auth/AuthCard'
-import TextLink from '../../components/auth/TextLink'
+import TextLink from '../../components/ui/TextLink'
 import PasswordField from '../../components/ui/PasswordField'
 import SubmitButton from '../../components/ui/SubmitButton'
 import TextField from '../../components/ui/TextField'

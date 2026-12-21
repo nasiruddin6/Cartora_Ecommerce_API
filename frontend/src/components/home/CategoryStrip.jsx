@@ -49,7 +49,7 @@ export default function CategoryStrip() {
         {CATEGORIES.map(({ slug, label, image }) => (
           <li key={slug} className="w-28 shrink-0 snap-start lg:w-38">
             <Link
-              to={`/?category=${slug}`}
+              to={{ search: `?category=${slug}` }}
               preventScrollReset
               className="group flex flex-col items-center gap-3 rounded-2xl text-center text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:text-sm"
             >

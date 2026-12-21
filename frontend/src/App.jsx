@@ -2,6 +2,10 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
 import MessagePage from './pages/MessagePage'
+import ShowroomDetailsPage from './pages/ShowroomDetailsPage'
+import ShowroomsPage from './pages/ShowroomsPage'
+import VendorPage from './pages/VendorPage'
+import VendorsPage from './pages/VendorsPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import SignInPage from './pages/auth/SignInPage'
@@ -13,8 +17,6 @@ import { PATHS } from './routes/paths'
 
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
-  [PATHS.vendors, 'Vendors'],
-  [PATHS.showroom, 'Showroom'],
   [PATHS.product, 'Product Details'],
   [PATHS.topProducts, 'Top Products'],
   [PATHS.topRated, 'Top Rated'],
@@ -35,6 +37,10 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: PATHS.vendors, element: <VendorsPage /> },
+      { path: PATHS.vendor, element: <VendorPage /> },
+      { path: PATHS.showroom, element: <ShowroomsPage /> },
+      { path: PATHS.showroomDetails, element: <ShowroomDetailsPage /> },
 
       { path: PATHS.login, element: <SignInPage /> },
       { path: PATHS.register, element: <SignUpPage /> },

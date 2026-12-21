@@ -43,25 +43,29 @@ frontend/
     │   └── paths.js            ← every URL path in one place
     ├── layouts/
     │   └── RootLayout.jsx      ← Navbar, current page, footer and support chat
-    ├── assets/images/          ← product and banner photos (WebP)
+    ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
-    ├── data/                   ← sample products, categories and carousel slides
+    ├── data/                   ← sample products, vendors, showrooms, categories, slides
     ├── pages/
-    │   ├── HomePage.jsx
+    │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
+    │   │   ShowroomsPage.jsx, ShowroomDetailsPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
     │   └── useForm.js          ← form values, errors and submit handling
     ├── utils/
+    │   ├── search.js           ← word matching for the search boxes
     │   └── validation.js       ← validation rules and error messages
     └── components/
-        ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote, TextLink
-        ├── home/               ← HeroCarousel, CategoryTabs, CategoryStrip, PromoBanner
-        ├── layout/             ← Footer, SocialIcon
-        ├── product/            ← ProductCard, ProductSection, RatingStars
+        ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
+        ├── home/               ← HeroCarousel, CategoryStrip, PromoBanner
+        ├── layout/             ← Footer, PageShell, PageIntro, SocialIcon
+        ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars
+        ├── showroom/           ← ShowroomCard, ShowroomFilters, ShowroomLocation
         ├── support/            ← SupportChat, QuickActions
-        ├── ui/                 ← TextField, PasswordField, OtpInput, SubmitButton, SearchBar
+        ├── ui/                 ← shared pieces: form fields, SearchBar, CardGrid, MediaCard, BackButton, TextLink
+        ├── vendor/             ← VendorCard
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
             ├── Logo.jsx        ← "Cartora" gradient text logo
@@ -126,7 +130,7 @@ import logo from '../../assets/cartora-logo.svg'
 
 ### Add a page
 
-Create a component (for example `src/pages/VendorsPage.jsx`)
+Create a component (for example `src/pages/HotDealsPage.jsx`)
 and set it as the `element` of its route in [`src/App.jsx`](src/App.jsx). It renders under the
 navbar through `<Outlet />` in `RootLayout.jsx`.
 

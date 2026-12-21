@@ -1,6 +1,11 @@
 import { Search } from 'lucide-react'
 
-export default function SearchBar({ defaultValue = '', onSearch }) {
+export default function SearchBar({
+  label = 'Search products',
+  placeholder = 'Find your perfect tailor, design, or outfit.',
+  defaultValue = '',
+  onSearch,
+}) {
   const handleSubmit = (event) => {
     event.preventDefault()
     onSearch(new FormData(event.currentTarget).get('q').trim())
@@ -14,12 +19,12 @@ export default function SearchBar({ defaultValue = '', onSearch }) {
     >
       <label className="flex min-w-0 flex-1 items-center gap-2.5 pl-4">
         <Search aria-hidden="true" className="size-5 shrink-0" />
-        <span className="sr-only">Search products</span>
+        <span className="sr-only">{label}</span>
         <input
           name="q"
           type="search"
           defaultValue={defaultValue}
-          placeholder="Find your perfect tailor, design, or outfit."
+          placeholder={placeholder}
           className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted"
         />
       </label>

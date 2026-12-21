@@ -61,9 +61,9 @@ export default function ProductCard({ product }) {
             aria-hidden="true"
             className="flex size-5 items-center justify-center rounded-full bg-linear-to-br from-brand-blue to-brand text-[10px] font-medium text-white"
           >
-            {vendor[0]}
+            {vendor.name[0]}
           </span>
-          {vendor}
+          {vendor.name}
         </p>
       </div>
     </article>

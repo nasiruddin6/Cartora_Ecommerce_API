@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar, homepage and auth screens done |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Navbar, homepage, vendors, showrooms and auth screens done |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -35,7 +35,7 @@ All frontend commands, the folder structure and how to change the navbar are in
 
 ## What is built so far
 
-The navbar, homepage, footer and auth screens, built from the Figma designs for desktop, tablet and mobile.
+The navbar, homepage, vendor and showroom pages, footer and auth screens, built from the Figma designs for desktop, tablet and mobile.
 
 **Navbar**
 
@@ -50,6 +50,15 @@ The navbar, homepage, footer and auth screens, built from the Figma designs for 
 - Highlights carousel, promo banners, category strip, Hot Deals and Top Rated sections
 - Support chat window, also opened from the footer
 
+**Vendors and showrooms**
+
+| Route | Page |
+| --- | --- |
+| `/vendors` | All vendors, with search |
+| `/vendors/:slug` | One vendor and their showrooms |
+| `/showroom` | All showrooms, with search and city and category filters |
+| `/showroom/:slug` | One showroom and its products |
+
 **Auth screens**
 
 | Route | Screen |
@@ -62,7 +71,7 @@ The navbar, homepage, footer and auth screens, built from the Figma designs for 
 | `/reset-password` | Create a new password |
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
-any complete code is accepted. Products, prices, ratings and vendors on the homepage are sample data,
+any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
 and support messages are not sent. Pages that are linked but not built show "This page is coming soon."
 
 ## Planned backend
