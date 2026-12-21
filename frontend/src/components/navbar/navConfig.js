@@ -9,3 +9,8 @@ export const AUTH_LINKS = {
   signUp: PATHS.register,
   signIn: PATHS.login,
 }
+
+export const INBOX_LINKS = [
+  { label: 'Messages', to: PATHS.messages },
+  { label: 'My Custom Designs', to: PATHS.customDesigns },
+]

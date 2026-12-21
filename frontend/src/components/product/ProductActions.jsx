@@ -1,5 +1,5 @@
 import { Check, Heart, ShoppingBag } from 'lucide-react'
-import { Link } from 'react-router'
+import { generatePath, Link } from 'react-router'
 import { useShop } from '../../context/shopContext'
 import { PATHS } from '../../routes/paths'
 
@@ -34,7 +34,16 @@ export default function ProductActions({ product }) {
           <Check aria-hidden="true" className="size-5" />
         </Link>
       ) : (
-        stock > 0 && (
+        stock > 0 &&
+        (product.sizes.length > 0 ? (
+          <Link
+            to={generatePath(PATHS.product, { slug })}
+            aria-label={`Choose a size for ${name}`}
+            className={`${actionStyle} ${idleStyle}`}
+          >
+            <ShoppingBag aria-hidden="true" className="size-5" />
+          </Link>
+        ) : (
           <button
             type="button"
             onClick={() => addToCart(slug)}
@@ -43,7 +52,7 @@ export default function ProductActions({ product }) {
           >
             <ShoppingBag aria-hidden="true" className="size-5" />
           </button>
-        )
+        ))
       )}
     </div>
   )

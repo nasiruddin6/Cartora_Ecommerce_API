@@ -46,11 +46,13 @@ frontend/
     ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
-    ├── context/                ← cart and wishlist state, saved in localStorage
-    ├── data/                   ← sample products, vendors, showrooms, categories, slides
+    ├── context/                ← cart, wishlist and events (ShopProvider), messages and design requests (InboxProvider)
+    ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
     │   │   ShowroomsPage.jsx, ShowroomDetailsPage.jsx
+    │   ├── ProductDetailsPage.jsx, ProductReviewsPage.jsx
+    │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   ├── shop/               ← wishlist, cart, checkout and order placed pages
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
@@ -58,18 +60,24 @@ frontend/
     │   └── useForm.js          ← form values, errors and submit handling
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
+    │   ├── dates.js            ← "3 hours ago", times and dates
+    │   ├── designs.js          ← an approved design request as a checkout line
+    │   ├── storage.js          ← safe localStorage read and write
     │   ├── search.js           ← word matching for the search boxes
     │   └── validation.js       ← validation rules and error messages
     └── components/
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
+        ├── chat/               ← ConversationList, ChatPanel, MessageComposer
         ├── checkout/           ← address, order summary, coupon and tip dialogs
+        ├── designs/            ← measurements menu and form
+        ├── details/            ← product details panels, SizePicker, size guide and event dialogs
         ├── home/               ← HeroCarousel, CategoryStrip, PromoBanner
-        ├── layout/             ← Footer, PageShell, PageIntro, SocialIcon
-        ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars
+        ├── layout/             ← Footer, PageShell, PageIntro, PageHeader, SocialIcon
+        ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars, StockBadge
         ├── shop/               ← rows and buttons shared by the cart and wishlist
         ├── showroom/           ← ShowroomCard, ShowroomFilters, ShowroomLocation
         ├── support/            ← SupportChat, QuickActions
-        ├── ui/                 ← shared pieces: form fields, SearchBar, CardGrid, MediaCard, BackButton, TextLink
+        ├── ui/                 ← shared pieces: form fields, Modal, ConfirmModal, FileDrop, SearchBar, CardGrid, BackButton, TextLink
         ├── vendor/             ← VendorCard
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
@@ -143,17 +151,18 @@ navbar through `<Outlet />` in `RootLayout.jsx`.
 
 | Screen width | What shows |
 | --- | --- |
-| Below 768px (mobile) | Logo and a hamburger button. The button opens a dropdown with all links. |
-| 768px to 1023px (tablet) | Full navbar with slightly smaller text and spacing |
-| 1024px and up (desktop) | Full navbar at the Figma sizes |
+| Below 640px (mobile) | Logo, wishlist, cart and a hamburger button. The menu also holds Messages and My Custom Designs. |
+| 640px to 1023px (tablet) | Logo, the four icons and a hamburger button |
+| 1024px and up (desktop) | Full navbar. Text reaches the Figma sizes from 1280px. |
 
-The mobile menu closes when you pick a link, press `Escape`, or widen the screen past 768px.
+The menu closes when you pick a link, press `Escape`, or widen the screen past 1024px.
 
 ## Notes
 
 - No backend API is connected yet. Search for `TODO` in `src/` to find where each call goes.
 - Before launch, replace the placeholder contact details in `src/config/site.js`.
 - Photos are from [Unsplash](https://unsplash.com/license), free to use under its license.
+- Size charts are in `src/data/sizes.js` and the measurement fields in `src/data/measurements.js`.
 - The code length is `OTP_LENGTH` in `src/components/auth/OtpForm.jsx`. It must match the backend.
 - The colors were taken from the Figma screenshot. Update them in `src/index.css` if the
   exact Figma values differ.

@@ -2,7 +2,12 @@ import { useEffect, useId, useRef } from 'react'
 import { X } from 'lucide-react'
 
 /** Accessible dialog: closes with the X button, Escape or a click outside. */
-export default function Modal({ open, onClose, title, className = 'm-auto', children }) {
+const WIDTHS = {
+  md: 'w-[min(100%-2rem,32rem)]',
+  lg: 'w-[min(100%-2rem,56rem)]',
+}
+
+export default function Modal({ open, onClose, title, size = 'md', className = 'm-auto', children }) {
   const dialogRef = useRef(null)
   const titleId = useId()
 
@@ -17,11 +22,11 @@ export default function Modal({ open, onClose, title, className = 'm-auto', chil
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
       aria-labelledby={titleId}
-      className={`w-[min(100%-2rem,32rem)] rounded-xl border-2 border-brand bg-auth text-white backdrop:bg-black/60 ${className}`}
+      className={`${WIDTHS[size]} rounded-xl border-2 border-brand bg-auth text-white backdrop:bg-black/60 ${className}`}
     >
       <div className="flex max-h-[inherit] flex-col p-5 sm:p-7">
         <div className="relative text-center">
-          <h2 id={titleId} className="font-heading text-[32px] font-medium">
+          <h2 id={titleId} className="px-12 font-heading text-[28px] leading-tight font-medium sm:text-[32px]">
             {title}
           </h2>
           <button

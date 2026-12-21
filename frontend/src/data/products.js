@@ -1,4 +1,6 @@
 import { matchesSearch } from '../utils/search'
+import { PRODUCT_DETAILS } from './productDetails'
+import { getSizes } from './sizes'
 import { getVendor } from './vendors'
 
 // Sample catalog used until the products API is connected.
@@ -39,8 +41,19 @@ const RAW_PRODUCTS = [
 const DEFAULT_STOCK = 10
 const STOCK_BY_SLUG = { 'red-gown': 3, 'halo-ring': 2, 'lounge-set': 0, 'floral-heels': 0 }
 
+/** Size chart a product uses, or null when it has no sizes. */
+const getSizeKind = ({ slug, categories }) => {
+  if (slug === 'halo-ring') return 'ring'
+  if (categories.includes('shoes')) return categories.includes('women') ? 'womenShoes' : 'menShoes'
+  if (categories.includes('kids')) return 'kids'
+  return categories.includes('men') || categories.includes('women') ? 'clothing' : null
+}
+
 export const PRODUCTS = RAW_PRODUCTS.map((product) => ({
   ...product,
+  ...PRODUCT_DETAILS[product.slug],
+  sizeKind: getSizeKind(product),
+  sizes: getSizes(getSizeKind(product)),
   vendor: getVendor(product.vendor),
   stock: STOCK_BY_SLUG[product.slug] ?? DEFAULT_STOCK,
   image: productImage(product.slug),

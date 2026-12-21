@@ -9,6 +9,8 @@ export const PATHS = {
   showroomDetails: '/showroom/:slug',
 
   product: '/products/:slug',
+  productReviews: '/products/:slug/reviews',
+  customDesignRequest: '/products/:slug/custom-design',
   topProducts: '/top-products',
   topRated: '/top-rated',
   hotDeals: '/hot-deals',
@@ -19,6 +21,10 @@ export const PATHS = {
   cart: '/cart',
   checkout: '/checkout',
   orderPlaced: '/order-placed',
+
+  messages: '/messages',
+  conversation: '/messages/:slug',
+  customDesigns: '/custom-designs',
 
   register: '/register',
   verifyEmail: '/verify-email',

@@ -19,7 +19,12 @@ export default function OrderPlacedPage() {
   // Opened directly, without placing an order.
   if (!order) return <Navigate to={PATHS.home} replace />
 
-  const lines = order.items.map(({ slug, quantity }) => ({ product: getProduct(slug), quantity }))
+  const lines = order.items.map(({ id, slug, size, quantity, price, discount }) => ({
+    id,
+    product: { ...getProduct(slug), price, discount },
+    size,
+    quantity,
+  }))
   const itemCount = lines.reduce((sum, { quantity }) => sum + quantity, 0)
 
   return (
@@ -60,8 +65,8 @@ export default function OrderPlacedPage() {
           </button>
         </div>
         <ul className="mt-4 flex flex-wrap gap-2.5">
-          {lines.map(({ product }) => (
-            <li key={product.slug}>
+          {lines.map(({ id, product }) => (
+            <li key={id}>
               <img src={product.image} alt={product.name} className="size-15 rounded-sm object-cover" />
             </li>
           ))}

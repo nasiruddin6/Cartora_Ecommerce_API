@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Storefront, cart, checkout and auth screens done, on sample data |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Customer storefront, product details, custom designs, messages, cart, checkout and auth screens done, on sample data |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -35,14 +35,15 @@ All frontend commands, the folder structure and how to change the navbar are in
 
 ## What is built so far
 
-The navbar, homepage, vendor and showroom pages, footer and auth screens, built from the Figma designs for desktop, tablet and mobile.
+The customer side of the Figma designs, built for desktop, tablet and mobile. The vendor side comes next.
 
 **Navbar**
 
 - Logo: "Cartora", links to `/`
 - Links: Vendors (`/vendors`), Showroom (`/showroom`)
+- Icons: wishlist and cart (with item counts), messages and custom designs
 - Auth actions: Sign Up (`/register`), Sign In (`/login`)
-- Mobile: a hamburger menu below 768px
+- A hamburger menu below 1024px
 
 **Homepage** (`/`)
 
@@ -58,6 +59,20 @@ The navbar, homepage, vendor and showroom pages, footer and auth screens, built 
 | `/vendors/:slug` | One vendor and their showrooms |
 | `/showroom` | All showrooms, with search and city and category filters |
 | `/showroom/:slug` | One showroom and its products |
+
+**Product details and custom designs**
+
+| Route | Page |
+| --- | --- |
+| `/products/:slug` | Product details: sizes, quantity, size guide, add to cart, wishlist or an event |
+| `/products/:slug/reviews` | Reviews of one product |
+| `/products/:slug/custom-design` | Custom design request: design image, notes and measurements. Add `?mix=1` to combine products by the same vendor |
+| `/custom-designs` | The shopper's design requests with their status. An approved request can be ordered at the quoted price |
+| `/messages`, `/messages/:slug` | Conversations with vendors, with design image upload |
+
+Each size of a product is its own cart item, and the cart never holds more units than are in
+stock. Messages last until the page reloads and are not sent to vendors. Design requests are
+saved in the browser. The approved and cancelled requests, the events and the reviews are samples.
 
 **Wishlist, cart and checkout**
 
@@ -94,11 +109,12 @@ Its route paths already follow the planned Django apps:
 | --- | --- | --- |
 | `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login` and the other auth routes |
 | `vendors` | Vendor stores and approval | `/vendors` |
-| `products` | Categories, products, attributes, variants | `/showroom` |
+| `products` | Categories, products, attributes, variants | `/showroom`, `/products/:slug` |
 | `wishlist` | Saved products | `/wishlist` |
 | `cart` | Shopping cart | `/cart` |
 | `orders`, `payments` | Orders and payments | `/checkout`, `/order-placed` |
-| `reviews` | Reviews and ratings | Not added yet |
+| `reviews` | Reviews and ratings | `/products/:slug/reviews` |
+| `messages`, `custom designs` | Vendor chat and custom design requests | `/messages`, `/custom-designs` |
 
 ## Secrets
 

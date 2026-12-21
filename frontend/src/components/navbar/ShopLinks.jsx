@@ -1,16 +1,16 @@
-import { Heart, ShoppingBag } from 'lucide-react'
+import { Heart, MessageSquareText, Shirt, ShoppingBag } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { useShop } from '../../context/shopContext'
 import { PATHS } from '../../routes/paths'
 
-function ShopLink({ to, label, icon: Icon, iconClass = '', count, onNavigate }) {
+function ShopLink({ to, label, icon: Icon, iconClass = '', count, onNavigate, className = '' }) {
   return (
     <NavLink
       to={to}
       onClick={onNavigate}
-      aria-label={`${label}, ${count} ${count === 1 ? 'item' : 'items'}`}
+      aria-label={count === undefined ? label : `${label}, ${count} ${count === 1 ? 'item' : 'items'}`}
       className={({ isActive }) =>
-        `group relative inline-flex size-10.5 items-center justify-center rounded-full border transition-colors duration-200 hover:border-brand-light hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+        `group relative inline-flex size-10.5 items-center justify-center rounded-full border transition-colors duration-200 hover:border-brand-light hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className} ${
           isActive ? 'border-brand-light text-brand-light' : 'border-white/25 text-white/70'
         }`
       }
@@ -29,9 +29,11 @@ export default function ShopLinks({ onNavigate }) {
   const { cartLines, wishlistProducts } = useShop()
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5">
       <ShopLink to={PATHS.wishlist} label="Wishlist" icon={Heart} iconClass="group-aria-[current=page]:fill-current" count={wishlistProducts.length} onNavigate={onNavigate} />
       <ShopLink to={PATHS.cart} label="Cart" icon={ShoppingBag} count={cartLines.length} onNavigate={onNavigate} />
+      <ShopLink to={PATHS.messages} label="Messages" icon={MessageSquareText} onNavigate={onNavigate} className="max-sm:hidden" />
+      <ShopLink to={PATHS.customDesigns} label="My custom designs" icon={Shirt} onNavigate={onNavigate} className="max-sm:hidden" />
     </div>
   )
 }

@@ -7,7 +7,7 @@ import ShopLinks from './ShopLinks'
 import { SignInButton, SignUpLink } from './AuthActions'
 
 const MOBILE_MENU_ID = 'mobile-menu'
-const DESKTOP_QUERY = '(min-width: 768px)'
+const DESKTOP_QUERY = '(min-width: 1024px)'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,21 +40,21 @@ export default function Navbar() {
       >
         <Logo />
 
-        <div className="ml-auto flex items-center gap-2 md:gap-5 lg:gap-8">
+        <div className="ml-auto flex items-center gap-2 md:gap-4 xl:gap-8">
           <NavLinks
-            className="flex items-center gap-5 max-md:hidden lg:gap-8"
+            className="flex items-center gap-5 max-lg:hidden xl:gap-8"
             linkClassName="text-[15px] lg:text-base"
           />
           <ShopLinks onNavigate={closeMenu} />
-          <SignUpLink className="max-md:hidden lg:text-xl" />
-          <SignInButton className="h-11 px-6 max-md:hidden lg:h-12.5 lg:px-11 lg:text-xl" />
+          <SignUpLink className="max-lg:hidden xl:text-xl" />
+          <SignInButton className="h-11 px-6 max-lg:hidden xl:h-12.5 xl:px-11 xl:text-xl" />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex size-11 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand lg:hidden"
           >
             {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>

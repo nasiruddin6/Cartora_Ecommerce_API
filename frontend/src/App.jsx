@@ -1,7 +1,12 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
+import CustomDesignRequestPage from './pages/CustomDesignRequestPage'
+import CustomDesignsPage from './pages/CustomDesignsPage'
 import MessagePage from './pages/MessagePage'
+import MessagesPage from './pages/MessagesPage'
+import ProductDetailsPage from './pages/ProductDetailsPage'
+import ProductReviewsPage from './pages/ProductReviewsPage'
 import ShowroomDetailsPage from './pages/ShowroomDetailsPage'
 import ShowroomsPage from './pages/ShowroomsPage'
 import VendorPage from './pages/VendorPage'
@@ -21,7 +26,6 @@ import { PATHS } from './routes/paths'
 
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
-  [PATHS.product, 'Product Details'],
   [PATHS.topProducts, 'Top Products'],
   [PATHS.topRated, 'Top Rated'],
   [PATHS.hotDeals, 'Hot Deals'],
@@ -45,6 +49,13 @@ const router = createBrowserRouter([
       { path: PATHS.vendor, element: <VendorPage /> },
       { path: PATHS.showroom, element: <ShowroomsPage /> },
       { path: PATHS.showroomDetails, element: <ShowroomDetailsPage /> },
+
+      { path: PATHS.product, element: <ProductDetailsPage /> },
+      { path: PATHS.productReviews, element: <ProductReviewsPage /> },
+      { path: PATHS.customDesignRequest, element: <CustomDesignRequestPage /> },
+      { path: PATHS.customDesigns, element: <CustomDesignsPage /> },
+      { path: PATHS.messages, element: <MessagesPage /> },
+      { path: PATHS.conversation, element: <MessagesPage /> },
 
       { path: PATHS.wishlist, element: <WishlistPage /> },
       { path: PATHS.cart, element: <CartPage /> },

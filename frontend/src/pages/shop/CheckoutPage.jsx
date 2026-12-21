@@ -7,11 +7,13 @@ import PageIntro from '../../components/layout/PageIntro'
 import PageShell from '../../components/layout/PageShell'
 import EmptyState from '../../components/ui/EmptyState'
 import FormField from '../../components/ui/FormField'
+import { useInbox } from '../../context/inboxContext'
 import { useShop } from '../../context/shopContext'
 import { DELIVERY_CHARGE } from '../../data/checkout'
 import { COUNTRIES } from '../../data/regions'
 import useForm from '../../hooks/useForm'
 import { PATHS } from '../../routes/paths'
+import { getDesignLine } from '../../utils/designs'
 import { getSubtotal, roundToCents } from '../../utils/pricing'
 import { email, phone, required } from '../../utils/validation'
 
@@ -38,15 +40,20 @@ export default function CheckoutPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { cartLines, removeFromCart } = useShop()
+  const { designRequests, markOrdered } = useInbox()
   const [method, setMethod] = useState('delivery')
   const [coupon, setCoupon] = useState(null)
   const [tip, setTip] = useState(0)
 
-  // `?item=slug` checks out one cart item. Without it, the whole cart is used.
+  // `?design=id` orders an approved design request and `?item=id` one cart item.
+  // Without either, the whole cart is used.
   const onlyItem = searchParams.get('item')
-  const lines = onlyItem
-    ? cartLines.filter(({ product }) => product.slug === onlyItem)
-    : cartLines
+  const design = designRequests.find(
+    ({ id, status }) => id === searchParams.get('design') && status === 'approved',
+  )
+  let lines = cartLines
+  if (design) lines = [getDesignLine(design)]
+  else if (onlyItem) lines = cartLines.filter(({ id }) => id === onlyItem)
 
   const isDelivery = method === 'delivery'
   const subtotal = getSubtotal(lines)
@@ -63,10 +70,19 @@ export default function CheckoutPage() {
 
   // TODO: create the order and start the payment through the API once the backend is ready.
   const placeOrder = async () => {
-    const items = lines.map(({ product, quantity }) => ({ slug: product.slug, quantity }))
+    // Prices are kept with the order, as a quoted design costs more than the listed product.
+    const items = lines.map(({ id, product, size, quantity }) => ({
+      id,
+      slug: product.slug,
+      size,
+      quantity,
+      price: product.price,
+      discount: product.discount,
+    }))
     // Leave this page before emptying the cart, so the empty state never flashes.
     await navigate(PATHS.orderPlaced, { replace: true, state: { order: { items, totals } } })
-    removeFromCart(...items.map(({ slug }) => slug))
+    if (design) markOrdered(design.id)
+    else removeFromCart(...items.map(({ id }) => id))
   }
 
   const { values, setValue, handleSubmit, fieldProps } = useForm({
@@ -92,7 +108,7 @@ export default function CheckoutPage() {
   return (
     <PageShell>
       <PageIntro
-        backTo={PATHS.cart}
+        backTo={design ? PATHS.customDesigns : PATHS.cart}
         title="Checkout"
         text="One step away from your dream purchase."
       />

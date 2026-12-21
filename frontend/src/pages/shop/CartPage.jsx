@@ -1,5 +1,5 @@
 import { ShoppingBag } from 'lucide-react'
-import { Link } from 'react-router'
+import { createSearchParams, Link } from 'react-router'
 import PageIntro from '../../components/layout/PageIntro'
 import PageShell from '../../components/layout/PageShell'
 import Recommendations from '../../components/product/Recommendations'
@@ -16,6 +16,8 @@ import { formatPrice, getLineTotal, getSalePrice, getSubtotal } from '../../util
 
 const COLUMNS = ['Product', 'Price', 'Quantity', 'Subtotal']
 const GRID = 'lg:grid-cols-[2.2fr_0.8fr_1.1fr_0.9fr_204px]'
+
+const itemName = (product, size) => (size ? `${product.name}, size ${size}` : product.name)
 
 export default function CartPage() {
   const { cartLines, setQuantity, removeFromCart } = useShop()
@@ -48,19 +50,19 @@ export default function CartPage() {
             </div>
           }
         >
-          {cartLines.map(({ product, quantity }) => (
+          {cartLines.map(({ id, product, size, quantity, maxQuantity }) => (
             <li
-              key={product.slug}
+              key={id}
               className={`relative grid gap-4 py-4 lg:items-center ${GRID}`}
             >
-              <ItemProduct product={product} />
+              <ItemProduct product={product} size={size} />
               <ItemCell label="Price">{formatPrice(getSalePrice(product))}</ItemCell>
               <ItemCell label="Quantity">
                 <QuantityStepper
-                  name={product.name}
+                  name={itemName(product, size)}
                   value={quantity}
-                  max={product.stock}
-                  onChange={(next) => setQuantity(product.slug, next)}
+                  max={maxQuantity}
+                  onChange={(next) => setQuantity(id, next)}
                 />
               </ItemCell>
               <ItemCell label="Subtotal">
@@ -70,15 +72,15 @@ export default function CartPage() {
               </ItemCell>
               <div className="flex items-center gap-3">
                 <Link
-                  to={{ pathname: PATHS.checkout, search: `?item=${product.slug}` }}
-                  aria-label={`Check out ${product.name} only`}
+                  to={{ pathname: PATHS.checkout, search: createSearchParams({ item: id }).toString() }}
+                  aria-label={`Check out ${itemName(product, size)} only`}
                   className={`${pillButton} w-full lg:w-38`}
                 >
                   Check Out
                 </Link>
                 <RemoveButton
-                  label={`Remove ${product.name} from cart`}
-                  onClick={() => removeFromCart(product.slug)}
+                  label={`Remove ${itemName(product, size)} from cart`}
+                  onClick={() => removeFromCart(id)}
                 />
               </div>
             </li>
