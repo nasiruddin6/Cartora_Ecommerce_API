@@ -2,8 +2,8 @@ import { useId, useState } from 'react'
 import OtpInput from '../ui/OtpInput'
 import SubmitButton from '../ui/SubmitButton'
 
-// The design shows 5 boxes. Must match the code length the backend sends.
-const OTP_LENGTH = 5
+// Must match the code length the backend sends.
+const OTP_LENGTH = 6
 
 export default function OtpForm({ onVerify }) {
   const [digits, setDigits] = useState(() => Array(OTP_LENGTH).fill(''))

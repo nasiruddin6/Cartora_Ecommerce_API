@@ -46,7 +46,7 @@ export default function OtpInput({ digits, onChange, error, errorId }) {
   }
 
   return (
-    <div role="group" aria-label="Verification code" className="flex justify-between gap-2 sm:gap-6">
+    <div role="group" aria-label="Verification code" className="flex justify-between gap-2 sm:gap-4">
       {digits.map((digit, index) => (
         <input
           key={index}
