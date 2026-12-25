@@ -4,29 +4,30 @@ import { Link } from 'react-router'
 import PageHeader from '../../components/layout/PageHeader'
 import PageShell from '../../components/layout/PageShell'
 import ConfirmModal from '../../components/ui/ConfirmModal'
-import { PATHS } from '../../routes/paths'
+import { useAccountArea } from '../../context/accountArea'
 
 const rowStyle =
   'flex w-full items-center gap-3 rounded-lg px-4 py-3.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
 
 const LINKS = [
-  { label: 'Change Password', to: PATHS.changePassword, icon: KeyRound },
-  { label: 'Payment Methods', to: PATHS.paymentMethods, icon: CreditCard },
-  { label: 'Terms & Conditions', to: PATHS.terms, icon: FileText },
-  { label: 'Return Policy', to: PATHS.returnPolicy, icon: RotateCcw },
-  { label: 'Privacy Policy', to: PATHS.privacy, icon: ShieldCheck },
+  { label: 'Change Password', key: 'changePassword', icon: KeyRound },
+  { label: 'Payment Methods', key: 'paymentMethods', icon: CreditCard },
+  { label: 'Terms & Conditions', key: 'terms', icon: FileText },
+  { label: 'Return Policy', key: 'returnPolicy', icon: RotateCcw },
+  { label: 'Privacy Policy', key: 'privacy', icon: ShieldCheck },
 ]
 
 export default function SettingsPage() {
+  const { paths } = useAccountArea()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [notice, setNotice] = useState('')
 
   return (
     <PageShell>
-      <PageHeader title="Settings" backTo={PATHS.profile} />
+      <PageHeader title="Settings" backTo={paths.profile} />
       <div className="mx-auto max-w-120 space-y-3">
-        {LINKS.map(({ label, to, icon: Icon }) => (
-          <Link key={to} to={to} className={`${rowStyle} bg-white/6 hover:bg-linear-to-r hover:from-brand-blue/60 hover:to-brand`}>
+        {LINKS.map(({ label, key, icon: Icon }) => (
+          <Link key={key} to={paths[key]} className={`${rowStyle} bg-white/6 hover:bg-linear-to-r hover:from-brand-blue/60 hover:to-brand`}>
             <Icon aria-hidden="true" className="size-4 text-brand-light" />
             <span className="flex-1">{label}</span>
             <ChevronRight aria-hidden="true" className="size-4 text-white/50" />

@@ -7,13 +7,12 @@ import PageShell from '../../components/layout/PageShell'
 import ConfirmModal from '../../components/ui/ConfirmModal'
 import FormField from '../../components/ui/FormField'
 import SubmitButton from '../../components/ui/SubmitButton'
-import { useAccount } from '../../context/accountContext'
-import { MIN_WITHDRAWAL, SAMPLE_WALLET, WITHDRAWAL_FEE_PERCENT } from '../../data/account'
-import { PATHS } from '../../routes/paths'
+import { useAccountArea } from '../../context/accountArea'
+import { MIN_WITHDRAWAL, WITHDRAWAL_FEE_PERCENT } from '../../data/account'
 import { formatPrice, roundToCents } from '../../utils/pricing'
 
 export default function WithdrawPage() {
-  const { cards } = useAccount()
+  const { cards, paths, wallet } = useAccountArea()
   const [amount, setAmount] = useState('')
   const [cardId, setCardId] = useState('')
   const [errors, setErrors] = useState({})
@@ -28,7 +27,7 @@ export default function WithdrawPage() {
     const next = {}
     if (!amount.trim() || !(value > 0)) next.amount = 'Enter an amount.'
     else if (value < MIN_WITHDRAWAL) next.amount = `The minimum is ${formatPrice(MIN_WITHDRAWAL)}.`
-    else if (value > SAMPLE_WALLET.balance) next.amount = 'This is more than your balance.'
+    else if (value > wallet.balance) next.amount = 'This is more than your balance.'
     if (!cards.some(({ id }) => id === cardId)) next.card = 'Choose a card.'
     setErrors(next)
     setNotice('')
@@ -37,7 +36,7 @@ export default function WithdrawPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Withdraw Request" backTo={PATHS.wallet} />
+      <PageHeader title="Withdraw Request" backTo={paths.wallet} />
       <form onSubmit={handleSubmit} noValidate className="mx-auto max-w-120 space-y-6">
         <div>
           <FormField
@@ -52,7 +51,7 @@ export default function WithdrawPage() {
               setErrors((current) => ({ ...current, amount: '' }))
             }}
           />
-          <p className="mt-1.5 text-xs text-white/50">Available: {formatPrice(SAMPLE_WALLET.balance)}</p>
+          <p className="mt-1.5 text-xs text-white/50">Available: {formatPrice(wallet.balance)}</p>
         </div>
 
         <fieldset aria-describedby={errors.card ? 'card-error' : undefined}>
@@ -85,7 +84,7 @@ export default function WithdrawPage() {
         </fieldset>
 
         <Link
-          to={PATHS.addCard}
+          to={paths.addCard}
           className="flex h-11 items-center justify-center gap-2 rounded-lg border border-brand text-sm text-brand-light transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Plus aria-hidden="true" className="size-4" />

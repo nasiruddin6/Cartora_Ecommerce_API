@@ -50,7 +50,9 @@ frontend/
     ├── context/                ← cart and wishlist (ShopProvider), messages and design requests (InboxProvider),
     │                             profile and saved cards (AccountProvider), orders and deliveries (OrdersProvider),
     │                             events and invitations (EventsProvider),
-    │                             the vendor's shop, orders and customer chats (VendorProvider, inside VendorLayout)
+    │                             the vendor's shop, orders, products, profile, showrooms and chats (VendorProvider,
+    │                             inside VendorLayout), and accountArea.js, which gives the shared account pages
+    │                             the vendor's links, cards and wallet inside the vendor area
     ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, jobs, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
@@ -113,6 +115,7 @@ frontend/
         │                         detail cards, return and request actions, quote and reason modals
         │                         product card, product form, image and size pickers, Toggle
         │                         StatCard, PeriodSelect
+        ├── vendor-profile/     ← InfoCard, PhotoUpload, CategoryPicker, personal info, showroom and hours dialogs
         ├── vendor-signup/      ← ShowroomHours, CameraModal, hour helpers
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button

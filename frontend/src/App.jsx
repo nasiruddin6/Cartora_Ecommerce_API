@@ -53,7 +53,6 @@ import VerifyResetCodePage from './pages/auth/VerifyResetCodePage'
 import VendorApplicationPage from './pages/vendor/VendorApplicationPage'
 import VendorDashboardPage from './pages/vendor/VendorDashboardPage'
 import VendorMessagesPage from './pages/vendor/VendorMessagesPage'
-import VendorUpcomingPage from './pages/vendor/VendorUpcomingPage'
 import VendorOrdersPage from './pages/vendor/VendorOrdersPage'
 import VendorOrderDetailsPage from './pages/vendor/VendorOrderDetailsPage'
 import VendorReturnDetailsPage from './pages/vendor/VendorReturnDetailsPage'
@@ -65,17 +64,16 @@ import VendorProductFormPage from './pages/vendor/VendorProductFormPage'
 import VendorAnalyticsPage from './pages/vendor/VendorAnalyticsPage'
 import VendorAnalyticsDetailsPage from './pages/vendor/VendorAnalyticsDetailsPage'
 import VendorNotificationsPage from './pages/vendor/VendorNotificationsPage'
+import VendorProfilePage from './pages/vendor/VendorProfilePage'
+import VendorShowroomPage from './pages/vendor/VendorShowroomPage'
+import VendorAddShowroomPage from './pages/vendor/VendorAddShowroomPage'
+import VendorWalletPage from './pages/vendor/VendorWalletPage'
 import VendorLayout from './layouts/VendorLayout'
 import CartPage from './pages/shop/CartPage'
 import CheckoutPage from './pages/shop/CheckoutPage'
 import OrderPlacedPage from './pages/shop/OrderPlacedPage'
 import WishlistPage from './pages/shop/WishlistPage'
 import { PATHS } from './routes/paths'
-
-// Vendor pages whose designs come next.
-const UPCOMING_VENDOR_PAGES = [
-  [PATHS.vendorProfile, 'Shop Profile'],
-]
 
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
@@ -182,7 +180,18 @@ const router = createBrowserRouter([
       { path: PATHS.vendorAnalytics, element: <VendorAnalyticsPage /> },
       { path: PATHS.vendorAnalyticsProduct, element: <VendorAnalyticsDetailsPage /> },
       { path: PATHS.vendorNotifications, element: <VendorNotificationsPage /> },
-      ...UPCOMING_VENDOR_PAGES.map(([path, title]) => ({ path, element: <VendorUpcomingPage title={title} /> })),
+      { path: PATHS.vendorProfile, element: <VendorProfilePage /> },
+      { path: PATHS.vendorAddShowroom, element: <VendorAddShowroomPage /> },
+      { path: PATHS.vendorShowroom, element: <VendorShowroomPage /> },
+      { path: PATHS.vendorWallet, element: <VendorWalletPage /> },
+      { path: PATHS.vendorWithdraw, element: <WithdrawPage /> },
+      { path: PATHS.vendorPaymentMethods, element: <PaymentMethodsPage /> },
+      { path: PATHS.vendorAddCard, element: <AddCardPage /> },
+      { path: PATHS.vendorSettings, element: <SettingsPage /> },
+      { path: PATHS.vendorChangePassword, element: <ChangePasswordPage /> },
+      { path: PATHS.vendorTerms, element: <PolicyPage policy="terms" /> },
+      { path: PATHS.vendorPrivacy, element: <PolicyPage policy="privacy" /> },
+      { path: PATHS.vendorReturnPolicy, element: <PolicyPage policy="returns" /> },
     ],
   },
 ])

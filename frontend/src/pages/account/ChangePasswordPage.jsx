@@ -5,13 +5,14 @@ import PageShell from '../../components/layout/PageShell'
 import PasswordField from '../../components/ui/PasswordField'
 import SubmitButton from '../../components/ui/SubmitButton'
 import useForm from '../../hooks/useForm'
-import { PATHS } from '../../routes/paths'
+import { useAccountArea } from '../../context/accountArea'
 import { confirmPassword, newPassword } from '../../utils/validation'
 
 const differentPassword = (value, values) =>
   newPassword(value) || (value === values.current ? 'Choose a password you have not used here.' : '')
 
 export default function ChangePasswordPage() {
+  const { paths } = useAccountArea()
   const [notice, setNotice] = useState('')
   const { handleSubmit, fieldProps } = useForm({
     initialValues: { current: '', password: '', confirmPassword: '' },
@@ -26,7 +27,7 @@ export default function ChangePasswordPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Change Password" backTo={PATHS.settings} />
+      <PageHeader title="Change Password" backTo={paths.settings} />
       <form onSubmit={handleSubmit} noValidate className={`${accountCard} mx-auto max-w-120 space-y-5 p-5 sm:p-7`}>
         <PasswordField label="Current Password" autoComplete="current-password" {...fieldProps('current')} />
         <PasswordField label="New Password" autoComplete="new-password" {...fieldProps('password')} />

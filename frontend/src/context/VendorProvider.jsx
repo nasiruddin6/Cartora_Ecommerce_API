@@ -9,12 +9,17 @@ import {
   SAMPLE_VENDOR_ORDERS,
 } from '../data/vendorPortal'
 import { sampleVendorProducts } from '../data/vendorProducts'
+import { sampleVendorProfile, sampleVendorShowrooms, vendorWallet } from '../data/vendorAccount'
+import { AccountAreaContext, VENDOR_PATHS } from './accountArea'
 import { readList, writeList } from '../utils/storage'
 import { VendorContext } from './vendorContext'
 
 const ORDERS_KEY = 'cartora:vendor-orders'
 const REQUESTS_KEY = 'cartora:vendor-requests'
 const PRODUCTS_KEY = 'cartora:vendor-products'
+const PROFILE_KEY = 'cartora:vendor-profile'
+const SHOWROOMS_KEY = 'cartora:vendor-showrooms'
+const CARDS_KEY = 'cartora:vendor-cards'
 
 // Saved lists from an older shape are dropped, and the samples load instead.
 const loadOrders = () => {
@@ -33,6 +38,24 @@ const loadProducts = () => {
   return readList(PRODUCTS_KEY).filter((product) => product?.id && product.name && Array.isArray(product.images))
 }
 
+const loadProfile = () => {
+  const sample = sampleVendorProfile(PREVIEW_VENDOR)
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY))
+    return saved && typeof saved === 'object' ? { ...sample, ...saved } : sample
+  } catch {
+    return sample
+  }
+}
+
+const loadShowrooms = () => {
+  if (localStorage.getItem(SHOWROOMS_KEY) === null) return sampleVendorShowrooms(PREVIEW_VENDOR)
+  return readList(SHOWROOMS_KEY).filter((showroom) => showroom?.id && showroom.name && showroom.hours)
+}
+
+// Only the brand, last four digits and expiry are kept, never the full number or CVC.
+const loadCards = () => readList(CARDS_KEY).filter((card) => card?.id && /^\d{4}$/.test(card.last4))
+
 const byNewest = (key) => (a, b) => b[key] - a[key]
 
 /**
@@ -45,6 +68,10 @@ export default function VendorProvider({ children }) {
   const [requests, setRequests] = useState(loadRequests)
   const [chats, setChats] = useState(SAMPLE_CUSTOMER_CHATS)
   const [products, setProducts] = useState(loadProducts)
+  const [profile, setProfile] = useState(loadProfile)
+  const [showrooms, setShowrooms] = useState(loadShowrooms)
+  const [cards, setCards] = useState(loadCards)
+  useEffect(() => { writeList(CARDS_KEY, cards) }, [cards])
 
   useEffect(() => { writeList(ORDERS_KEY, orders) }, [orders])
   useEffect(() => { writeList(REQUESTS_KEY, requests) }, [requests])
@@ -59,6 +86,22 @@ export default function VendorProvider({ children }) {
   const commitProducts = (next) => {
     if (!writeList(PRODUCTS_KEY, next)) return false
     setProducts(next)
+    return true
+  }
+
+  // The profile and showrooms hold photos, so a full storage is reported like for products.
+  const commitProfile = (next) => {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(next))
+    } catch {
+      return false
+    }
+    setProfile(next)
+    return true
+  }
+  const commitShowrooms = (next) => {
+    if (!writeList(SHOWROOMS_KEY, next)) return false
+    setShowrooms(next)
     return true
   }
 
@@ -96,6 +139,18 @@ export default function VendorProvider({ children }) {
     getRequest: (id) => requests.find((item) => item.id === id),
     acceptRequest: (id, price) => updateRequest(id, { status: 'accepted', price }),
     declineRequest: (id, declineReason) => updateRequest(id, { status: 'declined', declineReason }),
+    profile,
+    /** Returns false when the change could not be saved. */
+    updateProfile: (changes) => commitProfile({ ...profile, ...changes }),
+    showrooms,
+    getShowroom: (id) => showrooms.find((item) => item.id === id),
+    /** Returns the new showroom's id, or null when it could not be saved. */
+    addShowroom: (data) => {
+      const id = `sr-${Date.now().toString(36)}`
+      return commitShowrooms([...showrooms, { ...data, id }]) ? id : null
+    },
+    updateShowroom: (id, changes) => commitShowrooms(showrooms.map((item) => (item.id === id ? { ...item, ...changes, id } : item))),
+    removeShowroom: (id) => commitShowrooms(showrooms.filter((item) => item.id !== id)),
     chats,
     /** Opens a conversation with a customer, starting an empty one if there is none yet. */
     startChat: (customer) =>
@@ -114,5 +169,19 @@ export default function VendorProvider({ children }) {
       ),
   }
 
-  return <VendorContext value={value}>{children}</VendorContext>
+  const accountArea = {
+    vendor: true,
+    paths: VENDOR_PATHS,
+    cards,
+    addCard: ({ brand, last4, expMonth, expYear, country }) =>
+      setCards((current) => [...current, { id: crypto.randomUUID(), brand, last4, expMonth, expYear, country }]),
+    removeCard: (id) => setCards((current) => current.filter((card) => card.id !== id)),
+    wallet: vendorWallet(orders),
+  }
+
+  return (
+    <VendorContext value={value}>
+      <AccountAreaContext value={accountArea}>{children}</AccountAreaContext>
+    </VendorContext>
+  )
 }

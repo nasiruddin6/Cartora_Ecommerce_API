@@ -5,19 +5,18 @@ import CardRow from '../../components/account/CardRow'
 import PageHeader from '../../components/layout/PageHeader'
 import PageShell from '../../components/layout/PageShell'
 import ConfirmModal from '../../components/ui/ConfirmModal'
-import { useAccount } from '../../context/accountContext'
-import { PATHS } from '../../routes/paths'
+import { useAccountArea } from '../../context/accountArea'
 
 export default function PaymentMethodsPage() {
-  const { cards, removeCard } = useAccount()
+  const { cards, removeCard, paths } = useAccountArea()
   const [deleting, setDeleting] = useState(null)
 
   return (
     <PageShell>
-      <PageHeader title="Payment Methods" backTo={PATHS.settings} />
+      <PageHeader title="Payment Methods" backTo={paths.settings} />
       <div className="mx-auto max-w-120">
         <Link
-          to={PATHS.addCard}
+          to={paths.addCard}
           className="flex h-11 items-center justify-center gap-2 rounded-lg border border-brand bg-brand/15 text-sm text-brand-light transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Plus aria-hidden="true" className="size-4" />

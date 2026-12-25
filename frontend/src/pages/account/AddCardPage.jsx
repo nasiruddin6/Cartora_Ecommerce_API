@@ -7,15 +7,14 @@ import PageShell from '../../components/layout/PageShell'
 import FormField from '../../components/ui/FormField'
 import Modal from '../../components/ui/Modal'
 import SubmitButton from '../../components/ui/SubmitButton'
-import { useAccount } from '../../context/accountContext'
+import { useAccountArea } from '../../context/accountArea'
 import { COUNTRIES } from '../../data/regions'
 import useForm from '../../hooks/useForm'
-import { PATHS } from '../../routes/paths'
 import { cardNumber, cvc, detectBrand, digitsOnly, expiry, formatCardNumber, formatExpiry, parseExpiry } from '../../utils/cards'
 import { required } from '../../utils/validation'
 
 export default function AddCardPage() {
-  const { addCard } = useAccount()
+  const { addCard, paths } = useAccountArea()
   const [added, setAdded] = useState(false)
 
   const { values, setValue, handleSubmit, fieldProps } = useForm({
@@ -38,7 +37,7 @@ export default function AddCardPage() {
 
   return (
     <PageShell>
-      <PageHeader title="Add Card" backTo={PATHS.paymentMethods} />
+      <PageHeader title="Add Card" backTo={paths.paymentMethods} />
       <form onSubmit={handleSubmit} noValidate className={`${accountCard} mx-auto max-w-120 space-y-5 p-5 sm:p-7`}>
         <div className="relative">
           <FormField
@@ -93,12 +92,12 @@ export default function AddCardPage() {
             Your card is saved. You can choose it when you withdraw from your wallet.
           </p>
           <Link
-            to={PATHS.wallet}
+            to={paths.wallet}
             className="mt-8 flex h-13 w-full items-center justify-center rounded-xl bg-brand font-medium transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Go To My Wallet
           </Link>
-          <Link to={PATHS.paymentMethods} className="mt-4 rounded-sm text-sm text-brand-light hover:text-white">
+          <Link to={paths.paymentMethods} className="mt-4 rounded-sm text-sm text-brand-light hover:text-white">
             View my cards
           </Link>
         </div>

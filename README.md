@@ -150,7 +150,13 @@ Closed roles stay listed but cannot be applied to.
 | `/vendor/analytics` | Units sold, order value, orders and returns for all time, 30 or 7 days, and the most selling products |
 | `/vendor/analytics/:id` | One product's sales: total sold, order value, returns, sold by size and recent sales |
 | `/vendor/notifications` | New orders, return and custom design requests, customer messages and stock alerts, with read state |
-| `/vendor/profile` | Linked, coming next |
+| `/vendor/profile` | Owner photo, personal information (edited in a dialog), and My Showrooms |
+| `/vendor/showrooms/:id` | One showroom: business logo, name, categories, address and weekly hours, each edited in a dialog |
+| `/vendor/showrooms/new` | Add a showroom with its logo, categories, address and hours |
+| `/vendor/wallet` | Balance and history worked out from delivered orders minus refunds, with payment method and withdraw |
+| `/vendor/wallet/withdraw`, `/vendor/payment-methods`, `/vendor/payment-methods/add` | Withdraw request and the vendor's own saved cards |
+| `/vendor/settings`, `/vendor/settings/password` | Settings and change password |
+| `/vendor/terms`, `/vendor/privacy`, `/vendor/return-policy` | The policies, inside the vendor area |
 
 The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
 previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
@@ -165,6 +171,10 @@ the products API is connected. Analytics are worked out from the orders: every o
 and items returned for a refund are taken off. Notifications are built from the shop's own orders, requests,
 messages and stock, and the bell in the vendor navbar shows how many are unread. Payment and account
 notices from Cartora (payouts, ID checks) need the backend, so none are shown yet.
+The settings, password, policy, withdraw and card pages are shared with the shopper side: inside the
+vendor area they use the vendor's own links, cards and wallet. As on the shopper side, only a card's
+brand, last 4 digits and expiry are kept, and withdrawals, password changes and account deletion say
+plainly that they are not connected yet.
 
 **Notifications**
 
