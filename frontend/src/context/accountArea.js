@@ -21,6 +21,7 @@ export const CUSTOMER_PATHS = {
   terms: PATHS.terms,
   privacy: PATHS.privacy,
   returnPolicy: PATHS.returnPolicy,
+  cookies: PATHS.cookies,
 }
 
 export const VENDOR_PATHS = {
@@ -34,6 +35,7 @@ export const VENDOR_PATHS = {
   terms: PATHS.vendorTerms,
   privacy: PATHS.vendorPrivacy,
   returnPolicy: PATHS.vendorReturnPolicy,
+  cookies: PATHS.vendorCookies,
 }
 
 export function useAccountArea() {

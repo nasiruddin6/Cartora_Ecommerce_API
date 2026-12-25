@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronRight, CreditCard, FileText, KeyRound, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react'
+import { ChevronRight, Cookie, CreditCard, FileText, KeyRound, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
 import PageHeader from '../../components/layout/PageHeader'
 import PageShell from '../../components/layout/PageShell'
@@ -15,6 +15,7 @@ const LINKS = [
   { label: 'Terms & Conditions', key: 'terms', icon: FileText },
   { label: 'Return Policy', key: 'returnPolicy', icon: RotateCcw },
   { label: 'Privacy Policy', key: 'privacy', icon: ShieldCheck },
+  { label: 'Cookie Policy', key: 'cookies', icon: Cookie },
 ]
 
 export default function SettingsPage() {

@@ -37,4 +37,15 @@ export const POLICIES = {
       ['Damaged or wrong items', ['Report a damaged, faulty or wrong item within 24 hours of delivery, with photos, so we can help quickly.']],
     ],
   },
+  cookies: {
+    title: 'Cookie Policy',
+    intro: 'This policy explains what Cartora keeps in your browser and why. Cartora does not use advertising or tracking cookies.',
+    sections: [
+      ['What we keep in your browser', ['Cartora uses your browser’s local storage to remember your cart, wishlist, saved addresses, orders, events, notification read state and profile on this device. Card details are limited to the brand, last 4 digits and expiry; full card numbers and security codes are never stored.', 'During sign up, your chosen role, email and referral code are kept in session storage until you finish or close the tab. Your password is never stored.']],
+      ['Vendor area', ['If you use the vendor area, your shop’s products, order changes, showrooms, profile and saved cards are kept in local storage on this device.']],
+      ['Cookies', ['Cartora does not set advertising, analytics or third-party tracking cookies. When sign in is connected, a secure cookie or token may be used to keep you signed in, and this policy will be updated first.']],
+      ['Your choices', ['You can clear this data at any time from your browser settings. Clearing it empties your cart and wishlist on this device and signs you out.']],
+      ['Changes', ['We will update this page before Cartora starts using any new cookies or storage.']],
+    ],
+  },
 }

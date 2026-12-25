@@ -156,7 +156,7 @@ Closed roles stay listed but cannot be applied to.
 | `/vendor/wallet` | Balance and history worked out from delivered orders minus refunds, with payment method and withdraw |
 | `/vendor/wallet/withdraw`, `/vendor/payment-methods`, `/vendor/payment-methods/add` | Withdraw request and the vendor's own saved cards |
 | `/vendor/settings`, `/vendor/settings/password` | Settings and change password |
-| `/vendor/terms`, `/vendor/privacy`, `/vendor/return-policy` | The policies, inside the vendor area |
+| `/vendor/terms`, `/vendor/privacy`, `/vendor/return-policy`, `/vendor/cookies` | The policies, inside the vendor area |
 
 The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
 previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
@@ -195,7 +195,8 @@ count.
 | `/settings`, `/settings/password` | Settings, change password and delete account |
 | `/wallet`, `/wallet/withdraw` | Balance, history, add money and withdraw requests |
 | `/payment-methods`, `/payment-methods/add` | Saved cards, add or delete a card |
-| `/terms`, `/privacy`, `/return-policy` | Policy pages (draft text) |
+| `/terms`, `/privacy`, `/return-policy`, `/cookies` | Policy pages (draft text). The Cookie Policy lists what is kept in the browser |
+| `/about` | About Cartora: how it works, what it cares about, and how to sell on it |
 
 The profile and saved cards are kept in the browser. A saved card keeps only its brand, last 4
 digits and expiry: the full number and CVC are never stored. Adding money, withdrawing, changing
@@ -233,7 +234,7 @@ when there is no camera. The application is not sent to admins yet, and the last
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
-and support messages are not sent. The About and Cookie pages are not built yet and show "This page is coming soon."
+and support messages are not sent.
 
 ## Planned backend
 

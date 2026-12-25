@@ -27,6 +27,7 @@ import SettingsPage from './pages/account/SettingsPage'
 import WalletPage from './pages/account/WalletPage'
 import WithdrawPage from './pages/account/WithdrawPage'
 import PolicyPage from './pages/PolicyPage'
+import AboutPage from './pages/AboutPage'
 import DiscountsPage from './pages/DiscountsPage'
 import FaqsPage from './pages/FaqsPage'
 import HotDealsPage from './pages/HotDealsPage'
@@ -74,12 +75,6 @@ import CheckoutPage from './pages/shop/CheckoutPage'
 import OrderPlacedPage from './pages/shop/OrderPlacedPage'
 import WishlistPage from './pages/shop/WishlistPage'
 import { PATHS } from './routes/paths'
-
-// Pages that are linked but not built yet.
-const UPCOMING_PAGES = [
-  [PATHS.about, 'About Cartora'],
-  [PATHS.cookies, 'Cookie Policy'],
-]
 
 const router = createBrowserRouter([
   {
@@ -136,6 +131,8 @@ const router = createBrowserRouter([
       { path: PATHS.terms, element: <PolicyPage policy="terms" /> },
       { path: PATHS.privacy, element: <PolicyPage policy="privacy" /> },
       { path: PATHS.returnPolicy, element: <PolicyPage policy="returns" /> },
+      { path: PATHS.cookies, element: <PolicyPage policy="cookies" /> },
+      { path: PATHS.about, element: <AboutPage /> },
 
       { path: PATHS.wishlist, element: <WishlistPage /> },
       { path: PATHS.cart, element: <CartPage /> },
@@ -151,10 +148,6 @@ const router = createBrowserRouter([
       { path: PATHS.resetPassword, element: <ResetPasswordPage /> },
       { path: PATHS.vendorApply, element: <VendorApplicationPage /> },
 
-      ...UPCOMING_PAGES.map(([path, title]) => ({
-        path,
-        element: <MessagePage title={title} text="This page is coming soon." />,
-      })),
       {
         path: '*',
         element: <MessagePage title="Page not found" text="The page you opened does not exist." />,
@@ -192,6 +185,7 @@ const router = createBrowserRouter([
       { path: PATHS.vendorTerms, element: <PolicyPage policy="terms" /> },
       { path: PATHS.vendorPrivacy, element: <PolicyPage policy="privacy" /> },
       { path: PATHS.vendorReturnPolicy, element: <PolicyPage policy="returns" /> },
+      { path: PATHS.vendorCookies, element: <PolicyPage policy="cookies" /> },
     ],
   },
 ])

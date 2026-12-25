@@ -63,8 +63,9 @@ frontend/
     │   ├── ProductDetailsPage.jsx, ProductReviewsPage.jsx
     │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
     │   ├── NotificationsPage.jsx
-    │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
-    │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
+    │   ├── MessagePage.jsx     ← "not found" messages (page, product, vendor, job…)
+    │   ├── PolicyPage.jsx      ← terms, privacy, return and cookie policy, from src/data/policies.js
+    │   ├── AboutPage.jsx       ← about Cartora
     │   ├── dashboard/          ← dashboard, order details, return request, delivery requests
     │   ├── vendor/             ← vendor application, shop dashboard and customer messages
     │   ├── careers/            ← careers list, job details, job application

@@ -86,6 +86,7 @@ export const PATHS = {
   vendorTerms: '/vendor/terms',
   vendorPrivacy: '/vendor/privacy',
   vendorReturnPolicy: '/vendor/return-policy',
+  vendorCookies: '/vendor/cookies',
 
   about: '/about',
   careers: '/careers',
