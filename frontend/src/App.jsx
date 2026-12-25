@@ -9,6 +9,7 @@ import ReturnRequestPage from './pages/dashboard/ReturnRequestPage'
 import AddCardPage from './pages/account/AddCardPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
 import EditProfilePage from './pages/account/EditProfilePage'
+import NotificationsPage from './pages/NotificationsPage'
 import CareersPage from './pages/careers/CareersPage'
 import JobApplicationPage from './pages/careers/JobApplicationPage'
 import JobDetailsPage from './pages/careers/JobDetailsPage'
@@ -49,6 +50,7 @@ import SignUpPage from './pages/auth/SignUpPage'
 import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import VerifyPhonePage from './pages/auth/VerifyPhonePage'
 import VerifyResetCodePage from './pages/auth/VerifyResetCodePage'
+import VendorApplicationPage from './pages/vendor/VendorApplicationPage'
 import CartPage from './pages/shop/CartPage'
 import CheckoutPage from './pages/shop/CheckoutPage'
 import OrderPlacedPage from './pages/shop/OrderPlacedPage'
@@ -95,6 +97,7 @@ const router = createBrowserRouter([
       { path: PATHS.profile, element: <ProfilePage /> },
       { path: PATHS.editProfile, element: <EditProfilePage /> },
       { path: PATHS.careers, element: <CareersPage /> },
+      { path: PATHS.notifications, element: <NotificationsPage /> },
       { path: PATHS.job, element: <JobDetailsPage /> },
       { path: PATHS.jobApply, element: <JobApplicationPage /> },
       { path: PATHS.events, element: <EventsPage /> },
@@ -128,6 +131,7 @@ const router = createBrowserRouter([
       { path: PATHS.forgotPassword, element: <ForgotPasswordPage /> },
       { path: PATHS.verifyResetCode, element: <VerifyResetCodePage /> },
       { path: PATHS.resetPassword, element: <ResetPasswordPage /> },
+      { path: PATHS.vendorApply, element: <VendorApplicationPage /> },
 
       ...UPCOMING_PAGES.map(([path, title]) => ({
         path,

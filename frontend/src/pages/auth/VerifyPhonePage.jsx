@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router'
 import AuthCard from '../../components/auth/AuthCard'
 import OtpForm from '../../components/auth/OtpForm'
 import { PATHS } from '../../routes/paths'
+import { readSignup } from '../../utils/signup'
 
 export default function VerifyPhonePage() {
   const navigate = useNavigate()
@@ -18,7 +19,7 @@ export default function VerifyPhonePage() {
       }
     >
       {/* TODO: verify and resend the code with the API once the backend is ready. */}
-      <OtpForm onVerify={() => navigate(PATHS.login)} />
+      <OtpForm onVerify={() => navigate(readSignup().role === 'vendor' ? PATHS.vendorApply : PATHS.login)} />
       <div className="mt-10 text-center text-base text-muted sm:text-xl sm:leading-8">
         <p>Didn’t receive the code?</p>
         <button

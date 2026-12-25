@@ -58,9 +58,11 @@ export const PATHS = {
   forgotPassword: '/forgot-password',
   verifyResetCode: '/forgot-password/verify',
   resetPassword: '/reset-password',
+  vendorApply: '/vendor/apply',
 
   about: '/about',
   careers: '/careers',
+  notifications: '/notifications',
   job: '/careers/:slug',
   jobApply: '/careers/:slug/apply',
   faqs: '/faqs',

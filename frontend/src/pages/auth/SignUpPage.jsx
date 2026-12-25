@@ -1,4 +1,4 @@
-import { Mail, Phone, UserRound } from 'lucide-react'
+import { Mail, Phone, Ticket, UserRound } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import AuthCard from '../../components/auth/AuthCard'
 import RoleSelector from '../../components/auth/RoleSelector'
@@ -8,6 +8,7 @@ import SubmitButton from '../../components/ui/SubmitButton'
 import TextField from '../../components/ui/TextField'
 import useForm from '../../hooks/useForm'
 import { PATHS } from '../../routes/paths'
+import { saveSignup } from '../../utils/signup'
 import * as validate from '../../utils/validation'
 
 export default function SignUpPage() {
@@ -21,6 +22,7 @@ export default function SignUpPage() {
       email: '',
       password: '',
       confirmPassword: '',
+      referral: '',
       agreed: false,
     },
     validators: {
@@ -30,10 +32,14 @@ export default function SignUpPage() {
       email: validate.email,
       password: validate.newPassword,
       confirmPassword: validate.confirmPassword,
+      referral: (value) => (!value.trim() || /^[A-Za-z0-9-]{4,20}$/.test(value.trim()) ? '' : 'Use 4–20 letters, numbers or dashes.'),
       agreed: (value) => (value ? '' : 'Accept the terms to continue.'),
     },
     // TODO: call the registration API once the backend is ready.
-    onSubmit: () => navigate(PATHS.verifyEmail),
+    onSubmit: (form) => {
+      saveSignup({ role: form.role, email: form.email.trim(), referral: form.role === 'vendor' ? form.referral.trim() : '' })
+      navigate(PATHS.verifyEmail)
+    },
   })
 
   return (
@@ -50,6 +56,12 @@ export default function SignUpPage() {
       <form onSubmit={handleSubmit} noValidate>
         <div className="space-y-4">
           <RoleSelector value={values.role} onChange={(role) => setValue('role', role)} />
+          {values.role === 'vendor' && (
+            <p role="note" className="rounded-2xl border border-amber-300/60 bg-amber-300/10 px-5 py-3 text-sm text-amber-200">
+              <strong className="font-semibold">Note:</strong> Vendor accounts need admin approval. After you verify your
+              email and phone, you will add your showroom details and a photo for review.
+            </p>
+          )}
           <TextField
             label="Name as on NID"
             icon={UserRound}
@@ -81,6 +93,15 @@ export default function SignUpPage() {
             autoComplete="email"
             {...fieldProps('email')}
           />
+          {values.role === 'vendor' && (
+            <TextField
+              label="Referral Code (optional)"
+              icon={Ticket}
+              placeholder="Enter your manager’s code"
+              autoCapitalize="characters"
+              {...fieldProps('referral')}
+            />
+          )}
           <PasswordField
             label="Create Password"
             autoComplete="new-password"

@@ -58,22 +58,27 @@ frontend/
     │   ├── DiscountsPage.jsx, FaqsPage.jsx
     │   ├── ProductDetailsPage.jsx, ProductReviewsPage.jsx
     │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
+    │   ├── NotificationsPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
     │   ├── dashboard/          ← dashboard, order details, return request, delivery requests
+    │   ├── vendor/             ← vendor application (showroom details and selfie)
     │   ├── careers/            ← careers list, job details, job application
     │   ├── events/             ← events list, event form, designs, explore, sizes, invites
     │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card
     │   ├── shop/               ← wishlist, cart, checkout and order placed pages
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
-    │   └── useForm.js          ← form values, errors and submit handling
+    │   ├── useForm.js          ← form values, errors and submit handling
+    │   └── useNotifications.js ← notifications with read state, shared by the navbar and the page
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
     │   ├── cards.js            ← card number, expiry and CVC checks and formatting
     │   ├── address.js          ← address field validators shared by the dashboard forms
     │   ├── images.js           ← shrink photos to small squares for browser storage
     │   ├── tips.js             ← tip amount checks
+    │   ├── notifications.js    ← notifications built from orders, design requests and events
+    │   ├── signup.js           ← sign up role and email kept between the verify screens
     │   ├── dates.js            ← "3 hours ago", times, dates and event dates
     │   ├── designs.js          ← an approved design request as a checkout line
     │   ├── storage.js          ← safe localStorage read and write
@@ -97,6 +102,7 @@ frontend/
         ├── support/            ← SupportChat, QuickActions
         ├── ui/                 ← shared pieces: form fields, Modal, ConfirmModal, FileDrop, SearchBar, CardGrid, BackButton, TextLink
         ├── vendor/             ← VendorCard
+        ├── vendor-signup/      ← ShowroomHours, CameraModal, hour helpers
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button
             ├── Logo.jsx        ← "Cartora" gradient text logo

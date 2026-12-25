@@ -8,7 +8,7 @@ const MAX_MB = 5
  * Image picker with drag and drop and a preview.
  * `value` is `{ name, url }` or null. The url is a local object URL.
  */
-export default function FileDrop({ label, value, onChange, error }) {
+export default function FileDrop({ label, value, onChange, error, name, previewAlt = 'Chosen design' }) {
   const id = useId()
   const [typeError, setTypeError] = useState('')
   const [dragging, setDragging] = useState(false)
@@ -32,7 +32,7 @@ export default function FileDrop({ label, value, onChange, error }) {
     <div>
       {value ? (
         <div className="relative mx-auto w-fit">
-          <img src={value.url} alt={`Chosen design: ${value.name}`} className="max-h-60 rounded-lg object-contain" />
+          <img src={value.url} alt={`${previewAlt}: ${value.name}`} className="max-h-60 rounded-lg object-contain" />
           <button
             type="button"
             onClick={clear}
@@ -64,6 +64,7 @@ export default function FileDrop({ label, value, onChange, error }) {
           <span className="text-sm text-white/55">Drop an image here or browse. JPG, PNG or WebP, up to {MAX_MB} MB.</span>
           <input
             id={id}
+            name={name}
             type="file"
             accept={TYPES.join(',')}
             aria-invalid={Boolean(message)}

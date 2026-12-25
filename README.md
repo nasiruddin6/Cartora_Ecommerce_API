@@ -132,6 +132,17 @@ The roles are samples. Applications are checked in the browser but not sent anyw
 page says so. A CV must be a PDF, DOC or DOCX up to 5 MB; it stays on the applicant's device.
 Closed roles stay listed but cannot be applied to.
 
+**Notifications**
+
+| Route | Page |
+| --- | --- |
+| `/notifications` | Updates on orders, returns, custom design requests and event invitations |
+
+Notifications are built from the orders, design requests and events saved in the browser, so they
+never claim something that did not happen (no "payment successful" while payments are not
+connected). Read and unread state is saved in the browser, and the navbar bell shows the unread
+count.
+
 **Profile, wallet and settings**
 
 | Route | Page |
@@ -169,6 +180,12 @@ browser so it shows up in the dashboard. No payment is taken. The sample coupon 
 | `/forgot-password` | Request a password reset |
 | `/forgot-password/verify` | Enter the reset code |
 | `/reset-password` | Create a new password |
+| `/vendor/apply` | Vendor sign up, after the phone is verified: NID photo, showroom name, category, address, weekly hours, then a selfie |
+
+Choosing "Vendor" on the sign up form adds an optional referral code and a note that vendor
+accounts need admin approval. Between screens only the role, email and referral code are kept
+(in `sessionStorage`), never the password. The selfie uses the device camera, or a chosen photo
+when there is no camera. The application is not sent to admins yet, and the last screen says so.
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
