@@ -14,7 +14,7 @@ export default function TextField({ label, icon: Icon, error, trailing, ...input
           error ? 'border-danger' : 'border-transparent'
         }`}
       >
-        <Icon aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={1.75} />
+        {Icon && <Icon aria-hidden="true" className="size-5 shrink-0 text-accent" strokeWidth={1.75} />}
         <input
           id={id}
           aria-invalid={Boolean(error)}

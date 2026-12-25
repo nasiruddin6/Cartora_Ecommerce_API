@@ -120,6 +120,18 @@ orders for everyone. With "By Participants" each guest checks out their own outf
 saved in the browser. Invitation emails are not sent and guest sizes do not reach the host yet,
 and the pages say so. Events marked "Sample" show how it works, including the invitations.
 
+**Careers**
+
+| Route | Page |
+| --- | --- |
+| `/careers` | Open roles with search and location and workplace filters |
+| `/careers/:slug` | Role details, salary, deadline and similar roles |
+| `/careers/:slug/apply` | Application: personal info, CV, work experience, education, certificates, skills, languages and references |
+
+The roles are samples. Applications are checked in the browser but not sent anywhere yet, and the
+page says so. A CV must be a PDF, DOC or DOCX up to 5 MB; it stays on the applicant's device.
+Closed roles stay listed but cannot be applied to.
+
 **Profile, wallet and settings**
 
 | Route | Page |
@@ -160,7 +172,7 @@ browser so it shows up in the dashboard. No payment is taken. The sample coupon 
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
-and support messages are not sent. The About, Careers and Cookie pages are not built yet and show "This page is coming soon."
+and support messages are not sent. The About and Cookie pages are not built yet and show "This page is coming soon."
 
 ## Planned backend
 

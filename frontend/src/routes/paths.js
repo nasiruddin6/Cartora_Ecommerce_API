@@ -61,6 +61,8 @@ export const PATHS = {
 
   about: '/about',
   careers: '/careers',
+  job: '/careers/:slug',
+  jobApply: '/careers/:slug/apply',
   faqs: '/faqs',
   terms: '/terms',
   returnPolicy: '/return-policy',

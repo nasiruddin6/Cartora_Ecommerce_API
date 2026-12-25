@@ -49,7 +49,7 @@ frontend/
     ├── context/                ← cart and wishlist (ShopProvider), messages and design requests (InboxProvider),
     │                             profile and saved cards (AccountProvider), orders and deliveries (OrdersProvider),
     │                             events and invitations (EventsProvider)
-    ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements, FAQs
+    ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, jobs, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
     │   │   ShowroomsPage.jsx, ShowroomDetailsPage.jsx
@@ -61,6 +61,7 @@ frontend/
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
     │   ├── dashboard/          ← dashboard, order details, return request, delivery requests
+    │   ├── careers/            ← careers list, job details, job application
     │   ├── events/             ← events list, event form, designs, explore, sizes, invites
     │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card
     │   ├── shop/               ← wishlist, cart, checkout and order placed pages
@@ -83,6 +84,7 @@ frontend/
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
         ├── chat/               ← ConversationList, ChatPanel, MessageComposer
         ├── dashboard/          ← OrderCard, StatusBadge, StarRating, review and report dialogs, address fields
+        ├── careers/            ← JobCard, JobMeta, CvUpload, RepeatSection, application fields and checks
         ├── checkout/           ← address, order summary, coupon and tip dialogs
         ├── designs/            ← measurements menu and form
         ├── events/             ← EventCard, GuestName, useEventFromUrl

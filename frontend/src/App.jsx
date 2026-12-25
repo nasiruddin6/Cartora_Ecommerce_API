@@ -9,6 +9,9 @@ import ReturnRequestPage from './pages/dashboard/ReturnRequestPage'
 import AddCardPage from './pages/account/AddCardPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
 import EditProfilePage from './pages/account/EditProfilePage'
+import CareersPage from './pages/careers/CareersPage'
+import JobApplicationPage from './pages/careers/JobApplicationPage'
+import JobDetailsPage from './pages/careers/JobDetailsPage'
 import EventDesignsPage from './pages/events/EventDesignsPage'
 import EventFormPage from './pages/events/EventFormPage'
 import EventInvitesPage from './pages/events/EventInvitesPage'
@@ -55,7 +58,6 @@ import { PATHS } from './routes/paths'
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
   [PATHS.about, 'About Cartora'],
-  [PATHS.careers, 'Careers'],
   [PATHS.cookies, 'Cookie Policy'],
 ]
 
@@ -92,6 +94,9 @@ const router = createBrowserRouter([
 
       { path: PATHS.profile, element: <ProfilePage /> },
       { path: PATHS.editProfile, element: <EditProfilePage /> },
+      { path: PATHS.careers, element: <CareersPage /> },
+      { path: PATHS.job, element: <JobDetailsPage /> },
+      { path: PATHS.jobApply, element: <JobApplicationPage /> },
       { path: PATHS.events, element: <EventsPage /> },
       { path: PATHS.newEvent, element: <EventFormPage /> },
       { path: PATHS.editEvent, element: <EventFormPage /> },
