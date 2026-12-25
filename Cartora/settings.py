@@ -231,6 +231,10 @@ SPECTACULAR_SETTINGS = {
         'PaymentStatusEnum': 'app.payments.models.Payment.Status',
     },
     'SCHEMA_PATH_PREFIX': r'/api/',
+    # The docs pages load Swagger UI and ReDoc from a CDN. Fixed versions keep them from breaking
+    # when a new major version comes out (ReDoc 3 no longer runs from a plain <script> tag).
+    'SWAGGER_UI_DIST': 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0',
+    'REDOC_DIST': 'https://cdn.jsdelivr.net/npm/redoc@2.5.4',
 }
 
 # Email codes (OTP)
