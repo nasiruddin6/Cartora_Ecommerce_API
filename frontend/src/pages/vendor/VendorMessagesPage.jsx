@@ -34,6 +34,9 @@ function Conversation({ chat }) {
         </div>
       </header>
       <div ref={listRef} aria-live="polite" className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
+        {chat.messages.length === 0 && (
+          <p className="m-auto max-w-72 text-center text-sm text-white/55">Start the conversation with {chat.customer}.</p>
+        )}
         {chat.messages.map(({ id, mine, text, sentAt }) => (
           <div key={id} className={`flex max-w-[85%] flex-col gap-1 sm:max-w-[70%] ${mine ? 'items-end self-end' : 'items-start'}`}>
             <p className={`rounded-2xl px-4 py-3 text-sm wrap-break-word whitespace-pre-wrap ${mine ? 'rounded-br-none bg-white/15' : 'rounded-bl-none bg-brand/35'}`}>
@@ -58,7 +61,8 @@ export default function VendorMessagesPage() {
   const { id } = useParams()
   const { chats } = useVendor()
   const chat = chats.find((item) => item.id === id)
-  const list = chats.toSorted((a, b) => b.messages.at(-1).sentAt - a.messages.at(-1).sentAt)
+  const lastAt = (item) => item.messages.at(-1)?.sentAt ?? Infinity
+  const list = chats.toSorted((a, b) => lastAt(b) - lastAt(a))
 
   return (
     <div>
@@ -80,9 +84,9 @@ export default function VendorMessagesPage() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
                         <span className="truncate font-medium">{item.customer}</span>
-                        <span className="shrink-0 text-xs text-white/45">{formatTimeAgo(last.sentAt)}</span>
+                        {last && <span className="shrink-0 text-xs text-white/45">{formatTimeAgo(last.sentAt)}</span>}
                       </span>
-                      <span className="mt-0.5 block truncate text-sm text-white/55">{last.mine ? `You: ${last.text}` : last.text}</span>
+                      <span className="mt-0.5 block truncate text-sm text-white/55">{!last ? 'No messages yet' : last.mine ? `You: ${last.text}` : last.text}</span>
                     </span>
                   </NavLink>
                 </li>

@@ -72,6 +72,7 @@ frontend/
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
     │   ├── useForm.js          ← form values, errors and submit handling
+    │   ├── useListParams.js    ← list filter, search and page kept in the URL
     │   └── useNotifications.js ← notifications with read state, shared by the navbar and the page
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
@@ -102,9 +103,10 @@ frontend/
         ├── shop/               ← rows and buttons shared by the cart and wishlist
         ├── showroom/           ← ShowroomCard, ShowroomFilters, ShowroomLocation
         ├── support/            ← SupportChat, QuickActions
-        ├── ui/                 ← shared pieces: form fields, Modal, ConfirmModal, FileDrop, SearchBar, CardGrid, BackButton, TextLink
+        ├── ui/                 ← shared pieces: form fields, Modal, ConfirmModal, Pagination, FileDrop, SearchBar, CardGrid, BackButton, TextLink
         ├── vendor/             ← VendorCard
-        ├── vendor-portal/      ← VendorNavbar, VendorSidebar, OrderStatusSelect, CustomerAvatar
+        ├── vendor-portal/      ← VendorNavbar, VendorSidebar, OrderStatusSelect, CustomerAvatar, list tools,
+        │                         detail cards, return and request actions, quote and reason modals
         ├── vendor-signup/      ← ShowroomHours, CameraModal, hour helpers
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button

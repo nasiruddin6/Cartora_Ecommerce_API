@@ -63,7 +63,7 @@ export default function VendorDashboardPage() {
                 <tr key={order.id}>
                   <td className={`${td} font-medium`}>{order.orderNumber}</td>
                   <td className={`${td} text-white/75`}>{formatDateTime(order.placedAt)}</td>
-                  <td className={td}>{order.customer}</td>
+                  <td className={td}>{order.customer.name}</td>
                   <td className={td}>{formatPrice(orderTotal(order))}</td>
                   <td className={td}><OrderStatusSelect order={order} onChange={(status) => setOrderStatus(order.id, status)} /></td>
                   <td className={`${td} text-right`}>

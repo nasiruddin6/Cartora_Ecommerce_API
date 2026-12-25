@@ -4,3 +4,8 @@ export const vendorCard =
 
 export const smallButton =
   'inline-flex h-8 items-center justify-center rounded-md bg-brand px-3 text-xs font-medium whitespace-nowrap transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+
+export const actionButton =
+  'inline-flex h-10 cursor-pointer items-center justify-center rounded-lg px-6 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
+export const acceptButton = `${actionButton} bg-accent hover:bg-accent-light`
+export const declineButton = `${actionButton} border border-danger/70 text-[#ff7d9d] hover:bg-danger hover:text-white`

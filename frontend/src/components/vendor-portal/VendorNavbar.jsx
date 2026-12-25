@@ -1,10 +1,10 @@
-import { Bell, MessageSquareText, PackagePlus, UserRound } from 'lucide-react'
+import { Bell, Inbox, MessageSquareText, UserRound } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { PATHS } from '../../routes/paths'
 import Logo from '../navbar/Logo'
 
 const ICON_LINKS = [
-  { to: PATHS.vendorAddProduct, label: 'Add a product', icon: PackagePlus },
+  { to: PATHS.vendorRequests, label: 'Custom requests', icon: Inbox },
   { to: PATHS.vendorMessages, label: 'Customer messages', icon: MessageSquareText },
   { to: PATHS.vendorNotifications, label: 'Notifications', icon: Bell },
   { to: PATHS.vendorProfile, label: 'Shop profile', icon: UserRound },

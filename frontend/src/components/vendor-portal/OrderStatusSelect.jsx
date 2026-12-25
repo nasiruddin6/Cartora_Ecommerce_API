@@ -1,28 +1,24 @@
 import { ChevronDown } from 'lucide-react'
-import { ORDER_STATUSES } from '../../data/orders'
-import { VENDOR_ORDER_STEPS } from '../../data/vendorPortal'
+import { nextSteps, orderStatus } from '../../data/vendorPortal'
 import StatusBadge from '../dashboard/StatusBadge'
 
-const STYLES = {
-  placed: 'bg-amber-400/15 text-amber-300',
-  ready: 'bg-brand/25 text-[#c99bff]',
-  picked: 'bg-brand-blue/20 text-[#9cc3ff]',
-}
-
-/** Lets the vendor move an order to a later step. Completed orders show a plain badge. */
+/** A dropdown of the steps the vendor may set next, or a plain badge when it is out of their hands. */
 export default function OrderStatusSelect({ order, onChange }) {
-  if (order.status === 'completed') return <StatusBadge status={ORDER_STATUSES.completed} />
+  const status = orderStatus(order)
+  const steps = nextSteps(order)
+  if (steps.length === 0) return <StatusBadge status={status} />
 
-  const steps = VENDOR_ORDER_STEPS.slice(VENDOR_ORDER_STEPS.indexOf(order.status))
+  const labelOf = (step) => orderStatus({ ...order, status: step }).label
   return (
     <div className="relative inline-block">
       <select
         aria-label={`Status of order ${order.orderNumber}`}
         value={order.status}
         onChange={(event) => onChange(event.target.value)}
-        className={`h-8 cursor-pointer appearance-none rounded-sm pr-7 pl-3 text-xs outline-none focus-visible:outline-2 focus-visible:outline-brand *:bg-field *:text-white ${STYLES[order.status]}`}
+        className={`h-8 cursor-pointer appearance-none rounded-sm pr-7 pl-3 text-xs outline-none focus-visible:outline-2 focus-visible:outline-brand *:bg-field *:text-white ${status.style}`}
       >
-        {steps.map((step) => <option key={step} value={step}>{ORDER_STATUSES[step].label}</option>)}
+        <option value={order.status}>{status.label}</option>
+        {steps.map((step) => <option key={step} value={step}>{labelOf(step)}</option>)}
       </select>
       <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2" />
     </div>

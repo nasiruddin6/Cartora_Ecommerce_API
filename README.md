@@ -138,13 +138,20 @@ Closed roles stay listed but cannot be applied to.
 | --- | --- |
 | `/vendor` | Shop dashboard: pending and completed orders, total sales, products, recent orders and products |
 | `/vendor/messages`, `/vendor/messages/:id` | Conversations with customers |
-| `/vendor/orders`, `/vendor/products`, `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
+| `/vendor/orders` | Order history with Orders and Returns tabs, status filter, search and pages of 10 |
+| `/vendor/orders/:id` | One order: each item, the total, customer details, status and a chat button |
+| `/vendor/returns/:id` | One return: accept, or decline with a reason; mark as received; report a problem |
+| `/vendor/custom-requests` | Custom design requests: accept with a price per piece, or decline with a reason |
+| `/vendor/custom-requests/:id` | One custom request with the design details and the customer |
+| `/vendor/products`, `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
 
 The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
 previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
-the top. A vendor can move an order forward (placed, ready, picked up, completed) but never back;
-changes are saved in the browser. Orders, customers and messages are samples, and replies are not
-sent.
+the top. A vendor can move an order forward but never back: placed, processing, ready for pickup.
+After that the driver takes over (driver accepted, picked up, delivered), and only a customer pickup
+can be marked as collected by the vendor. Returns go requested, accepted, received; a declined
+return or request keeps its reason. Changes are saved in the browser. Orders, returns, requests,
+customers and messages are samples; replies, prices and problem reports are not sent to anyone yet.
 
 **Notifications**
 

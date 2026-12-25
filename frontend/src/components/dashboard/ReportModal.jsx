@@ -3,8 +3,8 @@ import Modal from '../ui/Modal'
 import SubmitButton from '../ui/SubmitButton'
 import ImageUploads from './ImageUploads'
 
-/** Report a declined return to the Cartora team. */
-export default function ReportModal({ open, onClose, onSubmit }) {
+/** Report a problem with a return to the Cartora team. */
+export default function ReportModal({ open, onClose, onSubmit, text = 'Your report goes to the Cartora team.' }) {
   const [images, setImages] = useState([])
   const [reason, setReason] = useState('')
   const [error, setError] = useState('')
@@ -20,7 +20,7 @@ export default function ReportModal({ open, onClose, onSubmit }) {
 
   return (
     <Modal open={open} onClose={onClose} title="Report">
-      <p className="mt-2 text-center text-sm text-white/70">Your report goes to the Cartora team.</p>
+      <p className="mt-2 text-center text-sm text-white/70">{text}</p>
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <ImageUploads label="Upload Images (optional)" value={images} onChange={setImages} />
         <div>

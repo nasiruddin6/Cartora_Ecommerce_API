@@ -54,6 +54,11 @@ import VendorApplicationPage from './pages/vendor/VendorApplicationPage'
 import VendorDashboardPage from './pages/vendor/VendorDashboardPage'
 import VendorMessagesPage from './pages/vendor/VendorMessagesPage'
 import VendorUpcomingPage from './pages/vendor/VendorUpcomingPage'
+import VendorOrdersPage from './pages/vendor/VendorOrdersPage'
+import VendorOrderDetailsPage from './pages/vendor/VendorOrderDetailsPage'
+import VendorReturnDetailsPage from './pages/vendor/VendorReturnDetailsPage'
+import VendorRequestsPage from './pages/vendor/VendorRequestsPage'
+import VendorRequestDetailsPage from './pages/vendor/VendorRequestDetailsPage'
 import VendorLayout from './layouts/VendorLayout'
 import CartPage from './pages/shop/CartPage'
 import CheckoutPage from './pages/shop/CheckoutPage'
@@ -63,8 +68,6 @@ import { PATHS } from './routes/paths'
 
 // Vendor pages whose designs come next.
 const UPCOMING_VENDOR_PAGES = [
-  [PATHS.vendorOrders, 'Order History'],
-  [PATHS.vendorOrder, 'Order Details'],
   [PATHS.vendorProducts, 'My Products'],
   [PATHS.vendorAddProduct, 'Add a Product'],
   [PATHS.vendorAnalytics, 'Analytics'],
@@ -165,6 +168,11 @@ const router = createBrowserRouter([
       { index: true, element: <VendorDashboardPage /> },
       { path: PATHS.vendorMessages, element: <VendorMessagesPage /> },
       { path: PATHS.vendorConversation, element: <VendorMessagesPage /> },
+      { path: PATHS.vendorOrders, element: <VendorOrdersPage /> },
+      { path: PATHS.vendorOrder, element: <VendorOrderDetailsPage /> },
+      { path: PATHS.vendorReturn, element: <VendorReturnDetailsPage /> },
+      { path: PATHS.vendorRequests, element: <VendorRequestsPage /> },
+      { path: PATHS.vendorRequest, element: <VendorRequestDetailsPage /> },
       ...UPCOMING_VENDOR_PAGES.map(([path, title]) => ({ path, element: <VendorUpcomingPage title={title} /> })),
     ],
   },
