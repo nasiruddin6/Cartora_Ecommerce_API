@@ -5,7 +5,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
 | Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Customer storefront, product details, custom designs, messages, profile, wallet, cart, checkout and auth screens done, on sample data |
-| Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
+| Backend | Python 3.13, Django 6.1, Django REST Framework, JWT | [`backend/`](backend/) | REST API done and tested: auth with email OTP, vendors, products with variants, cart, orders, payments, reviews, wishlist, API docs |
 
 ## Repository layout
 
@@ -13,10 +13,9 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 Cartora-Ecommerce-API/
 ├── README.md        ← this file: project overview
 ├── .gitignore       ← ignore rules for the whole repo (Node + Python)
-└── frontend/        ← React + Vite app (see frontend/README.md)
+├── frontend/        ← React + Vite app (see frontend/README.md)
+└── backend/         ← Django REST API (see backend/README.md)
 ```
-
-The Django backend will be added later as `backend/`, next to `frontend/`.
 
 ## Quick start (frontend)
 
@@ -236,9 +235,66 @@ The forms validate input in the browser, but no API is connected yet: no account
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
 and support messages are not sent.
 
-## Planned backend
+## Backend
 
-Its route paths already follow the planned Django apps:
+The REST API lives in [`backend/`](backend/). Its full documentation is in
+[`backend/README.md`](backend/README.md): setup, environment variables, every endpoint, the
+payment flow and tests. The frontend does not call the API yet; it still runs on sample data.
+
+### Features
+
+- User registration with email OTP verification (6-digit code, expiry, resend, attempt limit)
+- JWT authentication (login, token refresh, logout with token blacklist)
+- Role-based users (customer, vendor, admin); unverified users cannot log in
+- Vendor shops with admin approval
+- Product catalog with nested categories, brands, discounts and size/stock management through
+  variants
+- Vendor-defined product attributes (Size, Color, Material, Storage, Weight or any custom name)
+- Cart, orders (transactions, stock taken and restored, price snapshots), payments (cash on
+  delivery and a signed-webhook sandbox gateway), reviews (verified purchase, star breakdown)
+  and wishlist
+- Storefront filters, sorting, optional pagination, flash sales, new arrivals, best sellers and
+  facets
+- Rate limiting (throttling) on sensitive endpoints
+- Auto-generated API docs (Swagger UI and ReDoc)
+
+### Tech stack
+
+- Python 3.13
+- Django 6.1
+- Django REST Framework
+- djangorestframework-simplejwt
+- drf-spectacular (Swagger / OpenAPI)
+- python-decouple (environment variables)
+- django-phonenumber-field
+- SQLite (default database), or PostgreSQL with `DB_ENGINE=postgres`
+
+### Quick start (backend)
+
+```bash
+cd backend
+uv venv --python 3.13 .venv && source .venv/bin/activate   # or: python3.13 -m venv .venv
+uv pip install -r requirements.txt                         # or: pip install -r requirements.txt
+cp .env.example .env                                       # then set SECRET_KEY
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed_demo                                 # optional sample data
+python manage.py runserver
+```
+
+### API documentation
+
+| Documentation | URL |
+| --- | --- |
+| Swagger UI | http://127.0.0.1:8000/swagger/ |
+| ReDoc | http://127.0.0.1:8000/redoc/ |
+| OpenAPI schema | http://127.0.0.1:8000/schema/ |
+
+Run the tests with `python manage.py test` (113 tests).
+
+### How the frontend maps to the API
+
+The frontend route paths already follow the Django apps:
 
 | Django app | Purpose | Frontend route |
 | --- | --- | --- |
@@ -247,10 +303,10 @@ Its route paths already follow the planned Django apps:
 | `products` | Categories, products, attributes, variants | `/showroom`, `/products/:slug` |
 | `wishlist` | Saved products | `/wishlist` |
 | `cart` | Shopping cart | `/cart` |
-| `orders`, `payments` | Orders, returns, deliveries and payments | `/checkout`, `/order-placed`, `/dashboard`, `/deliveries` |
+| `orders`, `payments` | Orders, order status and payments (returns and delivery requests are not in the API yet) | `/checkout`, `/order-placed`, `/dashboard`, `/deliveries` |
 | `reviews` | Reviews and ratings | `/products/:slug/reviews` |
-| `messages`, `custom designs` | Vendor chat and custom design requests | `/messages`, `/custom-designs` |
-| `wallet`, `payouts` | Wallet balance, top-ups, withdrawals and saved cards | `/wallet`, `/payment-methods` |
+| not built yet | Vendor chat and custom design requests | `/messages`, `/custom-designs` |
+| not built yet | Wallet balance, top-ups, withdrawals and saved cards | `/wallet`, `/payment-methods` |
 
 ## Secrets
 
