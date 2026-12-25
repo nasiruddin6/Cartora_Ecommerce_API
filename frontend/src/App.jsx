@@ -1,6 +1,16 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
+import AddCardPage from './pages/account/AddCardPage'
+import ChangePasswordPage from './pages/account/ChangePasswordPage'
+import EditProfilePage from './pages/account/EditProfilePage'
+import EventsPage from './pages/account/EventsPage'
+import PaymentMethodsPage from './pages/account/PaymentMethodsPage'
+import ProfilePage from './pages/account/ProfilePage'
+import SettingsPage from './pages/account/SettingsPage'
+import WalletPage from './pages/account/WalletPage'
+import WithdrawPage from './pages/account/WithdrawPage'
+import PolicyPage from './pages/PolicyPage'
 import DiscountsPage from './pages/DiscountsPage'
 import FaqsPage from './pages/FaqsPage'
 import HotDealsPage from './pages/HotDealsPage'
@@ -34,8 +44,6 @@ import { PATHS } from './routes/paths'
 const UPCOMING_PAGES = [
   [PATHS.about, 'About Cartora'],
   [PATHS.careers, 'Careers'],
-  [PATHS.terms, 'Terms of Service'],
-  [PATHS.privacy, 'Privacy Policy'],
   [PATHS.cookies, 'Cookie Policy'],
 ]
 
@@ -63,6 +71,19 @@ const router = createBrowserRouter([
       { path: PATHS.customDesigns, element: <CustomDesignsPage /> },
       { path: PATHS.messages, element: <MessagesPage /> },
       { path: PATHS.conversation, element: <MessagesPage /> },
+
+      { path: PATHS.profile, element: <ProfilePage /> },
+      { path: PATHS.editProfile, element: <EditProfilePage /> },
+      { path: PATHS.events, element: <EventsPage /> },
+      { path: PATHS.settings, element: <SettingsPage /> },
+      { path: PATHS.changePassword, element: <ChangePasswordPage /> },
+      { path: PATHS.wallet, element: <WalletPage /> },
+      { path: PATHS.withdraw, element: <WithdrawPage /> },
+      { path: PATHS.paymentMethods, element: <PaymentMethodsPage /> },
+      { path: PATHS.addCard, element: <AddCardPage /> },
+      { path: PATHS.terms, element: <PolicyPage policy="terms" /> },
+      { path: PATHS.privacy, element: <PolicyPage policy="privacy" /> },
+      { path: PATHS.returnPolicy, element: <PolicyPage policy="returns" /> },
 
       { path: PATHS.wishlist, element: <WishlistPage /> },
       { path: PATHS.cart, element: <CartPage /> },

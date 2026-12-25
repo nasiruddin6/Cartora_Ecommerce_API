@@ -13,4 +13,5 @@ export const AUTH_LINKS = {
 export const INBOX_LINKS = [
   { label: 'Messages', to: PATHS.messages },
   { label: 'My Custom Designs', to: PATHS.customDesigns },
+  { label: 'My Profile', to: PATHS.profile },
 ]

@@ -46,7 +46,8 @@ frontend/
     ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
-    ├── context/                ← cart, wishlist and events (ShopProvider), messages and design requests (InboxProvider)
+    ├── context/                ← cart, wishlist and events (ShopProvider), messages and design requests (InboxProvider),
+    │                             profile and saved cards (AccountProvider)
     ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
@@ -57,18 +58,22 @@ frontend/
     │   ├── ProductDetailsPage.jsx, ProductReviewsPage.jsx
     │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
+    │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
+    │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card, events
     │   ├── shop/               ← wishlist, cart, checkout and order placed pages
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
     │   └── useForm.js          ← form values, errors and submit handling
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
+    │   ├── cards.js            ← card number, expiry and CVC checks and formatting
     │   ├── dates.js            ← "3 hours ago", times and dates
     │   ├── designs.js          ← an approved design request as a checkout line
     │   ├── storage.js          ← safe localStorage read and write
     │   ├── search.js           ← word matching for the search boxes
     │   └── validation.js       ← validation rules and error messages
     └── components/
+        ├── account/            ← Avatar, AvatarPicker, CardRow, logout and payment method dialogs
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
         ├── chat/               ← ConversationList, ChatPanel, MessageComposer
         ├── checkout/           ← address, order summary, coupon and tip dialogs
@@ -165,6 +170,8 @@ The menu closes when you pick a link, press `Escape`, or widen the screen past 1
 - No backend API is connected yet. Search for `TODO` in `src/` to find where each call goes.
 - Before launch, replace the placeholder contact details in `src/config/site.js`.
 - Photos are from [Unsplash](https://unsplash.com/license), free to use under its license.
+- Policy text in `src/data/policies.js` is a draft. Have it reviewed before launch.
+- The withdrawal fee and minimum are in `src/data/account.js`. The backend must apply the real ones.
 - FAQ questions and answers are in `src/data/faqs.js`. Check them against the final policies.
 - Size charts are in `src/data/sizes.js` and the measurement fields in `src/data/measurements.js`.
 - The code length is `OTP_LENGTH` in `src/components/auth/OtpForm.jsx`. It must match the backend.

@@ -4,7 +4,7 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Customer storefront, product details, custom designs, messages, cart, checkout and auth screens done, on sample data |
+| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Customer storefront, product details, custom designs, messages, profile, wallet, cart, checkout and auth screens done, on sample data |
 | Backend | Django REST Framework, PostgreSQL, JWT | `backend/` (not created yet) | Planned |
 
 ## Repository layout
@@ -41,7 +41,7 @@ The customer side of the Figma designs, built for desktop, tablet and mobile. Th
 
 - Logo: "Cartora", links to `/`
 - Links: Vendors (`/vendors`), Showroom (`/showroom`)
-- Icons: wishlist and cart (with item counts), messages and custom designs
+- Icons: wishlist and cart (with item counts), messages, custom designs and profile
 - Auth actions: Sign Up (`/register`), Sign In (`/login`)
 - A hamburger menu below 1024px
 
@@ -89,6 +89,22 @@ Each size of a product is its own cart item, and the cart never holds more units
 stock. Messages last until the page reloads and are not sent to vendors. Design requests are
 saved in the browser. The approved and cancelled requests, the events and the reviews are samples.
 
+**Profile, wallet and settings**
+
+| Route | Page |
+| --- | --- |
+| `/profile`, `/profile/edit` | Profile info, and editing it with a profile photo |
+| `/events` | The shopper's events and the products added to each |
+| `/settings`, `/settings/password` | Settings, change password and delete account |
+| `/wallet`, `/wallet/withdraw` | Balance, history, add money and withdraw requests |
+| `/payment-methods`, `/payment-methods/add` | Saved cards, add or delete a card |
+| `/terms`, `/privacy`, `/return-policy` | Policy pages (draft text) |
+
+The profile and saved cards are kept in the browser. A saved card keeps only its brand, last 4
+digits and expiry: the full number and CVC are never stored. Adding money, withdrawing, changing
+the password, logging out and deleting the account are not connected yet, and the pages say so.
+The wallet balance and history are samples.
+
 **Wishlist, cart and checkout**
 
 | Route | Page |
@@ -114,7 +130,7 @@ stored and no payment is taken. The sample coupon is `CARTORA10`.
 
 The forms validate input in the browser, but no API is connected yet: no account is created and
 any complete code is accepted. Products, prices, ratings, vendors and showrooms are sample data,
-and support messages are not sent. The About, Careers, Terms, Privacy and Cookie pages are not built yet and show "This page is coming soon."
+and support messages are not sent. The About, Careers and Cookie pages are not built yet and show "This page is coming soon."
 
 ## Planned backend
 
@@ -122,7 +138,7 @@ Its route paths already follow the planned Django apps:
 
 | Django app | Purpose | Frontend route |
 | --- | --- | --- |
-| `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login` and the other auth routes |
+| `users` | Registration, email OTP, JWT login, profiles | `/register`, `/login`, `/profile`, `/settings` |
 | `vendors` | Vendor stores and approval | `/vendors` |
 | `products` | Categories, products, attributes, variants | `/showroom`, `/products/:slug` |
 | `wishlist` | Saved products | `/wishlist` |
@@ -130,6 +146,7 @@ Its route paths already follow the planned Django apps:
 | `orders`, `payments` | Orders and payments | `/checkout`, `/order-placed` |
 | `reviews` | Reviews and ratings | `/products/:slug/reviews` |
 | `messages`, `custom designs` | Vendor chat and custom design requests | `/messages`, `/custom-designs` |
+| `wallet`, `payouts` | Wallet balance, top-ups, withdrawals and saved cards | `/wallet`, `/payment-methods` |
 
 ## Secrets
 

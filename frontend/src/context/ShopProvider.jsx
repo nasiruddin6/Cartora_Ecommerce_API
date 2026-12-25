@@ -107,6 +107,12 @@ export default function ShopProvider({ children }) {
     toggleWishlist,
     isInEvent,
     addToEvent,
+    getEventProducts: (eventId) =>
+      eventItems.filter((item) => item.eventId === eventId).map((item) => getProduct(item.slug)),
+    removeFromEvent: (eventId, slug) =>
+      setEventItems((current) =>
+        current.filter((item) => !(item.eventId === eventId && item.slug === slug)),
+      ),
   }
 
   return <ShopContext value={value}>{children}</ShopContext>

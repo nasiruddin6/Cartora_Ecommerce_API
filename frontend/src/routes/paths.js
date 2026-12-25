@@ -27,6 +27,16 @@ export const PATHS = {
   conversation: '/messages/:slug',
   customDesigns: '/custom-designs',
 
+  profile: '/profile',
+  editProfile: '/profile/edit',
+  events: '/events',
+  settings: '/settings',
+  changePassword: '/settings/password',
+  wallet: '/wallet',
+  withdraw: '/wallet/withdraw',
+  paymentMethods: '/payment-methods',
+  addCard: '/payment-methods/add',
+
   register: '/register',
   verifyEmail: '/verify-email',
   verifyPhone: '/verify-phone',
@@ -39,6 +49,7 @@ export const PATHS = {
   careers: '/careers',
   faqs: '/faqs',
   terms: '/terms',
+  returnPolicy: '/return-policy',
   privacy: '/privacy',
   cookies: '/cookies',
 }

@@ -1,4 +1,4 @@
-import { Heart, MessageSquareText, Shirt, ShoppingBag } from 'lucide-react'
+import { Heart, MessageSquareText, Shirt, ShoppingBag, UserRound } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { useShop } from '../../context/shopContext'
 import { PATHS } from '../../routes/paths'
@@ -34,6 +34,7 @@ export default function ShopLinks({ onNavigate }) {
       <ShopLink to={PATHS.cart} label="Cart" icon={ShoppingBag} count={cartLines.length} onNavigate={onNavigate} />
       <ShopLink to={PATHS.messages} label="Messages" icon={MessageSquareText} onNavigate={onNavigate} className="max-sm:hidden" />
       <ShopLink to={PATHS.customDesigns} label="My custom designs" icon={Shirt} onNavigate={onNavigate} className="max-sm:hidden" />
+      <ShopLink to={PATHS.profile} label="My profile" icon={UserRound} onNavigate={onNavigate} className="max-sm:hidden" />
     </div>
   )
 }
