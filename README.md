@@ -132,6 +132,20 @@ The roles are samples. Applications are checked in the browser but not sent anyw
 page says so. A CV must be a PDF, DOC or DOCX up to 5 MB; it stays on the applicant's device.
 Closed roles stay listed but cannot be applied to.
 
+**Vendor area**
+
+| Route | Page |
+| --- | --- |
+| `/vendor` | Shop dashboard: pending and completed orders, total sales, products, recent orders and products |
+| `/vendor/messages`, `/vendor/messages/:id` | Conversations with customers |
+| `/vendor/orders`, `/vendor/products`, `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
+
+The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
+previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
+the top. A vendor can move an order forward (placed, ready, picked up, completed) but never back;
+changes are saved in the browser. Orders, customers and messages are samples, and replies are not
+sent.
+
 **Notifications**
 
 | Route | Page |

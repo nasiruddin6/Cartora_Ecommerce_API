@@ -42,13 +42,15 @@ frontend/
     ├── routes/
     │   └── paths.js            ← every URL path in one place
     ├── layouts/
-    │   └── RootLayout.jsx      ← Navbar, current page, footer and support chat
+    │   ├── RootLayout.jsx      ← Navbar, current page, footer and support chat
+    │   └── VendorLayout.jsx    ← vendor navbar, shop navigation and page area under /vendor
     ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
     ├── context/                ← cart and wishlist (ShopProvider), messages and design requests (InboxProvider),
     │                             profile and saved cards (AccountProvider), orders and deliveries (OrdersProvider),
-    │                             events and invitations (EventsProvider)
+    │                             events and invitations (EventsProvider),
+    │                             the vendor's shop, orders and customer chats (VendorProvider, inside VendorLayout)
     ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, jobs, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
@@ -62,7 +64,7 @@ frontend/
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
     │   ├── dashboard/          ← dashboard, order details, return request, delivery requests
-    │   ├── vendor/             ← vendor application (showroom details and selfie)
+    │   ├── vendor/             ← vendor application, shop dashboard and customer messages
     │   ├── careers/            ← careers list, job details, job application
     │   ├── events/             ← events list, event form, designs, explore, sizes, invites
     │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card
@@ -102,6 +104,7 @@ frontend/
         ├── support/            ← SupportChat, QuickActions
         ├── ui/                 ← shared pieces: form fields, Modal, ConfirmModal, FileDrop, SearchBar, CardGrid, BackButton, TextLink
         ├── vendor/             ← VendorCard
+        ├── vendor-portal/      ← VendorNavbar, VendorSidebar, OrderStatusSelect, CustomerAvatar
         ├── vendor-signup/      ← ShowroomHours, CameraModal, hour helpers
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button

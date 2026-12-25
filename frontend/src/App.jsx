@@ -51,11 +51,26 @@ import VerifyEmailPage from './pages/auth/VerifyEmailPage'
 import VerifyPhonePage from './pages/auth/VerifyPhonePage'
 import VerifyResetCodePage from './pages/auth/VerifyResetCodePage'
 import VendorApplicationPage from './pages/vendor/VendorApplicationPage'
+import VendorDashboardPage from './pages/vendor/VendorDashboardPage'
+import VendorMessagesPage from './pages/vendor/VendorMessagesPage'
+import VendorUpcomingPage from './pages/vendor/VendorUpcomingPage'
+import VendorLayout from './layouts/VendorLayout'
 import CartPage from './pages/shop/CartPage'
 import CheckoutPage from './pages/shop/CheckoutPage'
 import OrderPlacedPage from './pages/shop/OrderPlacedPage'
 import WishlistPage from './pages/shop/WishlistPage'
 import { PATHS } from './routes/paths'
+
+// Vendor pages whose designs come next.
+const UPCOMING_VENDOR_PAGES = [
+  [PATHS.vendorOrders, 'Order History'],
+  [PATHS.vendorOrder, 'Order Details'],
+  [PATHS.vendorProducts, 'My Products'],
+  [PATHS.vendorAddProduct, 'Add a Product'],
+  [PATHS.vendorAnalytics, 'Analytics'],
+  [PATHS.vendorNotifications, 'Notifications'],
+  [PATHS.vendorProfile, 'Shop Profile'],
+]
 
 // Pages that are linked but not built yet.
 const UPCOMING_PAGES = [
@@ -141,6 +156,16 @@ const router = createBrowserRouter([
         path: '*',
         element: <MessagePage title="Page not found" text="The page you opened does not exist." />,
       },
+    ],
+  },
+  {
+    path: PATHS.vendorDashboard,
+    element: <VendorLayout />,
+    children: [
+      { index: true, element: <VendorDashboardPage /> },
+      { path: PATHS.vendorMessages, element: <VendorMessagesPage /> },
+      { path: PATHS.vendorConversation, element: <VendorMessagesPage /> },
+      ...UPCOMING_VENDOR_PAGES.map(([path, title]) => ({ path, element: <VendorUpcomingPage title={title} /> })),
     ],
   },
 ])
