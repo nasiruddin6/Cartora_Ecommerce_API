@@ -5,7 +5,8 @@ import ProductActions from './ProductActions'
 import RatingStars from './RatingStars'
 import VendorBadge from './VendorBadge'
 
-export default function ProductCard({ product }) {
+/** `to` replaces the link to the product page. `actions` adds buttons under the card. */
+export default function ProductCard({ product, to, actions }) {
   const { slug, name, vendor, image, price, discount, rating, reviews, customizable } = product
 
   return (
@@ -53,13 +54,14 @@ export default function ProductCard({ product }) {
         </div>
         <h3 className="text-lg font-medium lg:text-xl">
           <Link
-            to={generatePath(PATHS.product, { slug })}
+            to={to ?? generatePath(PATHS.product, { slug })}
             className="outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand"
           >
             {name}
           </Link>
         </h3>
         <VendorBadge vendor={vendor} />
+        {actions && <div className="relative z-10 mt-2 flex gap-2">{actions}</div>}
       </div>
     </article>
   )

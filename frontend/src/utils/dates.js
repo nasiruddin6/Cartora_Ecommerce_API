@@ -23,3 +23,11 @@ export const formatDateTime = (date) => dateTime.format(date)
 const time = new Intl.DateTimeFormat('en', { timeStyle: 'short' })
 
 export const formatTime = (timestamp) => time.format(timestamp)
+
+const eventDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium' })
+
+/** Formats an event's "YYYY-MM-DD" date and "HH:MM" time in the shopper's locale. */
+export const formatEventDate = (date, time) => {
+  const value = new Date(`${date}T${time || '00:00'}`)
+  return Number.isNaN(value.getTime()) ? date : time ? dateTime.format(value) : eventDate.format(value)
+}

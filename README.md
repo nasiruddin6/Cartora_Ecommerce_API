@@ -87,14 +87,44 @@ Each product list has its own search and category filter, kept in the URL (for e
 
 Each size of a product is its own cart item, and the cart never holds more units than are in
 stock. Messages last until the page reloads and are not sent to vendors. Design requests are
-saved in the browser. The approved and cancelled requests, the events and the reviews are samples.
+saved in the browser. The approved and cancelled requests and the reviews are samples.
+
+**Customer dashboard**
+
+| Route | Page |
+| --- | --- |
+| `/dashboard` | Orders and Returns tabs. Leave a review or reward the driver |
+| `/dashboard/orders/:id` | One order item: buy again, request a return, or follow up a return |
+| `/dashboard/orders/:id/return` | Return request with photos, reason and pickup address |
+| `/deliveries`, `/deliveries/new` | Delivery requests to send products to someone else |
+
+Orders placed at checkout are saved in the browser and show up here, one row per item, since
+each vendor ships separately. Only the backend will move an order forward (ready, picked up,
+completed), so rows marked "Sample" show those states. Reviews, rewards, reports and delivery
+requests are not sent anywhere yet, and the pages say so.
+
+**Events**
+
+| Route | Page |
+| --- | --- |
+| `/events` | Created and Invitations tabs |
+| `/events/new`, `/events/:id/edit` | Create or edit an event: title, date and time, address, who buys, description |
+| `/events/:id` | The designs picked for an event |
+| `/events/:id/explore` | Search the catalogue and add designs to an event |
+| `/events/:id/products/:slug` | One event design: check out, or send your size to the host |
+| `/events/:id/sizes/:slug` | The host sets each guest's size and adds them all to the cart |
+| `/events/:id/invite`, `/events/:id/invites` | Invite friends by email, and the guest list with order status |
+
+An event is bought one of two ways. With "By Creator" the host collects every guest's size and
+orders for everyone. With "By Participants" each guest checks out their own outfit. Events are
+saved in the browser. Invitation emails are not sent and guest sizes do not reach the host yet,
+and the pages say so. Events marked "Sample" show how it works, including the invitations.
 
 **Profile, wallet and settings**
 
 | Route | Page |
 | --- | --- |
 | `/profile`, `/profile/edit` | Profile info, and editing it with a profile photo |
-| `/events` | The shopper's events and the products added to each |
 | `/settings`, `/settings/password` | Settings, change password and delete account |
 | `/wallet`, `/wallet/withdraw` | Balance, history, add money and withdraw requests |
 | `/payment-methods`, `/payment-methods/add` | Saved cards, add or delete a card |
@@ -114,8 +144,8 @@ The wallet balance and history are samples.
 | `/checkout` | Delivery or pick up, address form, coupon and driver tip |
 | `/order-placed` | Order confirmation |
 
-The cart and wishlist are saved in the browser (`localStorage`). Checkout is a demo: no order is
-stored and no payment is taken. The sample coupon is `CARTORA10`.
+The cart and wishlist are saved in the browser (`localStorage`). Checkout saves the order in the
+browser so it shows up in the dashboard. No payment is taken. The sample coupon is `CARTORA10`.
 
 **Auth screens**
 
@@ -143,7 +173,7 @@ Its route paths already follow the planned Django apps:
 | `products` | Categories, products, attributes, variants | `/showroom`, `/products/:slug` |
 | `wishlist` | Saved products | `/wishlist` |
 | `cart` | Shopping cart | `/cart` |
-| `orders`, `payments` | Orders and payments | `/checkout`, `/order-placed` |
+| `orders`, `payments` | Orders, returns, deliveries and payments | `/checkout`, `/order-placed`, `/dashboard`, `/deliveries` |
 | `reviews` | Reviews and ratings | `/products/:slug/reviews` |
 | `messages`, `custom designs` | Vendor chat and custom design requests | `/messages`, `/custom-designs` |
 | `wallet`, `payouts` | Wallet balance, top-ups, withdrawals and saved cards | `/wallet`, `/payment-methods` |

@@ -24,6 +24,11 @@
 }
 
 @layer base {
+  /* Dark native controls: date and time pickers, scrollbars, selects. */
+  :root {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-page font-sans text-white antialiased;
   }

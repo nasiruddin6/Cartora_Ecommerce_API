@@ -1,32 +1,7 @@
 import { useId, useState } from 'react'
 import { Camera } from 'lucide-react'
+import { IMAGE_TYPES as TYPES, toSquareDataUrl } from '../../utils/images'
 import Avatar from './Avatar'
-
-const SIZE = 256
-const TYPES = ['image/jpeg', 'image/png', 'image/webp']
-
-/** Crops the photo to a small square, so it fits in browser storage. */
-const toSquareDataUrl = (file) =>
-  new Promise((resolve, reject) => {
-    const image = new Image()
-    const url = URL.createObjectURL(file)
-    image.onload = () => {
-      const side = Math.min(image.width, image.height)
-      const canvas = document.createElement('canvas')
-      canvas.width = SIZE
-      canvas.height = SIZE
-      canvas
-        .getContext('2d')
-        .drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, SIZE, SIZE)
-      URL.revokeObjectURL(url)
-      resolve(canvas.toDataURL('image/jpeg', 0.85))
-    }
-    image.onerror = () => {
-      URL.revokeObjectURL(url)
-      reject(new Error('unreadable'))
-    }
-    image.src = url
-  })
 
 export default function AvatarPicker({ value, onChange }) {
   const id = useId()

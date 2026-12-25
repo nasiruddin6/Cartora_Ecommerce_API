@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { findCoupon } from '../../data/checkout'
-import { roundToCents } from '../../utils/pricing'
+import { parseTip } from '../../utils/tips'
 import { pillButton } from '../shop/styles'
 import OrderLines from './OrderLines'
 import OrderTotals from './OrderTotals'
 import PromptModal from './PromptModal'
-
-const MAX_TIP = 500
 
 const textButton =
   'cursor-pointer rounded-sm text-sm font-medium text-brand-light transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand'
@@ -31,9 +29,8 @@ export default function OrderSummary({
   }
 
   const applyTip = (input) => {
-    const amount = roundToCents(Number(input))
-    if (!input.trim() || !(amount > 0)) return 'Enter an amount above $0.'
-    if (amount > MAX_TIP) return `Enter an amount up to $${MAX_TIP}.`
+    const { amount, error } = parseTip(input)
+    if (error) return error
     onTipChange(amount)
   }
 

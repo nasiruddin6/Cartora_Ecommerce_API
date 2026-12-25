@@ -46,8 +46,9 @@ frontend/
     ├── assets/images/          ← product, vendor, showroom and banner photos (WebP)
     ├── config/
     │   └── site.js             ← footer contact details and social links
-    ├── context/                ← cart, wishlist and events (ShopProvider), messages and design requests (InboxProvider),
-    │                             profile and saved cards (AccountProvider)
+    ├── context/                ← cart and wishlist (ShopProvider), messages and design requests (InboxProvider),
+    │                             profile and saved cards (AccountProvider), orders and deliveries (OrdersProvider),
+    │                             events and invitations (EventsProvider)
     ├── data/                   ← sample products, vendors, showrooms, size charts, reviews, events, measurements, FAQs
     ├── pages/
     │   ├── HomePage.jsx, VendorsPage.jsx, VendorPage.jsx,
@@ -59,7 +60,9 @@ frontend/
     │   ├── CustomDesignRequestPage.jsx, CustomDesignsPage.jsx, MessagesPage.jsx
     │   ├── MessagePage.jsx     ← "coming soon" and "page not found"
     │   ├── PolicyPage.jsx      ← terms, privacy and return policy, from src/data/policies.js
-    │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card, events
+    │   ├── dashboard/          ← dashboard, order details, return request, delivery requests
+    │   ├── events/             ← events list, event form, designs, explore, sizes, invites
+    │   ├── account/            ← profile, settings, wallet, withdraw, payment methods, add card
     │   ├── shop/               ← wishlist, cart, checkout and order placed pages
     │   └── auth/               ← one file per auth screen (sign in, sign up, verify, reset)
     ├── hooks/
@@ -67,7 +70,10 @@ frontend/
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
     │   ├── cards.js            ← card number, expiry and CVC checks and formatting
-    │   ├── dates.js            ← "3 hours ago", times and dates
+    │   ├── address.js          ← address field validators shared by the dashboard forms
+    │   ├── images.js           ← shrink photos to small squares for browser storage
+    │   ├── tips.js             ← tip amount checks
+    │   ├── dates.js            ← "3 hours ago", times, dates and event dates
     │   ├── designs.js          ← an approved design request as a checkout line
     │   ├── storage.js          ← safe localStorage read and write
     │   ├── search.js           ← word matching for the search boxes
@@ -76,9 +82,11 @@ frontend/
         ├── account/            ← Avatar, AvatarPicker, CardRow, logout and payment method dialogs
         ├── auth/               ← AuthCard, OtpForm, RoleSelector, SpamNote
         ├── chat/               ← ConversationList, ChatPanel, MessageComposer
+        ├── dashboard/          ← OrderCard, StatusBadge, StarRating, review and report dialogs, address fields
         ├── checkout/           ← address, order summary, coupon and tip dialogs
         ├── designs/            ← measurements menu and form
-        ├── details/            ← product details panels, SizePicker, size guide and event dialogs
+        ├── events/             ← EventCard, GuestName, useEventFromUrl
+        ├── details/            ← product details panels, SizePicker, size guide and "Add to Event" dialogs
         ├── home/               ← HeroCarousel, CategoryStrip, PromoBanner
         ├── layout/             ← Footer, PageShell, PageIntro, PageHeader, SocialIcon
         ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars, StockBadge

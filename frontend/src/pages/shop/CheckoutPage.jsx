@@ -8,6 +8,7 @@ import PageShell from '../../components/layout/PageShell'
 import EmptyState from '../../components/ui/EmptyState'
 import FormField from '../../components/ui/FormField'
 import { useInbox } from '../../context/inboxContext'
+import { useOrders } from '../../context/ordersContext'
 import { useShop } from '../../context/shopContext'
 import { DELIVERY_CHARGE } from '../../data/checkout'
 import { COUNTRIES } from '../../data/regions'
@@ -41,6 +42,7 @@ export default function CheckoutPage() {
   const [searchParams] = useSearchParams()
   const { cartLines, removeFromCart } = useShop()
   const { designRequests, markOrdered } = useInbox()
+  const { addOrder } = useOrders()
   const [method, setMethod] = useState('delivery')
   const [coupon, setCoupon] = useState(null)
   const [tip, setTip] = useState(0)
@@ -80,7 +82,11 @@ export default function CheckoutPage() {
       discount: product.discount,
     }))
     // Leave this page before emptying the cart, so the empty state never flashes.
-    await navigate(PATHS.orderPlaced, { replace: true, state: { order: { items, totals } } })
+    const orderNumber = addOrder({ items, method })
+    await navigate(PATHS.orderPlaced, {
+      replace: true,
+      state: { order: { items, totals, orderNumber } },
+    })
     if (design) markOrdered(design.id)
     else removeFromCart(...items.map(({ id }) => id))
   }

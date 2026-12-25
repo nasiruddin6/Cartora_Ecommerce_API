@@ -6,6 +6,7 @@ import OrderLines from '../../components/checkout/OrderLines'
 import OrderTotals from '../../components/checkout/OrderTotals'
 import SuccessMark from '../../components/checkout/SuccessMark'
 import PageShell from '../../components/layout/PageShell'
+import TextLink from '../../components/ui/TextLink'
 import Recommendations from '../../components/product/Recommendations'
 import { getProduct } from '../../data/products'
 import { PATHS } from '../../routes/paths'
@@ -36,10 +37,16 @@ export default function OrderPlacedPage() {
             Thank you for your Order
           </span>
         </h1>
-        {/* TODO: show the real order number and status once the orders API is connected. */}
+        {/* TODO: show the order number from the orders API once it is connected. */}
         <p className="mt-4 text-white/70 lg:text-xl">
           This is a demo order. No payment was taken and nothing will be shipped.
         </p>
+        {order.orderNumber && (
+          <p className="mt-3 text-white/60">
+            Saved as {order.orderNumber} in{' '}
+            <TextLink to={PATHS.dashboard}>My Dashboard</TextLink>.
+          </p>
+        )}
       </div>
 
       <section

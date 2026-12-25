@@ -1,10 +1,22 @@
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import RootLayout from './layouts/RootLayout'
 import HomePage from './pages/HomePage'
+import DashboardPage from './pages/dashboard/DashboardPage'
+import DeliveriesPage from './pages/dashboard/DeliveriesPage'
+import NewDeliveryPage from './pages/dashboard/NewDeliveryPage'
+import OrderDetailsPage from './pages/dashboard/OrderDetailsPage'
+import ReturnRequestPage from './pages/dashboard/ReturnRequestPage'
 import AddCardPage from './pages/account/AddCardPage'
 import ChangePasswordPage from './pages/account/ChangePasswordPage'
 import EditProfilePage from './pages/account/EditProfilePage'
-import EventsPage from './pages/account/EventsPage'
+import EventDesignsPage from './pages/events/EventDesignsPage'
+import EventFormPage from './pages/events/EventFormPage'
+import EventInvitesPage from './pages/events/EventInvitesPage'
+import EventProductPage from './pages/events/EventProductPage'
+import EventSizesPage from './pages/events/EventSizesPage'
+import EventsPage from './pages/events/EventsPage'
+import ExploreDesignsPage from './pages/events/ExploreDesignsPage'
+import InviteFriendsPage from './pages/events/InviteFriendsPage'
 import PaymentMethodsPage from './pages/account/PaymentMethodsPage'
 import ProfilePage from './pages/account/ProfilePage'
 import SettingsPage from './pages/account/SettingsPage'
@@ -72,9 +84,23 @@ const router = createBrowserRouter([
       { path: PATHS.messages, element: <MessagesPage /> },
       { path: PATHS.conversation, element: <MessagesPage /> },
 
+      { path: PATHS.dashboard, element: <DashboardPage /> },
+      { path: PATHS.orderDetails, element: <OrderDetailsPage /> },
+      { path: PATHS.returnRequest, element: <ReturnRequestPage /> },
+      { path: PATHS.deliveries, element: <DeliveriesPage /> },
+      { path: PATHS.newDelivery, element: <NewDeliveryPage /> },
+
       { path: PATHS.profile, element: <ProfilePage /> },
       { path: PATHS.editProfile, element: <EditProfilePage /> },
       { path: PATHS.events, element: <EventsPage /> },
+      { path: PATHS.newEvent, element: <EventFormPage /> },
+      { path: PATHS.editEvent, element: <EventFormPage /> },
+      { path: PATHS.eventDesigns, element: <EventDesignsPage /> },
+      { path: PATHS.exploreDesigns, element: <ExploreDesignsPage /> },
+      { path: PATHS.eventProduct, element: <EventProductPage /> },
+      { path: PATHS.eventSizes, element: <EventSizesPage /> },
+      { path: PATHS.inviteFriends, element: <InviteFriendsPage /> },
+      { path: PATHS.eventInvites, element: <EventInvitesPage /> },
       { path: PATHS.settings, element: <SettingsPage /> },
       { path: PATHS.changePassword, element: <ChangePasswordPage /> },
       { path: PATHS.wallet, element: <WalletPage /> },

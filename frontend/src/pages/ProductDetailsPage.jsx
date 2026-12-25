@@ -250,7 +250,7 @@ function ProductDetails({ product }) {
         onClose={() => setOpenModal(null)}
         product={product}
         onAdded={(event) =>
-          setNotice({ text: `Added to “${event.name}”.` })
+          setNotice({ text: `Added to “${event.title}”.` })
         }
       />
       <ConfirmModal

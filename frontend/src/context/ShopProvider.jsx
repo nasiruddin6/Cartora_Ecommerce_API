@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
-import { EVENTS } from '../data/events'
 import { getProduct } from '../data/products'
 import { readList, writeList } from '../utils/storage'
 import { ShopContext } from './shopContext'
 
 const CART_KEY = 'cartora:cart'
 const WISHLIST_KEY = 'cartora:wishlist'
-const EVENTS_KEY = 'cartora:event-items'
 
 const toWholeNumber = (value) => Math.max(1, Math.trunc(value) || 1)
 
@@ -40,21 +38,13 @@ const loadCart = () => readList(CART_KEY).reduce((cart, item) => addItem(cart, i
 
 const loadWishlist = () => readList(WISHLIST_KEY).filter((slug) => getProduct(slug))
 
-// Products picked for an event, saved as `{ eventId, slug }`.
-const loadEventItems = () =>
-  readList(EVENTS_KEY).filter(
-    (item) => EVENTS.some(({ id }) => id === item?.eventId) && getProduct(item.slug),
-  )
-
 // TODO: sync with the cart and wishlist APIs once the backend is ready.
 export default function ShopProvider({ children }) {
   const [cart, setCart] = useState(loadCart)
   const [wishlist, setWishlist] = useState(loadWishlist)
-  const [eventItems, setEventItems] = useState(loadEventItems)
 
   useEffect(() => writeList(CART_KEY, cart), [cart])
   useEffect(() => writeList(WISHLIST_KEY, wishlist), [wishlist])
-  useEffect(() => writeList(EVENTS_KEY, eventItems), [eventItems])
 
   const addToCart = (slug, { size, quantity } = {}) =>
     setCart((current) => addItem(current, { slug, size, quantity }))
@@ -79,16 +69,6 @@ export default function ShopProvider({ children }) {
       current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug],
     )
 
-  const isInEvent = (eventId, slug) =>
-    eventItems.some((item) => item.eventId === eventId && item.slug === slug)
-
-  const addToEvent = (eventId, slug) =>
-    setEventItems((current) =>
-      current.some((item) => item.eventId === eventId && item.slug === slug)
-        ? current
-        : [...current, { eventId, slug }],
-    )
-
   const value = {
     cartLines: cart.map(({ id, slug, size, quantity }) => ({
       id,
@@ -105,14 +85,6 @@ export default function ShopProvider({ children }) {
     setQuantity,
     removeFromCart,
     toggleWishlist,
-    isInEvent,
-    addToEvent,
-    getEventProducts: (eventId) =>
-      eventItems.filter((item) => item.eventId === eventId).map((item) => getProduct(item.slug)),
-    removeFromEvent: (eventId, slug) =>
-      setEventItems((current) =>
-        current.filter((item) => !(item.eventId === eventId && item.slug === slug)),
-      ),
   }
 
   return <ShopContext value={value}>{children}</ShopContext>
