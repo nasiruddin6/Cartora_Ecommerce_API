@@ -73,7 +73,8 @@ frontend/
     ├── hooks/
     │   ├── useForm.js          ← form values, errors and submit handling
     │   ├── useListParams.js    ← list filter, search and page kept in the URL
-    │   └── useNotifications.js ← notifications with read state, shared by the navbar and the page
+    │   ├── useNotifications.js ← notifications with read state, shared by the navbar and the page
+    │   └── useVendorNotifications.js ← the same for the vendor area
     ├── utils/
     │   ├── pricing.js          ← sale prices, totals and price formatting
     │   ├── cards.js            ← card number, expiry and CVC checks and formatting
@@ -81,6 +82,8 @@ frontend/
     │   ├── images.js           ← shrink photos to small squares for browser storage
     │   ├── tips.js             ← tip amount checks
     │   ├── notifications.js    ← notifications built from orders, design requests and events
+    │   ├── vendorNotifications.js ← shop notifications built from orders, requests, messages and stock
+    │   ├── readStore.js        ← read state for notifications, saved in the browser
     │   ├── signup.js           ← sign up role and email kept between the verify screens
     │   ├── dates.js            ← "3 hours ago", times, dates and event dates
     │   ├── designs.js          ← an approved design request as a checkout line
@@ -98,6 +101,7 @@ frontend/
         ├── events/             ← EventCard, GuestName, useEventFromUrl
         ├── details/            ← product details panels, SizePicker, size guide and "Add to Event" dialogs
         ├── home/               ← HeroCarousel, CategoryStrip, PromoBanner
+        ├── notifications/      ← NotificationList, shared by the shopper and vendor pages
         ├── layout/             ← Footer, PageShell, PageIntro, PageHeader, SocialIcon
         ├── product/            ← ProductCard, ProductSection, CategoryTabs, RatingStars, StockBadge
         ├── shop/               ← rows and buttons shared by the cart and wishlist
