@@ -31,7 +31,7 @@ class PaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
 
     serializer_class = PaymentSerializer
     throttle_scope = 'payment'
-    filterset_fields = ['status', 'provider']
+    filter_fields = ['status', 'provider']
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):

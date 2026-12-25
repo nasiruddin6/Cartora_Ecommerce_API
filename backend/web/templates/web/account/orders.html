@@ -1,0 +1,31 @@
+{% extends 'web/account/base_account.html' %}
+{% load cartora %}
+{% block title %}My orders · Cartora{% endblock %}
+{% block account %}
+<div class="between" style="margin-bottom:20px"><h1 class="title">My Orders</h1></div>
+<nav class="chips" aria-label="Filter by status" style="margin-bottom:20px">
+  <a class="chip {% if not status %}active{% endif %}" href="?">All</a>
+  {% for value, label in statuses %}<a class="chip {% if status == value %}active{% endif %}" href="?status={{ value }}">{{ label }}</a>{% endfor %}
+</nav>
+{% if page_obj.object_list %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+    <tbody>
+      {% for order in page_obj %}
+        <tr>
+          <td><strong>{{ order.order_number }}</strong></td>
+          <td class="nowrap">{{ order.created_at|date:'M j, Y' }}</td>
+          <td>{{ order.items.all|length }}</td>
+          <td>{{ order.total|money }}</td>
+          <td><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td><span class="status status-{{ order.payment_status }}">{{ order.get_payment_status_display }}</span></td>
+          <td><a class="link small" href="{% url 'web:order_detail' order.order_number %}">View</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% include 'web/partials/pagination.html' %}
+{% else %}
+  <div class="empty card">{% icon 'package' 40 %}<h2>No orders {% if status %}with this status{% else %}yet{% endif %}</h2><p>When you place an order, it shows up here.</p><a class="btn btn-primary mt-24" href="{% url 'web:products' %}">Start shopping</a></div>
+{% endif %}
+{% endblock %}

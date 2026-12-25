@@ -3,6 +3,7 @@ from rest_framework import serializers
 from products.models import Product, ProductVariant
 
 from .models import MAX_QUANTITY, CartItem
+from .services import check_purchasable
 
 
 class CartItemSerializer(serializers.ModelSerializer):
@@ -32,18 +33,7 @@ class AddToCartSerializer(serializers.Serializer):
     quantity = serializers.IntegerField(min_value=1, max_value=MAX_QUANTITY, default=1)
 
     def validate(self, attrs):
-        product, variant = attrs['product'], attrs.get('variant')
-        user = self.context['request'].user
-        if not (product.is_active and product.vendor.is_approved and product.category.is_active):
-            raise serializers.ValidationError({'product': ['This product is not available.']})
-        if product.vendor.user_id == user.pk:
-            raise serializers.ValidationError({'product': ['You cannot buy your own product.']})
-        if product.has_variants and variant is None:
-            raise serializers.ValidationError({'variant': ['Choose an option, such as a size.']})
-        if variant is not None and (variant.product_id != product.pk or not variant.is_active):
-            raise serializers.ValidationError({'variant': ['This option does not belong to the product.']})
-        if not product.has_variants:
-            attrs['variant'] = None
+        attrs['variant'] = check_purchasable(self.context['request'].user, attrs['product'], attrs.get('variant'))
         return attrs
 
 

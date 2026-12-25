@@ -1,0 +1,35 @@
+{% extends 'web/vendor/base_vendor.html' %}
+{% load cartora %}
+{% block title %}Vendor dashboard · Cartora{% endblock %}
+{% block vendor %}
+<div class="between" style="margin-bottom:20px">
+  <h1 class="title">{{ vendor.shop_name }}</h1>
+  {% if vendor.is_approved %}<a class="btn btn-primary btn-sm" href="{% url 'web:vendor_product_add' %}">{% icon 'plus' 16 %} Add product</a>{% endif %}
+</div>
+<div class="grid-4">
+  <div class="card stat"><span class="small muted">Delivered sales</span><span class="value">{{ stats.revenue|money }}</span></div>
+  <div class="card stat"><span class="small muted">Lines to handle</span><span class="value">{{ stats.open_lines }}</span></div>
+  <div class="card stat"><span class="small muted">Units sold</span><span class="value">{{ stats.units }}</span></div>
+  <div class="card stat"><span class="small muted">Live products</span><span class="value">{{ stats.products }}</span></div>
+</div>
+<div class="grid-2 mt-24">
+  <section class="card stack">
+    <div class="between"><h2 class="subtitle">Recent orders</h2><a class="link small" href="{% url 'web:vendor_orders' %}">All orders</a></div>
+    {% for line in recent %}
+      <div class="between small"><div><strong>{{ line.order.order_number }}</strong><p class="tiny muted">{{ line.quantity }} × {{ line.product_name }}</p></div><span class="status status-{{ line.status }}">{{ line.get_status_display }}</span></div>
+    {% empty %}<p class="small muted">No orders yet.</p>{% endfor %}
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Low stock</h2>
+    {% for product in low_stock %}
+      <div class="between small"><a href="{% url 'web:vendor_product' product.pk %}">{{ product.name }}</a><span class="badge {% if product.available_stock_db == 0 %}badge-out{% else %}badge-low{% endif %}">{{ product.available_stock_db }} left</span></div>
+    {% empty %}<p class="small muted">Every live product has more than 3 in stock.</p>{% endfor %}
+  </section>
+</div>
+<section class="card stack mt-24">
+  <h2 class="subtitle">Best sellers</h2>
+  {% for product in top %}
+    <div class="between small"><a href="{% url 'web:vendor_product' product.pk %}">{{ product.name }}</a><span>{{ product.sold_count }} sold</span></div>
+  {% empty %}<p class="small muted">Sales show up here once orders are confirmed.</p>{% endfor %}
+</section>
+{% endblock %}

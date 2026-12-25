@@ -1,0 +1,12 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}FAQs · Cartora{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='Frequently Asked Questions' back='/' %}
+<div class="card" style="max-width:860px;margin:0 auto">
+  {% for question, answer in faqs %}
+    <details class="faq" {% if forloop.first %}open{% endif %}><summary>{{ question }} {% icon 'chevron-down' 18 %}</summary><p>{{ answer }}</p></details>
+  {% endfor %}
+  <p class="small muted mt-24">Still need help? Email <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+</div>
+{% endblock %}

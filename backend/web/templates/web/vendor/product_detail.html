@@ -1,0 +1,38 @@
+{% extends 'web/vendor/base_vendor.html' %}
+{% load cartora %}
+{% block title %}{{ product.name }} · Cartora{% endblock %}
+{% block vendor %}
+{% url 'web:vendor_products' as back %}
+{% include 'web/partials/page_header.html' with heading=product.name back=back %}
+<div class="row-wrap" style="margin-bottom:20px">
+  <a class="btn btn-primary btn-sm" href="{% url 'web:vendor_product_edit' product.pk %}">{% icon 'edit' 16 %} Edit</a>
+  {% if product.is_active %}<a class="btn btn-dark btn-sm" href="{% url 'web:product' product.slug %}">{% icon 'eye' 16 %} View in store</a>{% endif %}
+  <form method="post" action="{% url 'web:vendor_product_delete' product.pk %}" class="inline-form">{% csrf_token %}<button class="btn btn-danger btn-sm" type="submit">{% icon 'trash' 16 %} Delete</button></form>
+</div>
+<div class="grid-4">
+  <div class="card stat"><span class="small muted">Price</span><span class="value">{{ product.sale_price|money }}</span></div>
+  <div class="card stat"><span class="small muted">Stock</span><span class="value">{{ product.available_stock_db }}</span></div>
+  <div class="card stat"><span class="small muted">Sold</span><span class="value">{{ product.sold_count }}</span></div>
+  <div class="card stat"><span class="small muted">Rating</span><span class="value">{{ product.rating_avg|floatformat:1 }}</span><span class="tiny muted">{{ product.rating_count }} review{{ product.rating_count|pluralize }}</span></div>
+</div>
+<section class="card stack mt-24">
+  <h2 class="subtitle">Photos</h2>
+  <div class="row-wrap">
+    {% for image in product.images.all %}
+      <div class="stack" style="--gap:6px"><img src="{{ image.image.url }}" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:8px">
+        <form method="post" action="{% url 'web:vendor_image_delete' product.pk image.pk %}">{% csrf_token %}<button class="btn btn-danger btn-sm btn-block">Remove</button></form></div>
+    {% empty %}<p class="small muted">No photos yet. Add them from Edit.</p>{% endfor %}
+  </div>
+</section>
+<section class="card stack mt-24">
+  <h2 class="subtitle">Variants</h2>
+  {% if variants %}
+    <div class="table-wrap"><table class="table"><thead><tr><th>Options</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>
+      {% for v in variants %}<tr><td>{{ v.label }}</td><td class="small">{{ v.sku }}</td><td>{{ v.sale_price|money }}</td><td>{{ v.stock }}</td><td>{% if v.is_active %}<span class="status status-approved">Live</span>{% else %}<span class="status">Hidden (used by orders)</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<p class="small muted">No variants: the product stock is {{ product.stock }}.</p>{% endif %}
+</section>
+{% if product.attributes.all %}
+<section class="card stack mt-24"><h2 class="subtitle">Details</h2><dl class="attr-list">{% for a in product.attributes.all %}<dt>{{ a.attribute.name }}</dt><dd>{{ a.value }}</dd>{% endfor %}</dl></section>
+{% endif %}
+{% endblock %}

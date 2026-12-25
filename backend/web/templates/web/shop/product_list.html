@@ -1,0 +1,56 @@
+{% extends 'web/base.html' %}
+{% load static cartora %}
+{% block title %}{% if list %}{{ list.title }}{% elif search %}Search: {{ search }}{% else %}Shop{% endif %} · Cartora{% endblock %}
+{% block content %}
+{% if list %}
+  <div class="list-banner"><img src="{% static 'web/img/banners/'|add:list.banner|add:'.webp' %}" alt=""><div><h1>{{ list.title }}</h1><p>{{ list.text }}</p></div></div>
+{% else %}
+  {% include 'web/partials/page_header.html' with heading='Shop' back='/' %}
+{% endif %}
+
+<div class="aside-layout">
+  <aside class="filters card">
+    <form method="get" class="stack">
+      {% if current_category %}<input type="hidden" name="category" value="{{ current_category }}">{% endif %}
+      <div class="field"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ search }}" placeholder="Name, vendor, category"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label for="min_price">Min $</label><input id="min_price" type="number" min="0" step="1" name="min_price" value="{{ request.GET.min_price }}"></div>
+        <div class="field"><label for="max_price">Max $</label><input id="max_price" type="number" min="0" step="1" name="max_price" value="{{ request.GET.max_price }}"></div>
+      </div>
+      <label class="checkbox"><input type="checkbox" name="in_stock" value="true" {% if request.GET.in_stock == 'true' %}checked{% endif %}> In stock only</label>
+      {% if kind != 'hot_deals' %}<label class="checkbox"><input type="checkbox" name="on_sale" value="true" {% if request.GET.on_sale == 'true' %}checked{% endif %}> On sale</label>{% endif %}
+      <input type="hidden" name="sort" value="{{ sort }}">
+      <button class="btn btn-primary btn-block btn-sm" type="submit">{% icon 'sliders' 16 %} Apply filters</button>
+      {% if request.GET %}<a class="btn btn-dark btn-block btn-sm" href="{{ request.path }}">Clear</a>{% endif %}
+    </form>
+    <div>
+      <h3>Categories</h3>
+      <div class="filter-links">
+        <a href="{% query category=None %}" class="{% if not current_category %}active{% endif %}">All</a>
+        {% for category in categories %}<a href="{% query category=category.slug %}" class="{% if current_category == category.slug %}active{% endif %}">{{ category.name }}</a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+
+  <div>
+    <div class="toolbar">
+      <span class="muted">{{ total }} product{{ total|pluralize }}{% if search %} for “{{ search }}”{% endif %}</span>
+      <form method="get" class="row">
+        {% for key, value in request.GET.items %}{% if key != 'sort' and key != 'page' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
+        <label class="small muted" for="sort">Sort</label>
+        <select id="sort" name="sort" class="input" style="min-height:40px;width:auto" onchange="this.form.submit()">
+          {% for key, label, field in sorts %}<option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <noscript><button class="btn btn-dark btn-sm">Sort</button></noscript>
+      </form>
+    </div>
+    {% if invalid %}<div class="notice" style="margin-bottom:16px">Some filters were not valid and were ignored.</div>{% endif %}
+    {% if page_obj.object_list %}
+      <div class="product-grid">{% for product in page_obj %}{% include 'web/partials/product_card.html' %}{% endfor %}</div>
+      {% include 'web/partials/pagination.html' %}
+    {% else %}
+      <div class="empty card">{% icon 'search' 40 %}<h2>No products found</h2><p>Try another search or remove some filters.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

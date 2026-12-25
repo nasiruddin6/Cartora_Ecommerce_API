@@ -1,0 +1,25 @@
+{% load cartora %}
+<article class="product-card">
+  <div class="media">
+    {% with image=product.images.all.0 %}
+      {% if image %}<img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}" loading="lazy">{% endif %}
+    {% endwith %}
+    {% if product.is_discount_active %}<span class="badge badge-sale left">{{ product.discount_percent }}% Off</span>{% endif %}
+    {% if product.available_stock == 0 %}<span class="badge badge-out">Out of stock</span>{% endif %}
+    <div class="actions">
+      <form method="post" action="{% url 'web:wishlist_toggle' product.pk %}" class="inline-form">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="icon-btn solid{% if product.pk in wished %} active{% endif %}" aria-label="{% if product.pk in wished %}Remove from wishlist{% else %}Add to wishlist{% endif %}">{% icon 'heart' 18 %}</button>
+      </form>
+      <a class="icon-btn solid" href="{% url 'web:product' product.slug %}" aria-label="Choose options and add to cart">{% icon 'bag' 18 %}</a>
+    </div>
+  </div>
+  <div class="body">
+    <div class="between">
+      <span class="price">{% if product.is_discount_active %}{{ product.sale_price|money }} <span class="price-old small">{{ product.price|money }}</span>{% else %}{{ product.price|money }}{% endif %}</span>
+      {% if product.rating_count %}{% stars product.rating_avg product.rating_count %}{% endif %}
+    </div>
+    <h3 class="name"><a href="{% url 'web:product' product.slug %}">{{ product.name }}</a></h3>
+    <div class="vendor"><span class="avatar">{{ product.vendor.shop_name|first }}</span>{{ product.vendor.shop_name }}</div>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+{% extends 'web/auth/base_auth.html' %}
+{% block title %}Verify email · Cartora{% endblock %}
+{% block heading %}Check your email{% endblock %}
+{% block lead %}Enter the 6-digit code we sent to <strong style="color:#fff">{{ email }}</strong>. It expires in 10 minutes.{% endblock %}
+{% block form %}
+<form method="post" class="stack" novalidate>{% csrf_token %}
+  {% include 'web/partials/field.html' with field=form.code %}
+  <button class="btn btn-primary btn-lg btn-block" type="submit">Verify</button>
+</form>
+<form method="post" action="{% url 'web:resend_code' %}" class="center mt-16">{% csrf_token %}
+  <input type="hidden" name="purpose" value="verify_email">
+  <span class="small muted">No email? Check spam, or </span><button class="link small" style="background:none;border:0;padding:0" type="submit">send a new code</button>
+</form>
+{% endblock %}

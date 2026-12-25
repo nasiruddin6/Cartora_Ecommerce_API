@@ -1,0 +1,83 @@
+{% extends 'web/base.html' %}
+{% load static cartora %}
+{% block content %}
+<form class="search-bar" action="{% url 'web:products' %}" method="get" role="search">
+  <label class="input-icon">{% icon 'search' 18 %}<span class="sr-only">Search</span>
+    <input type="search" name="q" placeholder="Find your perfect tailor, design, or outfit.">
+  </label>
+  <button type="submit">Search</button>
+</form>
+
+<nav class="chips mt-40" aria-label="Categories">
+  <a class="chip active" href="{% url 'web:products' %}">All</a>
+  {% for category in categories %}<a class="chip" href="{% url 'web:products' %}?category={{ category.slug }}">{{ category.name }}</a>{% endfor %}
+</nav>
+
+<section class="hero-grid">
+  <div class="hero-side">
+    <a class="banner" href="{% url 'web:vendors' %}"><img src="{% static 'web/img/banners/top-vendors.webp' %}" alt=""><span>Top Vendors</span></a>
+    <a class="banner" href="{% url 'web:top_products' %}"><img src="{% static 'web/img/banners/top-products.webp' %}" alt=""><span>Top Products</span></a>
+  </div>
+  <div>
+    <div class="hero-slides" aria-label="Highlights">
+      {% for title, text, background in slides %}
+        <div class="hero-slide" id="slide-{{ forloop.counter }}" style="background:{{ background }}">
+          <span class="eyebrow">Cartora</span>
+          {% if forloop.first %}<h1>{{ title }}</h1>{% else %}<h2 style="font-family:var(--heading);font-size:30px">{{ title }}</h2>{% endif %}
+          <p>{{ text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="hero-dots">{% for s in slides %}<a href="#slide-{{ forloop.counter }}" aria-label="Show highlight {{ forloop.counter }}"></a>{% endfor %}</div>
+  </div>
+  <div class="hero-side">
+    <a class="banner" href="{% url 'web:hot_deals' %}"><img src="{% static 'web/img/banners/hot-deals.webp' %}" alt=""><span>Hot Deals</span></a>
+    <a class="banner" href="{% url 'web:new_arrivals' %}"><img src="{% static 'web/img/banners/new-arrivals.webp' %}" alt=""><span>New Arrivals</span></a>
+  </div>
+</section>
+
+{% if categories %}
+<section class="section">
+  <div class="category-row">
+    {% for category in categories %}
+      <a class="category-item" href="{% url 'web:products' %}?category={{ category.slug }}">
+        {% if category.image %}<img src="{{ category.image.url }}" alt="">{% else %}<span class="category-item" style="display:grid;place-items:center;width:100px;height:100px;margin:0 auto 10px;border-radius:28px;background:#2a2033">{% icon 'shirt' 32 %}</span>{% endif %}
+        {{ category.name }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if hot_deals %}
+<section class="section">
+  <div class="section-head"><h2>Hot Deals</h2><a class="view-all" href="{% url 'web:hot_deals' %}">View All {% icon 'arrow-right' 18 %}</a></div>
+  <div class="product-grid">{% for product in hot_deals %}{% include 'web/partials/product_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
+{% if new_arrivals %}
+<section class="section">
+  <div class="section-head"><h2>New Arrivals</h2><a class="view-all" href="{% url 'web:new_arrivals' %}">View All {% icon 'arrow-right' 18 %}</a></div>
+  <div class="product-grid">{% for product in new_arrivals %}{% include 'web/partials/product_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
+{% if top_rated %}
+<section class="section">
+  <div class="section-head"><h2>Top Rated</h2><a class="view-all" href="{% url 'web:top_rated' %}">View All {% icon 'arrow-right' 18 %}</a></div>
+  <div class="product-grid">{% for product in top_rated %}{% include 'web/partials/product_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
+{% if not hot_deals and not new_arrivals %}
+  <div class="empty card section">{% icon 'store' 40 %}<h2>The store is getting ready</h2><p>No products are listed yet. Vendors can open a shop and add products.</p></div>
+{% endif %}
+
+<section class="section panel center" style="padding:40px 24px">
+  {% icon 'scissors' 32 %}
+  <h2 class="title mt-8">Sell your work on Cartora</h2>
+  <p class="muted mt-8">Open a shop, list your pieces and start taking orders. Every new shop is reviewed before it goes live.</p>
+  <div class="row-wrap mt-24" style="justify-content:center">
+    <a class="btn btn-primary" href="{% url 'web:register' %}?role=vendor">Become a Vendor</a>
+    <a class="btn btn-outline" href="{% url 'web:about' %}">How Cartora works</a>
+  </div>
+</section>
+{% endblock %}

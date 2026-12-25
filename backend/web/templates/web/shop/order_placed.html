@@ -1,0 +1,15 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Order placed · Cartora{% endblock %}
+{% block content %}
+<div class="card center" style="max-width:640px;margin:20px auto;padding:40px 28px">
+  <span style="display:inline-grid;place-items:center;width:72px;height:72px;border-radius:999px;background:rgba(34,197,94,.15);color:#86efac">{% icon 'check' 36 %}</span>
+  <h1 class="title mt-16">Thank you, your order is placed</h1>
+  <p class="muted mt-8">Order <strong style="color:#fff">{{ order.order_number }}</strong> · {{ order.items.count }} item{{ order.items.count|pluralize }} · {{ order.total|money }}</p>
+  <p class="mt-16" style="color:#d5d2da">{% if order.status == 'confirmed' %}Pay {{ order.total|money }} in cash when you receive it. The vendor will start preparing your order.{% else %}Your order is waiting for payment.{% endif %}</p>
+  <div class="row-wrap mt-24" style="justify-content:center">
+    <a class="btn btn-primary" href="{% url 'web:order_detail' order.order_number %}">View order</a>
+    <a class="btn btn-dark" href="{% url 'web:products' %}">Continue shopping</a>
+  </div>
+</div>
+{% endblock %}

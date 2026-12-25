@@ -1,0 +1,43 @@
+{% load cartora %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-text" style="font-size:34px" href="{% url 'web:home' %}">Cartora</a>
+        <p class="mt-16" style="max-width:300px;color:#d8d5dc">{{ site.tagline }}</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="{% url 'web:products' %}">Browse Products</a></li>
+          <li><a href="{% url 'web:vendors' %}">Browse Vendors</a></li>
+          <li><a href="{% url 'web:faqs' %}">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company Info</h3>
+        <ul>
+          <li><a href="{% url 'web:about' %}">About Cartora</a></li>
+          <li><a href="{% url 'web:hot_deals' %}">Discounts</a></li>
+          <li><a href="{% url 'web:register' %}?role=vendor">Sell on Cartora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get in Touch</h3>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>{{ site.phone }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now 'Y' %} Cartora. All rights reserved.</span>
+      <nav aria-label="Policies">
+        <a href="{% url 'web:policy' 'privacy' %}">Privacy Policy</a>
+        <a href="{% url 'web:policy' 'terms' %}">Terms of Service</a>
+        <a href="{% url 'web:policy' 'returns' %}">Return Policy</a>
+        <a href="{% url 'web:policy' 'cookies' %}">Cookie Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>

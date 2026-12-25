@@ -21,7 +21,7 @@ TAG = ['Reviews']
 )
 class ProductReviewListView(generics.ListCreateAPIView):
     serializer_class = ReviewSerializer
-    filterset_fields = ['rating', 'is_verified_purchase']
+    filter_fields = ['rating', 'is_verified_purchase']
     ordering_fields = ['created_at', 'rating']
 
     def get_permissions(self):

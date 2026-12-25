@@ -1,0 +1,27 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Vendors · Cartora{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='Vendors' back='/' %}
+<form class="search-bar" method="get" role="search" style="margin:0 0 32px">
+  <label class="input-icon">{% icon 'search' 18 %}<span class="sr-only">Search vendors</span><input type="search" name="q" value="{{ search }}" placeholder="Search by shop name or city"></label>
+  <button type="submit">Search</button>
+</form>
+{% if page_obj.object_list %}
+  <div class="grid-4">
+    {% for vendor in page_obj %}
+      <a class="vendor-tile" href="{% url 'web:vendor' vendor.slug %}">
+        {% if vendor.logo %}<img src="{{ vendor.logo.url }}" alt="">{% else %}<div style="aspect-ratio:4/3;display:grid;place-items:center;background:#2a2033">{% icon 'store' 40 %}</div>{% endif %}
+        <div class="body">
+          <strong>{{ vendor.shop_name }}</strong>
+          <p class="small muted">{{ vendor.description|truncatechars:90 }}</p>
+          <span class="small" style="color:var(--brand-light)">{{ vendor.product_count }} product{{ vendor.product_count|pluralize }}{% if vendor.city %} · {{ vendor.city }}{% endif %}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+  {% include 'web/partials/pagination.html' %}
+{% else %}
+  <div class="empty card">{% icon 'store' 40 %}<h2>No vendors found</h2><p>{% if search %}Try another search.{% else %}No shops are open yet.{% endif %}</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Checkout · Cartora{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='Checkout' back='/cart/' %}
+<form method="post" class="split split-wide" novalidate>{% csrf_token %}
+  <div class="stack-lg">
+    {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:' ' }}</div>{% endif %}
+    <section class="card stack">
+      <h2 class="subtitle">How do you want it?</h2>
+      <div class="choices">{% for radio in form.delivery_method %}<label class="choice wide">{{ radio.tag }}<span>{% if radio.data.value == 'delivery' %}{% icon 'truck' 18 %}{% else %}{% icon 'store' 18 %}{% endif %}&nbsp; {{ radio.choice_label }}</span></label>{% endfor %}</div>
+      <p class="tiny muted">Delivery costs {{ shipping_fee|money }}, free over {{ free_shipping_over|money }}. Pick up is always free; the vendor tells you where to collect.</p>
+    </section>
+    <section class="card stack">
+      <h2 class="subtitle">Contact and address</h2>
+      <div class="form-grid">
+        {% include 'web/partials/field.html' with field=form.full_name %}
+        {% include 'web/partials/field.html' with field=form.phone %}
+        {% include 'web/partials/field.html' with field=form.address_line full=True %}
+        {% include 'web/partials/field.html' with field=form.city %}
+        {% include 'web/partials/field.html' with field=form.postal_code %}
+        {% include 'web/partials/field.html' with field=form.country %}
+        {% include 'web/partials/field.html' with field=form.notes full=True %}
+      </div>
+      <p class="tiny muted">Address and city are needed only for home delivery.</p>
+    </section>
+    <section class="card stack">
+      <h2 class="subtitle">Payment</h2>
+      <div class="choices">{% for radio in form.payment_method %}<label class="choice wide">{{ radio.tag }}<span>{% icon 'wallet' 18 %}&nbsp; {{ radio.choice_label }}</span></label>{% endfor %}</div>
+      <p class="tiny muted">You pay in cash when the order arrives or when you pick it up. Online card payment is not available yet.</p>
+    </section>
+  </div>
+  <aside class="card stack">
+    <h2 class="subtitle">Your order</h2>
+    {% for line in lines %}
+      <div class="row" style="align-items:flex-start">
+        {% with image=line.product.images.all.0 %}{% if image %}<img class="thumb" src="{{ image.image.url }}" alt="">{% endif %}{% endwith %}
+        <div style="flex:1"><strong class="small">{{ line.product.name }}</strong><p class="tiny muted">{{ line.quantity }} × {{ line.unit_price|money }}{% if line.variant %} · {% for k, v in line.variant.options.items %}{{ v }}{% if not forloop.last %}/{% endif %}{% endfor %}{% endif %}</p></div>
+        <span class="small">{{ line.line_total|money }}</span>
+      </div>
+    {% endfor %}
+    <div class="summary">
+      <div class="line"><span class="muted">Subtotal</span><span>{{ subtotal|money }}</span></div>
+      <div class="line"><span class="muted">Delivery</span><span>{% if shipping %}{{ shipping|money }}{% else %}Free{% endif %}</span></div>
+      <div class="line total"><span>Total</span><span>{{ total|money }}</span></div>
+    </div>
+    <p class="tiny muted">If you choose pick up, delivery is removed from the total when you place the order.</p>
+    <button class="btn btn-gradient btn-lg btn-block" type="submit">Place order</button>
+  </aside>
+</form>
+{% endblock %}

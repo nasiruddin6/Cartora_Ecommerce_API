@@ -1,12 +1,11 @@
-from django.db import transaction
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
-from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import MAX_QUANTITY, Cart, CartItem
+from . import services
+from .models import Cart, CartItem
 from .serializers import AddToCartSerializer, CartSerializer, UpdateCartItemSerializer
 
 TAG = ['Cart']
@@ -26,12 +25,6 @@ def cart_response(cart, request, code=status.HTTP_200_OK):
         'subtotal': sum((i.line_total for i in items), 0),
     }
     return Response(CartSerializer(data, context={'request': request}).data, status=code)
-
-
-def check_stock(item, quantity):
-    stock = item.available_stock
-    if quantity > stock:
-        raise ValidationError({'quantity': [f'Only {stock} left in stock.' if stock else 'This item is out of stock.']})
 
 
 @extend_schema(tags=TAG)
@@ -57,16 +50,7 @@ class CartItemsView(APIView):
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         cart = cart_for(request.user)
-        with transaction.atomic():
-            item, created = CartItem.objects.select_for_update().get_or_create(
-                cart=cart, product=data['product'], variant=data['variant'], defaults={'quantity': 0}
-            )
-            quantity = item.quantity + data['quantity']
-            if quantity > MAX_QUANTITY:
-                raise ValidationError({'quantity': [f'You can have at most {MAX_QUANTITY} of one item.']})
-            check_stock(item, quantity)
-            item.quantity = quantity
-            item.save()
+        services.add_to_cart(request.user, data['product'], data['variant'], data['quantity'])
         return cart_response(cart, request, status.HTTP_201_CREATED)
 
 
@@ -80,9 +64,7 @@ class CartItemView(APIView):
         item = self.get_item(request, pk)
         serializer = UpdateCartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        check_stock(item, serializer.validated_data['quantity'])
-        item.quantity = serializer.validated_data['quantity']
-        item.save(update_fields=['quantity'])
+        services.set_quantity(item, serializer.validated_data['quantity'])
         return cart_response(item.cart, request)
 
     @extend_schema(responses=CartSerializer, summary='Remove an item')

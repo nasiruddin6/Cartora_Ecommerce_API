@@ -1,0 +1,19 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block content %}
+<div class="aside-layout">
+  <nav class="side-nav" aria-label="Vendor">
+    <a href="{% url 'web:vendor_dashboard' %}" class="{% if section == 'dashboard' %}active{% endif %}">{% icon 'dashboard' 18 %} Dashboard</a>
+    <a href="{% url 'web:vendor_products' %}" class="{% if section == 'products' %}active{% endif %}">{% icon 'package' 18 %} Products</a>
+    <a href="{% url 'web:vendor_orders' %}" class="{% if section == 'orders' %}active{% endif %}">{% icon 'truck' 18 %} Orders</a>
+    <a href="{% url 'web:vendor_shop' %}" class="{% if section == 'shop' %}active{% endif %}">{% icon 'store' 18 %} Shop settings</a>
+    {% if request.vendor.is_approved %}<a href="{% url 'web:vendor' request.vendor.slug %}">{% icon 'eye' 18 %} View my shop</a>{% endif %}
+  </nav>
+  <div>
+    {% if request.vendor.status == 'pending' %}<div class="notice" style="margin-bottom:20px">Your shop is waiting for an admin to approve it. You can add products once it is approved.</div>{% endif %}
+    {% if request.vendor.status == 'rejected' %}<div class="alert alert-error" style="margin-bottom:20px">Your shop needs changes: {{ request.vendor.rejection_reason }} Edit it in Shop settings to send it again.</div>{% endif %}
+    {% if request.vendor.status == 'suspended' %}<div class="alert alert-error" style="margin-bottom:20px">Your shop is suspended, so its products are hidden. Contact support.</div>{% endif %}
+    {% block vendor %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

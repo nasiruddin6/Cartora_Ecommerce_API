@@ -1,7 +1,37 @@
-# Cartora API (backend)
+# Cartora (Django project)
 
-The REST API for Cartora, a multi-vendor fashion marketplace. It is built with Django and Django
-REST Framework.
+Cartora is a multi-vendor fashion marketplace. The whole project is Python and Django, in one
+Django project with two faces:
+
+- **The website** (`web` app): server-rendered Django templates for customers and vendors. It
+  uses session sign-in and needs no Node.js or build step.
+- **The REST API** (`/api/`): Django REST Framework with JWT, for mobile apps or other clients.
+
+Both call the same business logic (`cart/services.py`, `orders/services.py`,
+`payments/services.py`, `users/otp.py`), so a rule such as stock checks or "unverified users
+cannot sign in" is written once.
+
+## Website
+
+| Area | Pages |
+| --- | --- |
+| Store | `/` home (hero, categories, hot deals, new arrivals), `/shop/` with search, category, price, rating and sort filters, `/hot-deals/`, `/new-arrivals/`, `/top-products/`, `/top-rated/`, `/products/<slug>/`, `/vendors/`, `/vendors/<slug>/` |
+| Sign in | `/register/` (customer or vendor), `/verify-email/` (6-digit code), `/login/`, `/forgot-password/`, `/reset-password/`, sign out (POST only) |
+| Shopping | `/cart/`, `/checkout/` (home delivery or pick up, cash on delivery), `/orders/<number>/placed/`, `/wishlist/`, reviews on the product page |
+| Account | `/orders/` and order detail with a progress bar and cancel, `/profile/` (details, password change that signs out other devices, delete account) |
+| Vendor portal | `/vendor/apply/`, `/vendor/` dashboard (sales, lines to handle, low stock, best sellers), `/vendor/products/` (search, hidden, low stock), add and edit products with attributes, variants and photos, `/vendor/orders/` (move each line to processing, shipped, delivered), `/vendor/shop/` |
+| Pages | `/about/`, `/faqs/`, `/policies/terms/`, `/policies/privacy/`, `/policies/returns/`, `/policies/cookies/`, a custom 404 |
+
+How the website is built:
+- Templates are in `web/templates/web/`. The stylesheet is hand-written CSS in
+  `web/static/web/css/cartora.css`: a dark theme with the brand purple `#8a00ff`.
+- Icons are inline SVG from the `{% icon %}` template tag (`web/templatetags/cartora.py`).
+- Pages work without JavaScript. Menus use `<details>`, and the only script submits the sort
+  menu when it changes.
+- Every form has CSRF protection. Sign-in, sign-up, code and password forms are rate limited
+  (`core/ratelimit.py`), and too many tries show a 429 page.
+- Online card payment is not offered on the website yet, so it never shows a payment as paid.
+  Cash on delivery orders stay "unpaid" until the money is collected.
 
 ## Features
 
@@ -32,17 +62,23 @@ REST Framework.
 
 ## Tech stack
 
-- Python 3.13
-- Django 6.1
-- Django REST Framework
-- djangorestframework-simplejwt (with token blacklist)
-- drf-spectacular (Swagger / OpenAPI)
-- python-decouple (environment variables)
-- django-phonenumber-field
-- django-filter, django-cors-headers, Pillow
-- SQLite (default database); PostgreSQL is supported with `DB_ENGINE=postgres` (psycopg)
+Python 3.13 in a virtual environment (`backend/.venv`). Every package is pinned in
+[`requirements.txt`](requirements.txt):
 
-Exact versions are pinned in [`requirements.txt`](requirements.txt).
+| Package | Version | Used for |
+| --- | --- | --- |
+| Django | 6.1.4 | The project, the website templates, admin, sessions |
+| djangorestframework | 3.18.3 | The REST API |
+| djangorestframework-simplejwt / PyJWT | 5.5.1 / 2.15.1 | JWT sign-in for the API, with a token blacklist |
+| drf-spectacular | 0.30.0 | OpenAPI schema, Swagger UI and ReDoc |
+| psycopg[binary] | 3.3.9 | PostgreSQL driver |
+| django-phonenumber-field / phonenumbers | 9.0.0 / 9.0.45 | Phone numbers on users and orders |
+| pillow | 13.0.0 | Image uploads (avatars, logos, product photos) |
+| python-decouple | 3.8 | Settings from `.env` |
+| django-debug-toolbar | 8.0.0 | SQL and timing panel in development |
+
+Database: PostgreSQL by default. SQLite also works with `DB_ENGINE=sqlite`. API filtering is
+done by `core/filters.py` and `products/filters.py`, so no extra filter package is needed.
 
 ## API documentation
 
@@ -69,20 +105,26 @@ uv venv --python 3.13 .venv            # or: python3.13 -m venv .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt     # or: pip install -r requirements.txt
 cp .env.example .env                   # then set SECRET_KEY (see the comment in the file)
+createdb cartora                       # PostgreSQL database (see below)
 python manage.py migrate
 python manage.py createsuperuser       # an admin account (email + password)
-python manage.py seed_demo             # optional: sample categories, a vendor and 5 products
+python manage.py seed_demo             # optional: sample shops and products
 python manage.py runserver
 ```
 
-- `seed_demo` prints the sample vendor's email and a random password, once. It only runs on a
-  database without products.
+Open http://127.0.0.1:8000/ for the website and http://127.0.0.1:8000/swagger/ for the API.
+
+- `seed_demo` adds sample data, labelled as sample: 9 categories, 8 approved shops
+  (`<shop-slug>@cartora.example`) and 23 products with photos and sizes. It adds no reviews or
+  ratings. All sample shops share one password: a random one printed once, or the one given with
+  `--vendor-password`. It only runs on a database without products.
 - Emails, such as OTP codes, are printed in the terminal that runs the server. This is because
   `.env` uses the console email backend. To send real email, set an SMTP backend.
 
-### Using PostgreSQL
+### Database
 
-Set these values in `.env`, then run `createdb cartora` and `python manage.py migrate`:
+PostgreSQL is the default. Set these values in `.env`, then run `createdb cartora` and
+`python manage.py migrate`:
 
 ```
 DB_ENGINE=postgres
@@ -96,6 +138,15 @@ DB_PORT=
 With an empty `DB_HOST`, Django connects through the local socket as your system user, so no
 password is needed. To use a password, set `DB_USER`, `DB_PASSWORD` and `DB_HOST=localhost`.
 
+For a quick try without PostgreSQL, set `DB_ENGINE=sqlite`. The database is then the file
+`db.sqlite3`, which git ignores.
+
+### Debug toolbar
+
+With `DEBUG=True` and `DEBUG_TOOLBAR=True` (both in `.env.example`), every page shows a small
+"DJDT" tab on the right. It opens the SQL queries, templates and timings of that page. Set
+`DEBUG_TOOLBAR=False` to hide it. It never loads when `DEBUG` is off or during tests.
+
 ### Environment variables
 
 Every setting is read from `.env`. [`.env.example`](.env.example) lists them all with safe
@@ -105,8 +156,8 @@ defaults.
 | --- | --- |
 | `SECRET_KEY` | Django secret key (required) |
 | `DEBUG`, `ALLOWED_HOSTS` | Debug mode and allowed host names |
-| `DB_ENGINE` | `sqlite` (default) or `postgres` |
-| `CORS_ALLOWED_ORIGINS` | Frontend origins allowed to call the API (default `http://localhost:5173`) |
+| `DEBUG_TOOLBAR` | Shows the debug toolbar while `DEBUG` is on |
+| `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | `postgres` (default) or `sqlite`, and the PostgreSQL connection |
 | `EMAIL_BACKEND`, `DEFAULT_FROM_EMAIL` | How emails are sent, and the sender |
 | `JWT_ACCESS_MINUTES`, `JWT_REFRESH_DAYS` | Token lifetimes (30 minutes, 7 days) |
 | `OTP_EXPIRY_MINUTES`, `OTP_RESEND_SECONDS`, `OTP_MAX_ATTEMPTS` | Email code rules (10 min, 60 s, 5 tries) |
@@ -335,11 +386,11 @@ The Django admin is at `/admin/`.
 ## Tests
 
 ```bash
-python manage.py test                       # SQLite
-DB_ENGINE=postgres python manage.py test    # PostgreSQL
+python manage.py test                       # PostgreSQL
+DB_ENGINE=sqlite python manage.py test      # SQLite
 ```
 
-There are 113 tests. They cover:
+There are 139 tests. They cover:
 - auth, OTP and throttling
 - vendor approval and vendor isolation
 - variant rules and variant sync
@@ -348,21 +399,26 @@ There are 113 tests. They cover:
 - payments and webhook verification
 - reviews and wishlist
 - the docs pages
+- the website: every public page, sign-up with the email code, unverified sign-in, password
+  reset, rate limits, CSRF, cart and variant rules, cash on delivery checkout, cancellation,
+  wishlist, reviews, and the vendor portal (approval, product form with variants and photos,
+  other vendors' products, order steps)
 
 ## Project layout
 
 ```
 backend/
 ├── Cartora/     ← settings, root URLs (docs at /swagger/, /redoc/, /schema/)
-├── core/        ← error format, optional pagination, permissions, health check, seed_demo, test helpers
+├── core/        ← error format, filters, optional pagination, permissions, rate limits, health check, seed_demo, test helpers
 ├── users/       ← user model, email codes (otp.py), auth and account endpoints
 ├── vendors/     ← shops and admin approval
 ├── products/    ← categories, brands, attributes, products, variants (services.py), store queries (selectors.py, filters.py)
-├── cart/        ← cart and cart items
+├── cart/        ← cart, cart items and add-to-cart rules (services.py)
 ├── orders/      ← orders, checkout, cancellation and vendor status updates (services.py)
 ├── payments/    ← payments, providers (providers.py) and webhook handling (services.py)
 ├── reviews/     ← reviews and rating summary
-└── wishlist/    ← saved products
+├── wishlist/    ← saved products
+└── web/         ← the website: views/ (store, auth, shop, account, vendor, pages), forms, templates, static CSS and images
 ```
 
 Each app keeps its tests in `<app>/tests/`.

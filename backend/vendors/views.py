@@ -87,7 +87,7 @@ class AdminVendorViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, views
     serializer_class = AdminVendorSerializer
     permission_classes = [IsAdmin]
     queryset = Vendor.objects.select_related('user').order_by('-created_at')
-    filterset_fields = ['status']
+    filter_fields = ['status']
     search_fields = ['shop_name', 'user__email', 'city']
 
     @extend_schema(request=None, summary='Approve a shop')

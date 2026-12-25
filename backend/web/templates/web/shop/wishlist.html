@@ -1,0 +1,11 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Wishlist · Cartora{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='My Wishlist' back='/' %}
+{% if items %}
+  <div class="product-grid">{% for item in items %}{% with product=item.product %}{% include 'web/partials/product_card.html' %}{% endwith %}{% endfor %}</div>
+{% else %}
+  <div class="empty card">{% icon 'heart' 40 %}<h2>Your wishlist is empty</h2><p>Tap the heart on any product to save it here.</p><a class="btn btn-primary mt-24" href="{% url 'web:products' %}">Browse products</a></div>
+{% endif %}
+{% endblock %}

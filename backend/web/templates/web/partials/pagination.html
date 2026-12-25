@@ -1,0 +1,10 @@
+{% load cartora %}
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav class="pagination" aria-label="Pages">
+    {% if page_obj.has_previous %}<a href="{% query page=page_obj.previous_page_number %}" aria-label="Previous page">{% icon 'chevron-left' 16 %}</a>{% endif %}
+    {% for n in page_obj.paginator.page_range %}
+      {% if n == page_obj.number %}<span class="current" aria-current="page">{{ n }}</span>{% else %}<a href="{% query page=n %}">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}<a href="{% query page=page_obj.next_page_number %}" aria-label="Next page">{% icon 'chevron-right' 16 %}</a>{% endif %}
+  </nav>
+{% endif %}

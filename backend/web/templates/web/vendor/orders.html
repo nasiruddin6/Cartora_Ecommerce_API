@@ -1,0 +1,38 @@
+{% extends 'web/vendor/base_vendor.html' %}
+{% load cartora %}
+{% block title %}Vendor orders · Cartora{% endblock %}
+{% block vendor %}
+<h1 class="title" style="margin-bottom:20px">Orders</h1>
+<nav class="chips" aria-label="Filter by status" style="margin-bottom:20px">
+  <a class="chip {% if not status %}active{% endif %}" href="?">All</a>
+  {% for value, label in statuses %}<a class="chip {% if status == value %}active{% endif %}" href="?status={{ value }}">{{ label }}{% for k, n in counts.items %}{% if k == value %} ({{ n }}){% endif %}{% endfor %}</a>{% endfor %}
+</nav>
+{% if page_obj.object_list %}
+  <div class="stack">
+    {% for line in page_obj %}
+      <article class="card">
+        <div class="between">
+          <div><strong>{{ line.order.order_number }}</strong> <span class="tiny muted">{{ line.order.created_at|date:'M j, Y g:i A' }}</span></div>
+          <span class="status status-{{ line.status }}">{{ line.get_status_display }}</span>
+        </div>
+        <div class="grid-2 mt-16" style="gap:16px">
+          <div><p><strong>{{ line.quantity }} × {{ line.product_name }}</strong></p><p class="small muted">{% for k, v in line.variant_options.items %}{{ k }}: {{ v }} · {% endfor %}SKU {{ line.sku }} · {{ line.line_total|money }}</p>
+            <p class="small muted">Payment: <span class="status status-{{ line.order.payment_status }}">{{ line.order.get_payment_status_display }}</span></p></div>
+          <div class="small"><p>{{ line.order.full_name }} · {{ line.order.phone }}</p><p class="muted">{% if line.order.delivery_method == 'pickup' %}Pick up from your shop{% else %}{{ line.order.address_line }}, {{ line.order.city }} {{ line.order.postal_code }}{% endif %}</p>{% if line.order.notes %}<p class="muted">Note: {{ line.order.notes }}</p>{% endif %}</div>
+        </div>
+        {% if line.order.status != 'cancelled' %}
+        {% for current, nexts in steps.items %}{% if current == line.status %}
+          <form method="post" action="{% url 'web:vendor_order_update' line.pk %}" class="row-wrap mt-16">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            {% for step in nexts %}<button class="btn btn-sm {% if step == 'cancelled' %}btn-danger{% else %}btn-primary{% endif %}" name="status" value="{{ step }}">Mark {{ step }}</button>{% endfor %}
+          </form>
+        {% endif %}{% endfor %}
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  {% include 'web/partials/pagination.html' %}
+{% else %}
+  <div class="empty card">{% icon 'truck' 40 %}<h2>No orders {% if status %}with this status{% else %}yet{% endif %}</h2><p>Confirmed orders for your products show up here.</p></div>
+{% endif %}
+{% endblock %}

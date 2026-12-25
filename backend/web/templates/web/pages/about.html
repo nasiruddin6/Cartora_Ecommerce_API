@@ -1,0 +1,37 @@
+{% extends 'web/base.html' %}
+{% load static cartora %}
+{% block title %}About · Cartora{% endblock %}
+{% block content %}
+<div class="center"><h1 class="display">About Cartora</h1><p class="muted mt-8">A marketplace for independent fashion makers and the people who wear their work.</p></div>
+<section class="split mt-40" style="align-items:center">
+  <img src="{% static 'web/img/products/check-suit.webp' %}" alt="" style="border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%">
+  <div class="stack">
+    <h2 class="title">Made by people, not warehouses</h2>
+    <p style="color:#d5d2da">Cartora brings tailors, cobblers, jewelers and small labels into one place. You can browse their work, compare prices and order straight from the maker.</p>
+    <p style="color:#d5d2da">Vendors keep control of their shop: they list their own products, set their prices and sizes, and handle their own orders.</p>
+    <div class="row-wrap"><a class="btn btn-primary" href="{% url 'web:vendors' %}">Browse Vendors</a><a class="btn btn-outline" href="{% url 'web:products' %}">Shop products</a></div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="title center" style="margin-bottom:24px">How Cartora works</h2>
+  <div class="grid-3">
+    <div class="gradient-outline" style="padding:24px"><div class="row">{% icon 'store' 22 %}<span class="small muted">Step 1</span></div><h3 class="mt-16" style="font-weight:600">Shop independent makers</h3><p class="small muted mt-8">Every product is listed by the vendor who makes or sells it, so you know whose work you are buying.</p></div>
+    <div class="gradient-outline" style="padding:24px"><div class="row">{% icon 'ruler' 22 %}<span class="small muted">Step 2</span></div><h3 class="mt-16" style="font-weight:600">Pick your size</h3><p class="small muted mt-8">Choose the size and options you want; each one shows its own stock.</p></div>
+    <div class="gradient-outline" style="padding:24px"><div class="row">{% icon 'truck' 22 %}<span class="small muted">Step 3</span></div><h3 class="mt-16" style="font-weight:600">Delivery or pick up</h3><p class="small muted mt-8">Have the order delivered, or collect it from the vendor. Pay in cash when it arrives.</p></div>
+  </div>
+</section>
+<section class="section">
+  <h2 class="title center" style="margin-bottom:24px">What we care about</h2>
+  <div class="grid-3">
+    <div class="card">{% icon 'ruler' 22 %}<h3 class="mt-16" style="font-weight:600">Fit comes first</h3><p class="small muted mt-8">Sizes and stock are kept per option, so what you pick is what is available.</p></div>
+    <div class="card">{% icon 'shield' 22 %}<h3 class="mt-16" style="font-weight:600">Honest checkout</h3><p class="small muted mt-8">Prices, discounts and delivery are shown before you order. Nothing is charged behind your back.</p></div>
+    <div class="card">{% icon 'handshake' 22 %}<h3 class="mt-16" style="font-weight:600">Fair to makers</h3><p class="small muted mt-8">Vendors manage their own products and orders, and every shop is reviewed before it goes live.</p></div>
+  </div>
+</section>
+<section class="section panel center" style="padding:40px 24px">
+  {% icon 'scissors' 32 %}<h2 class="title mt-8">Sell your work on Cartora</h2>
+  <p class="muted mt-8">Open a shop, add your products and start taking orders.</p>
+  <div class="row-wrap mt-24" style="justify-content:center"><a class="btn btn-primary" href="{% url 'web:register' %}?role=vendor">Become a Vendor</a><a class="btn btn-outline" href="{% url 'web:faqs' %}">Read the FAQs</a></div>
+</section>
+<p class="center small muted section">Questions? Write to <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+{% endblock %}

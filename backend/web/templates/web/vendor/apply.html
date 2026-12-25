@@ -1,0 +1,22 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Open your shop · Cartora{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:0 auto">
+  {% include 'web/partials/page_header.html' with heading='Open your shop' back='/' %}
+  <div class="card stack">
+    <p class="muted">Tell shoppers about your shop. An admin reviews every new shop; we email you when it is approved.</p>
+    <form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+      <div class="form-grid">
+        {% include 'web/partials/field.html' with field=form.shop_name full=True %}
+        {% include 'web/partials/field.html' with field=form.description full=True %}
+        {% include 'web/partials/field.html' with field=form.logo %}
+        {% include 'web/partials/field.html' with field=form.phone %}
+        {% include 'web/partials/field.html' with field=form.address %}
+        {% include 'web/partials/field.html' with field=form.city %}
+      </div>
+      <div><button class="btn btn-primary btn-lg" type="submit">Send for review</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

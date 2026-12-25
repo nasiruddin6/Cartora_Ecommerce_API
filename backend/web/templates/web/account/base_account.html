@@ -1,0 +1,13 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block content %}
+<div class="aside-layout">
+  <nav class="side-nav" aria-label="Account">
+    <a href="{% url 'web:orders' %}" class="{% if section == 'orders' %}active{% endif %}">{% icon 'package' 18 %} My orders</a>
+    <a href="{% url 'web:wishlist' %}">{% icon 'heart' 18 %} Wishlist</a>
+    <a href="{% url 'web:profile' %}" class="{% if section == 'profile' %}active{% endif %}">{% icon 'user' 18 %} Profile &amp; security</a>
+    {% if user.role == 'vendor' %}<a href="{% url 'web:vendor_dashboard' %}">{% icon 'store' 18 %} Vendor dashboard</a>{% endif %}
+  </nav>
+  <div>{% block account %}{% endblock %}</div>
+</div>
+{% endblock %}

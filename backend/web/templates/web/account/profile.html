@@ -1,0 +1,39 @@
+{% extends 'web/account/base_account.html' %}
+{% load cartora %}
+{% block title %}Profile · Cartora{% endblock %}
+{% block account %}
+<h1 class="title" style="margin-bottom:20px">Profile &amp; Security</h1>
+<div class="stack-lg">
+  <section class="card stack">
+    <div class="row">
+      {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" style="width:64px;height:64px;border-radius:999px;object-fit:cover">{% else %}<span class="avatar" style="width:64px;height:64px;font-size:24px">{{ user.first_name|first|default:'C' }}</span>{% endif %}
+      <div><strong>{{ user.get_full_name|default:user.email }}</strong><p class="small muted">{{ user.email }} · {{ user.get_role_display }}</p></div>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+      <div class="form-grid">
+        {% include 'web/partials/field.html' with field=form.first_name %}
+        {% include 'web/partials/field.html' with field=form.last_name %}
+        {% include 'web/partials/field.html' with field=form.phone %}
+        {% include 'web/partials/field.html' with field=form.avatar %}
+      </div>
+      <p class="tiny muted">Your sign-in email cannot be changed here.</p>
+      <div><button class="btn btn-primary" type="submit">Save profile</button></div>
+    </form>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Change password</h2>
+    <form method="post" action="{% url 'web:change_password' %}" class="stack" novalidate>{% csrf_token %}
+      {% for field in password_form %}{% include 'web/partials/field.html' %}{% endfor %}
+      <div><button class="btn btn-primary" type="submit">Change password</button></div>
+    </form>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Delete account</h2>
+    <p class="small muted">This signs you out everywhere and closes your account. Your past orders are kept for the vendors' records.</p>
+    <form method="post" action="{% url 'web:delete_account' %}" class="row-wrap">{% csrf_token %}
+      <div class="field"><label for="confirm">Type DELETE to confirm</label><input id="confirm" name="confirm" autocomplete="off"></div>
+      <button class="btn btn-danger" type="submit" style="align-self:flex-end">Delete my account</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

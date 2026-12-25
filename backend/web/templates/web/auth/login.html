@@ -1,0 +1,15 @@
+{% extends 'web/auth/base_auth.html' %}
+{% block title %}Sign in · Cartora{% endblock %}
+{% block heading %}Welcome back{% endblock %}
+{% block lead %}Sign in to shop, track orders and manage your shop.{% endblock %}
+{% block form %}
+<form method="post" class="stack" novalidate>{% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:' ' }}</div>{% endif %}
+  {% include 'web/partials/field.html' with field=form.email %}
+  {% include 'web/partials/field.html' with field=form.password %}
+  <div style="text-align:right"><a class="link small" href="{% url 'web:forgot_password' %}">Forgot password?</a></div>
+  <button class="btn btn-primary btn-lg btn-block" type="submit">Sign In</button>
+  <p class="center small muted">New to Cartora? <a class="link" href="{% url 'web:register' %}">Create an account</a></p>
+</form>
+{% endblock %}

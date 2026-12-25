@@ -1,0 +1,6 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Too many tries · Cartora{% endblock %}
+{% block content %}
+<div class="empty card" style="max-width:560px;margin:40px auto">{% icon 'clock' 40 %}<h2>Too many tries</h2><p>Please wait about {{ seconds }} seconds and try again.</p><a class="btn btn-dark mt-24" href="{% url 'web:home' %}">Go home</a></div>
+{% endblock %}

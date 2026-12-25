@@ -17,7 +17,7 @@ from .serializers import (
 class OrderViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     serializer_class = OrderSerializer
     lookup_field = 'order_number'
-    filterset_fields = ['status', 'payment_status']
+    filter_fields = ['status', 'payment_status']
 
     def get_queryset(self):
         if getattr(self, 'swagger_fake_view', False):
@@ -53,7 +53,7 @@ class VendorOrderItemViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, m
     permission_classes = [IsApprovedVendor]
     serializer_class = VendorOrderItemSerializer
     http_method_names = ['get', 'patch']
-    filterset_fields = ['status', 'order__status']
+    filter_fields = ['status', 'order__status']
     search_fields = ['order__order_number', 'product_name', 'sku', 'order__full_name']
 
     def get_queryset(self):
@@ -79,5 +79,5 @@ class AdminOrderViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewse
     serializer_class = OrderSerializer
     queryset = Order.objects.prefetch_related('items__vendor', 'items__product')
     lookup_field = 'order_number'
-    filterset_fields = ['status', 'payment_status', 'delivery_method']
+    filter_fields = ['status', 'payment_status', 'delivery_method']
     search_fields = ['order_number', 'full_name', 'user__email']

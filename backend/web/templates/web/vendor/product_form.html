@@ -1,0 +1,70 @@
+{% extends 'web/vendor/base_vendor.html' %}
+{% load cartora %}
+{% block title %}{% if product %}Edit {{ product.name }}{% else %}Add product{% endif %} · Cartora{% endblock %}
+{% block vendor %}
+{% if product %}{% url 'web:vendor_product' product.pk as back %}{% else %}{% url 'web:vendor_products' as back %}{% endif %}
+{% include 'web/partials/page_header.html' with heading=product|yesno:'Edit product,Add product' back=back %}
+<form method="post" enctype="multipart/form-data" class="stack-lg" novalidate>{% csrf_token %}
+  {% if errors or form.non_field_errors %}<div class="alert alert-error"><div>{% for e in errors %}<p>{{ e }}</p>{% endfor %}{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div></div>{% endif %}
+  <section class="card stack">
+    <h2 class="subtitle">Basics</h2>
+    <div class="form-grid">
+      {% include 'web/partials/field.html' with field=form.name full=True %}
+      {% include 'web/partials/field.html' with field=form.description full=True %}
+      {% include 'web/partials/field.html' with field=form.category %}
+      {% include 'web/partials/field.html' with field=form.brand %}
+      {% include 'web/partials/field.html' with field=form.price %}
+      {% include 'web/partials/field.html' with field=form.sku %}
+      {% include 'web/partials/field.html' with field=form.stock %}
+      {% include 'web/partials/field.html' with field=form.is_active %}
+    </div>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Discount</h2>
+    <div class="form-grid">
+      {% include 'web/partials/field.html' with field=form.discount_percent %}
+      <div></div>
+      {% include 'web/partials/field.html' with field=form.discount_starts_at %}
+      {% include 'web/partials/field.html' with field=form.discount_ends_at %}
+    </div>
+    <p class="tiny muted">0 means no discount (at most 90%). Leave the dates empty to run it until you change it. A discount with an end time shows in Flash Sales.</p>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Details (attributes)</h2>
+    <p class="tiny muted">Facts about the product, such as Material: Cotton or Weight: 900 g. Leave a row empty to skip it.</p>
+    <input type="hidden" name="attr_count" value="{{ attributes|length }}">
+    {% for row in attributes %}
+      <div class="form-grid form-grid-1-2">
+        <div class="field"><label for="attr-{{ forloop.counter0 }}-name" class="{% if not forloop.first %}sr-only{% endif %}">Name</label><input id="attr-{{ forloop.counter0 }}-name" name="attr-{{ forloop.counter0 }}-name" value="{{ row.name }}" placeholder="Material" list="attribute-names"></div>
+        <div class="field"><label for="attr-{{ forloop.counter0 }}-value" class="{% if not forloop.first %}sr-only{% endif %}">Value</label><input id="attr-{{ forloop.counter0 }}-value" name="attr-{{ forloop.counter0 }}-value" value="{{ row.value }}" placeholder="Cotton"></div>
+      </div>
+    {% endfor %}
+    <datalist id="attribute-names"><option value="Material"><option value="Color"><option value="Size"><option value="Weight"><option value="Fit"><option value="Storage"></datalist>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Variants (sizes, colors and stock)</h2>
+    <p class="tiny muted">One row per option combination, written as <code>Size: M, Color: White</code>. Every row needs the same option names (up to 5). Leave the price empty to use the product price. Without variants, the Stock field above is used. Removing a row deletes that variant, or hides it if an order already uses it.</p>
+    <input type="hidden" name="variant_count" value="{{ variants|length }}">
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Options</th><th style="width:110px">Stock</th><th style="width:130px">Price ($)</th><th style="width:200px">SKU (optional)</th></tr></thead>
+      <tbody>
+        {% for row in variants %}
+          <tr>
+            <td><label class="sr-only" for="variant-{{ forloop.counter0 }}-options">Options</label><input class="input" id="variant-{{ forloop.counter0 }}-options" name="variant-{{ forloop.counter0 }}-options" value="{{ row.options }}" placeholder="Size: M, Color: White"></td>
+            <td><input class="input" type="number" min="0" name="variant-{{ forloop.counter0 }}-stock" value="{{ row.stock }}" aria-label="Stock"></td>
+            <td><input class="input" type="number" min="0.01" step="0.01" name="variant-{{ forloop.counter0 }}-price" value="{{ row.price }}" aria-label="Price"></td>
+            <td><input class="input" name="variant-{{ forloop.counter0 }}-sku" value="{{ row.sku }}" aria-label="SKU"></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="tiny muted">Need more rows? Save, then edit again: six empty rows are added each time.</p>
+  </section>
+  <section class="card stack">
+    <h2 class="subtitle">Photos</h2>
+    <div class="field"><label for="images">Add photos (JPG, PNG or WebP, up to 5 MB each, {{ max_images }} per product)</label><input id="images" type="file" name="images" accept="image/*" multiple></div>
+    {% if product and product.images.all %}<p class="tiny muted">This product has {{ product.images.count }} photo{{ product.images.count|pluralize }}. Remove photos on the product page.</p>{% endif %}
+  </section>
+  <div class="row"><button class="btn btn-primary btn-lg" type="submit">Save product</button><a class="btn btn-dark btn-lg" href="{{ back }}">Cancel</a></div>
+</form>
+{% endblock %}

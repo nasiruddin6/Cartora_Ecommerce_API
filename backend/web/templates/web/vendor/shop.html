@@ -1,0 +1,19 @@
+{% extends 'web/vendor/base_vendor.html' %}
+{% block title %}Shop settings · Cartora{% endblock %}
+{% block vendor %}
+<h1 class="title" style="margin-bottom:20px">Shop settings</h1>
+<div class="card stack">
+  <p class="small muted">Status: <span class="status status-{{ vendor.status }}">{{ vendor.get_status_display }}</span></p>
+  <form method="post" enctype="multipart/form-data" class="stack" novalidate>{% csrf_token %}
+    <div class="form-grid">
+      {% include 'web/partials/field.html' with field=form.shop_name full=True %}
+      {% include 'web/partials/field.html' with field=form.description full=True %}
+      {% include 'web/partials/field.html' with field=form.logo %}
+      {% include 'web/partials/field.html' with field=form.phone %}
+      {% include 'web/partials/field.html' with field=form.address %}
+      {% include 'web/partials/field.html' with field=form.city %}
+    </div>
+    <div><button class="btn btn-primary" type="submit">Save shop</button></div>
+  </form>
+</div>
+{% endblock %}

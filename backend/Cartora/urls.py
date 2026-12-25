@@ -23,7 +23,15 @@ urlpatterns = [
     path('api/', include('orders.urls')),
     path('api/', include('payments.urls')),
     path('api/', include('wishlist.urls')),
+    # Website
+    path('', include('web.urls')),
 ]
+
+handler404 = 'web.views.pages.not_found'
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG_TOOLBAR:
+    from debug_toolbar.toolbar import debug_toolbar_urls
+
+    urlpatterns += debug_toolbar_urls()

@@ -1,11 +1,31 @@
 # Cartora E-commerce
 
-Cartora is a multi-vendor e-commerce platform. This repository holds both parts of the project:
+Cartora is a multi-vendor e-commerce platform. The project is now written fully in Python and
+Django: one Django project in [`backend/`](backend/) serves both the website and the REST API.
 
 | Part | Stack | Folder | Status |
 | --- | --- | --- | --- |
-| Frontend | React 19, Vite, Tailwind CSS v4, React Router | [`frontend/`](frontend/) | Customer storefront, product details, custom designs, messages, profile, wallet, cart, checkout and auth screens done, on sample data |
-| Backend | Python 3.13, Django 6.1, Django REST Framework, JWT | [`backend/`](backend/) | REST API done and tested: auth with email OTP, vendors, products with variants, cart, orders, payments, reviews, wishlist, API docs |
+| Website | Django 6.1 templates, hand-written CSS, session sign-in | [`backend/web/`](backend/web/) | Store, product pages, vendors, sign-up with email code, cart, cash on delivery checkout, orders, wishlist, reviews, profile and the vendor portal work on real data |
+| REST API | Django REST Framework, JWT, drf-spectacular | [`backend/`](backend/) | Done and tested: auth with email OTP, vendors, products with variants, cart, orders, payments, reviews, wishlist, API docs |
+| Old frontend | React 19, Vite, Tailwind CSS v4 | [`frontend/`](frontend/) | The first prototype, on sample data. It is being replaced by the Django website and is kept only as a design reference until every page is moved. |
+
+## Quick start
+
+Requirements: Python 3.13 and PostgreSQL. Full steps are in
+[`backend/README.md`](backend/README.md).
+
+```bash
+cd backend
+uv venv --python 3.13 .venv && source .venv/bin/activate   # or: python3.13 -m venv .venv
+uv pip install -r requirements.txt                         # or: pip install -r requirements.txt
+cp .env.example .env                                       # then set SECRET_KEY
+createdb cartora
+python manage.py migrate
+python manage.py seed_demo                                 # optional sample shops and products
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/ for the website and http://127.0.0.1:8000/swagger/ for the API.
 
 ## Repository layout
 
@@ -13,11 +33,13 @@ Cartora is a multi-vendor e-commerce platform. This repository holds both parts 
 Cartora-Ecommerce-API/
 ├── README.md        ← this file: project overview
 ├── .gitignore       ← ignore rules for the whole repo (Node + Python)
-├── frontend/        ← React + Vite app (see frontend/README.md)
-└── backend/         ← Django REST API (see backend/README.md)
+├── backend/         ← the Django project: website (web/) and REST API (see backend/README.md)
+└── frontend/        ← old React prototype, kept as a design reference
 ```
 
-## Quick start (frontend)
+## Old React prototype
+
+The sections below describe the first React prototype. It runs on sample data only.
 
 Requirements: Node.js 20.19+ (or 22.12+) and npm.
 
@@ -237,9 +259,9 @@ and support messages are not sent.
 
 ## Backend
 
-The REST API lives in [`backend/`](backend/). Its full documentation is in
-[`backend/README.md`](backend/README.md): setup, environment variables, every endpoint, the
-payment flow and tests. The frontend does not call the API yet; it still runs on sample data.
+The Django project lives in [`backend/`](backend/). Its full documentation is in
+[`backend/README.md`](backend/README.md): the website pages, setup, environment variables,
+every API endpoint, the payment flow and tests.
 
 ### Features
 
@@ -260,27 +282,21 @@ payment flow and tests. The frontend does not call the API yet; it still runs on
 
 ### Tech stack
 
-- Python 3.13
-- Django 6.1
-- Django REST Framework
-- djangorestframework-simplejwt
-- drf-spectacular (Swagger / OpenAPI)
-- python-decouple (environment variables)
-- django-phonenumber-field
-- SQLite (default database), or PostgreSQL with `DB_ENGINE=postgres`
+Python 3.13 in a virtual environment, with these pinned packages:
 
-### Quick start (backend)
+| Package | Version |
+| --- | --- |
+| Django | 6.1.4 |
+| djangorestframework | 3.18.3 |
+| djangorestframework-simplejwt / PyJWT | 5.5.1 / 2.15.1 |
+| drf-spectacular | 0.30.0 |
+| psycopg[binary] | 3.3.9 |
+| django-phonenumber-field / phonenumbers | 9.0.0 / 9.0.45 |
+| pillow | 13.0.0 |
+| python-decouple | 3.8 |
+| django-debug-toolbar | 8.0.0 |
 
-```bash
-cd backend
-uv venv --python 3.13 .venv && source .venv/bin/activate   # or: python3.13 -m venv .venv
-uv pip install -r requirements.txt                         # or: pip install -r requirements.txt
-cp .env.example .env                                       # then set SECRET_KEY
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py seed_demo                                 # optional sample data
-python manage.py runserver
-```
+PostgreSQL is the default database; SQLite works with `DB_ENGINE=sqlite`.
 
 ### API documentation
 
@@ -290,11 +306,11 @@ python manage.py runserver
 | ReDoc | http://127.0.0.1:8000/redoc/ |
 | OpenAPI schema | http://127.0.0.1:8000/schema/ |
 
-Run the tests with `python manage.py test` (113 tests).
+Run the tests with `python manage.py test` (139 tests, website and API).
 
-### How the frontend maps to the API
+### How the old frontend maps to the Django apps
 
-The frontend route paths already follow the Django apps:
+The React route paths follow the Django apps:
 
 | Django app | Purpose | Frontend route |
 | --- | --- | --- |

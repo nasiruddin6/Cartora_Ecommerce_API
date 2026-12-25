@@ -1,0 +1,8 @@
+{% load cartora %}
+{% if messages %}
+  <div class="messages" role="status">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}">{% if message.tags == 'success' %}{% icon 'check' 18 %}{% else %}{% icon 'info' 18 %}{% endif %}<span>{{ message }}</span></div>
+    {% endfor %}
+  </div>
+{% endif %}

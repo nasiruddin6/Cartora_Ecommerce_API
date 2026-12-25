@@ -1,0 +1,121 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}{{ product.name }} · Cartora{% endblock %}
+{% block description %}{{ product.description|truncatechars:150 }}{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='View Details' back='/shop/' %}
+<div class="split">
+  <div>
+    <div class="gallery-main">
+      {% with image=product.images.all.0 %}{% if image %}<img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">{% endif %}{% endwith %}
+      {% if product.is_discount_active %}<span class="badge badge-sale">{{ product.discount_percent }}% Off</span>{% endif %}
+    </div>
+    {% if product.images.all|length > 1 %}
+      <div class="thumbs">{% for image in product.images.all %}<a href="{{ image.image.url }}" target="_blank" rel="noopener"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }} photo {{ forloop.counter }}"></a>{% endfor %}</div>
+    {% endif %}
+    <form method="post" action="{% url 'web:wishlist_toggle' product.pk %}" class="mt-24">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="btn btn-primary btn-block">{% icon 'heart' 18 %} {% if product.pk in wished %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}</button>
+    </form>
+  </div>
+
+  <div class="stack">
+    <div>
+      <h1 class="display">{{ product.name }}</h1>
+      <div class="between mt-8">
+        <a href="#reviews">{% stars summary.average summary.count %}</a>
+        {% if product.available_stock > 3 %}<span class="badge badge-stock">In Stock</span>{% elif product.available_stock > 0 %}<span class="badge badge-low">Only {{ product.available_stock }} left</span>{% else %}<span class="badge badge-out">Out of Stock</span>{% endif %}
+      </div>
+    </div>
+
+    <a class="panel vendor-card" href="{% url 'web:vendor' product.vendor.slug %}">
+      {% if product.vendor.logo %}<img src="{{ product.vendor.logo.url }}" alt="">{% else %}<span class="avatar" style="width:48px;height:48px;font-size:18px">{{ product.vendor.shop_name|first }}</span>{% endif %}
+      <div><strong>{{ product.vendor.shop_name }}</strong><p class="small muted">{{ product.vendor.description|truncatechars:120 }}</p></div>
+    </a>
+
+    <div>
+      {% if product.is_discount_active %}<span class="badge badge-sale">{% icon 'tag' 14 %} {{ product.discount_percent }}% Off</span>{% endif %}
+      <div class="row mt-8">
+        {% if product.is_discount_active %}<span class="price-old">{{ product.price|money }}</span>{% endif %}
+        <span class="price-big">{{ product.sale_price|money }}</span>
+      </div>
+      {% if product.is_discount_active and product.discount_ends_at %}<p class="small muted">Sale ends {{ product.discount_ends_at|date:'M j, g:i A' }}</p>{% endif %}
+    </div>
+
+    {% if product.description %}<div class="panel"><h2 class="panel-title">Description</h2><p class="muted" style="color:#d5d2da">{{ product.description|linebreaksbr }}</p></div>{% endif %}
+
+    {% if product.attributes.all %}
+      <div class="panel"><h2 class="panel-title">Details</h2>
+        <dl class="attr-list">{% for attribute in product.attributes.all %}<dt>{{ attribute.attribute.name }}</dt><dd>{{ attribute.value }}</dd>{% endfor %}<dt>SKU</dt><dd>{{ product.sku }}</dd></dl>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'web:cart_add' product.pk %}" class="stack">{% csrf_token %}
+      <div class="panel stack">
+        {% if variants %}
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="panel-title">Select {% for name in variants.0.options %}{{ name }}{% if not forloop.last %} / {% endif %}{% endfor %}</legend>
+            <div class="choices">
+              {% for variant in variants %}
+                <label class="choice"><input type="radio" name="variant" value="{{ variant.pk }}" required {% if variant.stock == 0 %}disabled{% endif %}>
+                  <span>{% for name, value in variant.options.items %}{{ value }}{% if not forloop.last %} / {% endif %}{% endfor %}{% if variant.price %} · {{ variant.sale_price|money }}{% endif %}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endif %}
+        <div>
+          <label class="panel-title" for="quantity" style="display:block">Quantity</label>
+          <div class="qty"><input id="quantity" type="number" name="quantity" value="1" min="1" max="99" required></div>
+        </div>
+      </div>
+      {% if product.available_stock > 0 %}
+        <div class="grid-2" style="gap:12px">
+          <button class="btn btn-gradient btn-lg" type="submit">{% icon 'bag' 18 %} Add to Cart</button>
+          <button class="btn btn-outline btn-lg" type="submit" name="buy_now" value="1">Buy Now</button>
+        </div>
+      {% else %}
+        <button class="btn btn-dark btn-lg btn-block" type="button" disabled>Out of stock</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+<section class="section" id="reviews">
+  <div class="section-head"><h2>Reviews</h2></div>
+  <div class="grid-2">
+    <div class="card stack">
+      <div class="row"><span class="price-big" style="color:#fff">{{ summary.average|floatformat:1 }}</span>{% stars summary.average summary.count %}</div>
+      <div class="rating-bars">{% for star, count, percent in bars %}<div class="rating-bar"><span>{{ star }}★</span><div class="bar"><span style="width:{{ percent }}%"></span></div><span class="muted">{{ count }}</span></div>{% endfor %}</div>
+      {% if review_form %}
+        <form method="post" action="{% url 'web:review_add' product.slug %}" class="stack mt-16">{% csrf_token %}
+          <h3 class="subtitle">Write a review</h3>
+          <div class="choices">{% for radio in review_form.rating %}<label class="choice">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div>
+          {% include 'web/partials/field.html' with field=review_form.title %}
+          {% include 'web/partials/field.html' with field=review_form.comment %}
+          <button class="btn btn-primary">Post review</button>
+        </form>
+      {% elif not user.is_authenticated %}
+        <p class="small muted"><a class="link" href="{% url 'web:login' %}?next={{ request.path|urlencode }}">Sign in</a> to write a review.</p>
+      {% endif %}
+    </div>
+    <div class="stack">
+      {% for review in reviews %}
+        <article class="review">
+          <div class="between"><strong>{{ review.title|default:review.user.first_name|default:'Cartora shopper' }}</strong>{% stars review.rating %}</div>
+          <p class="small muted">{{ review.user.first_name|default:'Cartora shopper' }} · {{ review.created_at|date:'M j, Y' }}{% if review.is_verified_purchase %} · <span style="color:#86efac">Verified purchase</span>{% endif %}</p>
+          {% if review.comment %}<p class="mt-8">{{ review.comment|linebreaksbr }}</p>{% endif %}
+        </article>
+      {% empty %}
+        <p class="muted">No reviews yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section">
+  <div class="section-head"><h2>You might like</h2><a class="view-all" href="{% url 'web:products' %}?category={{ product.category.slug }}">View All {% icon 'arrow-right' 18 %}</a></div>
+  <div class="product-grid">{% for product in related %}{% include 'web/partials/product_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% load cartora %}
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="logo brand-text" href="{% url 'web:home' %}">Cartora</a>
+      <div class="nav-links">
+        <a href="{% url 'web:vendors' %}">Vendors</a>
+        <a href="{% url 'web:products' %}">Shop</a>
+      </div>
+      <div class="nav-icons">
+        <a class="icon-btn hide-sm" href="{% url 'web:wishlist' %}" aria-label="Wishlist">{% icon 'heart' 18 %}{% if wishlist_count %}<span class="badge-count">{{ wishlist_count }}</span>{% endif %}</a>
+        <a class="icon-btn" href="{% url 'web:cart' %}" aria-label="Cart">{% icon 'bag' 18 %}{% if cart_count %}<span class="badge-count">{{ cart_count }}</span>{% endif %}</a>
+        {% if user.is_authenticated %}
+          <a class="icon-btn optional" href="{% url 'web:orders' %}" aria-label="My orders">{% icon 'grid' 18 %}</a>
+          {% if user.role == 'vendor' %}<a class="icon-btn optional" href="{% url 'web:vendor_dashboard' %}" aria-label="Vendor dashboard">{% icon 'store' 18 %}</a>{% endif %}
+          <details class="account-menu">
+            <summary class="icon-btn" aria-label="Account menu">{% icon 'user' 18 %}</summary>
+            <div class="menu-panel">
+              <div class="small muted" style="padding:8px 12px">{{ user.email }}</div>
+              <hr>
+              <a href="{% url 'web:orders' %}">{% icon 'package' 18 %} My orders</a>
+              <a href="{% url 'web:wishlist' %}">{% icon 'heart' 18 %} Wishlist</a>
+              <a href="{% url 'web:profile' %}">{% icon 'user' 18 %} Profile</a>
+              {% if user.role == 'vendor' %}<a href="{% url 'web:vendor_dashboard' %}">{% icon 'store' 18 %} Vendor dashboard</a>{% endif %}
+              {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% icon 'shield' 18 %} Admin</a>{% endif %}
+              <hr>
+              <form method="post" action="{% url 'web:logout' %}">{% csrf_token %}<button type="submit">{% icon 'logout' 18 %} Log out</button></form>
+            </div>
+          </details>
+        {% endif %}
+        <details class="nav-menu">
+          <summary class="icon-btn" aria-label="Menu">{% icon 'menu' 18 %}</summary>
+          <div class="menu-panel">
+            <a href="{% url 'web:products' %}">{% icon 'bag' 18 %} Shop</a>
+            <a href="{% url 'web:vendors' %}">{% icon 'store' 18 %} Vendors</a>
+            <a href="{% url 'web:wishlist' %}">{% icon 'heart' 18 %} Wishlist</a>
+            <a href="{% url 'web:faqs' %}">{% icon 'info' 18 %} FAQs</a>
+            {% if not user.is_authenticated %}<hr><a href="{% url 'web:register' %}">{% icon 'arrow-right' 18 %} Sign up</a>{% endif %}
+          </div>
+        </details>
+      </div>
+      {% if not user.is_authenticated %}
+        <div class="nav-auth">
+          <a class="signup" href="{% url 'web:register' %}">Sign Up {% icon 'arrow-right' 18 %}</a>
+          <a class="btn btn-primary signin" href="{% url 'web:login' %}?next={{ request.get_full_path|urlencode }}">Sign In</a>
+        </div>
+      {% endif %}
+    </nav>
+  </div>
+</header>

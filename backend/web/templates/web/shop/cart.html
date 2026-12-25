@@ -1,0 +1,46 @@
+{% extends 'web/base.html' %}
+{% load cartora %}
+{% block title %}Cart · Cartora{% endblock %}
+{% block content %}
+{% include 'web/partials/page_header.html' with heading='My Cart' back='/shop/' %}
+{% if lines %}
+<div class="split split-wide">
+  <div class="card">
+    {% for line in lines %}
+      <div class="cart-item">
+        <a href="{% url 'web:product' line.product.slug %}">{% with image=line.product.images.all.0 %}{% if image %}<img src="{{ image.image.url }}" alt="">{% else %}<span class="thumb" style="display:block;width:96px;height:96px"></span>{% endif %}{% endwith %}</a>
+        <div>
+          <a href="{% url 'web:product' line.product.slug %}"><strong>{{ line.product.name }}</strong></a>
+          <p class="small muted">{{ line.product.vendor.shop_name }}{% if line.variant %} · {% for k, v in line.variant.options.items %}{{ k }}: {{ v }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+          <p class="mt-8"><span class="price">{{ line.unit_price|money }}</span> <span class="small muted">each</span></p>
+          {% if line.quantity > line.available_stock %}<p class="error">Only {{ line.available_stock }} left. Lower the quantity to check out.</p>{% endif %}
+        </div>
+        <div class="cart-actions stack" style="justify-items:end">
+          <form method="post" action="{% url 'web:cart_update' line.pk %}" class="row">{% csrf_token %}
+            <label class="sr-only" for="qty-{{ line.pk }}">Quantity</label>
+            <div class="qty"><input id="qty-{{ line.pk }}" type="number" name="quantity" value="{{ line.quantity }}" min="1" max="99"></div>
+            <button class="btn btn-dark btn-sm">Update</button>
+          </form>
+          <div class="row"><strong>{{ line.line_total|money }}</strong>
+            <form method="post" action="{% url 'web:cart_remove' line.pk %}" class="inline-form">{% csrf_token %}<button class="icon-btn" aria-label="Remove {{ line.product.name }}">{% icon 'trash' 16 %}</button></form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <aside class="card stack">
+    <h2 class="subtitle">Order Summary</h2>
+    <div class="summary">
+      <div class="line"><span class="muted">Subtotal</span><span>{{ subtotal|money }}</span></div>
+      <div class="line"><span class="muted">Delivery</span><span>{% if shipping %}{{ shipping|money }}{% else %}Free{% endif %}</span></div>
+      <div class="line total"><span>Total</span><span>{{ subtotal|add:shipping|money }}</span></div>
+    </div>
+    <p class="tiny muted">Pick up from the vendor is free; choose it at checkout.</p>
+    <a class="btn btn-gradient btn-lg btn-block" href="{% url 'web:checkout' %}">Checkout</a>
+    <a class="btn btn-dark btn-block" href="{% url 'web:products' %}">Continue shopping</a>
+  </aside>
+</div>
+{% else %}
+  <div class="empty card">{% icon 'bag' 40 %}<h2>Your cart is empty</h2><p>Find something you love and add it here.</p><a class="btn btn-primary mt-24" href="{% url 'web:products' %}">Start shopping</a></div>
+{% endif %}
+{% endblock %}

@@ -15,7 +15,9 @@ from rest_framework.response import Response
 
 from core.permissions import IsAdminOrReadOnly, IsApprovedVendor, is_admin
 
-from .filters import ProductFilter
+from rest_framework.filters import OrderingFilter, SearchFilter
+
+from .filters import ProductFilterBackend
 from .models import MAX_IMAGES, AttributeName, Brand, Category, Product, ProductAttribute, ProductImage, ProductVariant
 from .selectors import discount_active_q, store_products, with_relations, with_stats
 from .serializers import (
@@ -122,7 +124,7 @@ class AttributeNameListView(generics.ListAPIView):
 class ProductViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
     lookup_field = 'slug'
-    filterset_class = ProductFilter
+    filter_backends = [ProductFilterBackend, SearchFilter, OrderingFilter]
     search_fields = ['name', 'description', 'brand__name', 'vendor__shop_name', 'category__name', 'sku']
     ordering_fields = ORDERING_FIELDS
     ordering = ['-created_at']
@@ -213,7 +215,7 @@ class VendorProductViewSet(viewsets.ModelViewSet):
 
     permission_classes = [IsApprovedVendor]
     serializer_class = VendorProductSerializer
-    filterset_fields = ['is_active', 'category']
+    filter_fields = ['is_active', 'category']
     search_fields = ['name', 'sku']
     ordering_fields = ORDERING_FIELDS + ['stock']
 

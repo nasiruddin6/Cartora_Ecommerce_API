@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -43,8 +44,6 @@ INSTALLED_APPS = [
     # Third party
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
-    'django_filters',
-    'corsheaders',
     'drf_spectacular',
     'phonenumber_field',
     # Cartora apps
@@ -57,18 +56,26 @@ INSTALLED_APPS = [
     'payments',
     'reviews',
     'wishlist',
+    'web',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Django Debug Toolbar: development only, never while tests run.
+DEBUG_TOOLBAR = DEBUG and config('DEBUG_TOOLBAR', default=True, cast=bool) and 'test' not in sys.argv[1:2]
+if DEBUG_TOOLBAR:
+    INSTALLED_APPS.append('debug_toolbar')
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
+    INTERNAL_IPS = ['127.0.0.1']
+    DEBUG_TOOLBAR_CONFIG = {'SHOW_COLLAPSED': True}
 
 ROOT_URLCONF = 'Cartora.urls'
 
@@ -82,6 +89,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'web.context.site',
             ],
         },
     },
@@ -93,9 +101,9 @@ WSGI_APPLICATION = 'Cartora.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-# SQLite by default. Set DB_ENGINE=postgres to use PostgreSQL; an empty DB_HOST then
-# connects through the local socket.
-if config('DB_ENGINE', default='sqlite') == 'postgres':
+# PostgreSQL by default (an empty DB_HOST connects through the local socket).
+# Set DB_ENGINE=sqlite to use a SQLite file instead.
+if config('DB_ENGINE', default='postgres') == 'postgres':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -153,6 +161,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+LOGIN_URL = 'web:login'
+LOGIN_REDIRECT_URL = 'web:home'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -179,7 +189,7 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
     'DEFAULT_FILTER_BACKENDS': [
-        'django_filters.rest_framework.DjangoFilterBackend',
+        'core.filters.FieldFilterBackend',
         'rest_framework.filters.SearchFilter',
         'rest_framework.filters.OrderingFilter',
     ],
@@ -232,8 +242,6 @@ OTP_MAX_ATTEMPTS = config('OTP_MAX_ATTEMPTS', default=5, cast=int)
 # Payments. The sandbox gateway signs its webhooks with this secret (HMAC-SHA256).
 PAYMENT_CURRENCY = config('PAYMENT_CURRENCY', default='USD')
 PAYMENT_SANDBOX_SECRET = config('PAYMENT_SANDBOX_SECRET', default='')
-
-CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:5173', cast=Csv())
 
 PHONENUMBER_DEFAULT_REGION = config('PHONENUMBER_DEFAULT_REGION', default='BD')
 

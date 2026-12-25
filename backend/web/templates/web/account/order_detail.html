@@ -1,0 +1,63 @@
+{% extends 'web/account/base_account.html' %}
+{% load cartora %}
+{% block title %}Order {{ order.order_number }} · Cartora{% endblock %}
+{% block account %}
+{% include 'web/partials/page_header.html' with heading=order.order_number back='/orders/' %}
+<div class="stack-lg">
+  <section class="card stack">
+    <div class="between">
+      <div><span class="status status-{{ order.status }}">{{ order.get_status_display }}</span> <span class="status status-{{ order.payment_status }}">{{ order.get_payment_status_display }}</span></div>
+      <span class="small muted">Placed {{ order.created_at|date:'M j, Y, g:i A' }}</span>
+    </div>
+    {% if order.status != 'cancelled' and order.status != 'pending_payment' %}
+      <div class="timeline" aria-label="Progress">{% for step, done in steps %}<span class="{% if done %}done{% endif %}" title="{{ step|capfirst }}"></span>{% endfor %}</div>
+      <div class="between tiny muted">{% for step, done in steps %}<span>{{ step|capfirst }}</span>{% endfor %}</div>
+    {% endif %}
+    {% if order.status == 'cancelled' %}<p class="small muted">Cancelled {{ order.cancelled_at|date:'M j, Y' }}{% if order.cancel_reason %}: {{ order.cancel_reason }}{% endif %}</p>{% endif %}
+    {% if order.payment_status == 'refund_pending' %}<div class="notice">This order was paid and then cancelled. A refund is pending.</div>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2 class="subtitle" style="margin-bottom:8px">Items</h2>
+    {% for item in order.items.all %}
+      <div class="cart-item">
+        {% with image=item.product.images.all.0 %}{% if image %}<img src="{{ image.image.url }}" alt="">{% else %}<span class="thumb" style="width:96px;height:96px;display:block"></span>{% endif %}{% endwith %}
+        <div>
+          {% if item.product %}<a href="{% url 'web:product' item.product.slug %}"><strong>{{ item.product_name }}</strong></a>{% else %}<strong>{{ item.product_name }}</strong>{% endif %}
+          <p class="small muted">{% for k, v in item.variant_options.items %}{{ k }}: {{ v }} · {% endfor %}{{ item.quantity }} × {{ item.unit_price|money }}</p>
+          <span class="status status-{{ item.status }} mt-8">{{ item.get_status_display }}</span>
+        </div>
+        <strong>{{ item.line_total|money }}</strong>
+      </div>
+    {% endfor %}
+  </section>
+
+  <div class="grid-2">
+    <section class="card stack">
+      <h2 class="subtitle">{% if order.delivery_method == 'pickup' %}Pick up{% else %}Delivery{% endif %}</h2>
+      <p>{{ order.full_name }}<br><span class="muted">{{ order.phone }}</span></p>
+      {% if order.delivery_method == 'delivery' %}<p class="muted">{{ order.address_line }}<br>{{ order.city }} {{ order.postal_code }}{% if order.country %}, {{ order.country }}{% endif %}</p>{% else %}<p class="muted">Collect from the vendor. They will contact you with the address.</p>{% endif %}
+      {% if order.notes %}<p class="small muted">Note: {{ order.notes }}</p>{% endif %}
+    </section>
+    <section class="card stack">
+      <h2 class="subtitle">Payment</h2>
+      <div class="summary">
+        <div class="line"><span class="muted">Subtotal</span><span>{{ order.subtotal|money }}</span></div>
+        <div class="line"><span class="muted">Delivery</span><span>{% if order.shipping_fee %}{{ order.shipping_fee|money }}{% else %}Free{% endif %}</span></div>
+        <div class="line total"><span>Total</span><span>{{ order.total|money }}</span></div>
+      </div>
+      {% if payment %}<p class="small muted">{% if payment.provider == 'cod' %}Cash on delivery{% else %}{{ payment.provider|capfirst }}{% endif %} · {{ payment.get_status_display }}</p>{% endif %}
+    </section>
+  </div>
+
+  {% if can_cancel %}
+    <section class="card stack">
+      <h2 class="subtitle">Cancel this order</h2>
+      <form method="post" action="{% url 'web:order_cancel' order.order_number %}" class="stack">{% csrf_token %}
+        <div class="field"><label for="reason">Reason (optional)</label><input id="reason" name="reason" maxlength="500"></div>
+        <button class="btn btn-danger" type="submit">Cancel order</button>
+      </form>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
