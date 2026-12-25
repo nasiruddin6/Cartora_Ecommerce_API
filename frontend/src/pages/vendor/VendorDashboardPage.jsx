@@ -1,6 +1,7 @@
 import { BadgeDollarSign, Boxes, Hourglass, PackageCheck } from 'lucide-react'
 import { generatePath, Link } from 'react-router'
 import OrderStatusSelect from '../../components/vendor-portal/OrderStatusSelect'
+import StatCard from '../../components/vendor-portal/StatCard'
 import SectionHeader from '../../components/vendor-portal/SectionHeader'
 import { smallButton, vendorCard } from '../../components/vendor-portal/styles'
 import StockBadge from '../../components/product/StockBadge'
@@ -12,20 +13,6 @@ import { formatDateTime } from '../../utils/dates'
 import { formatPrice } from '../../utils/pricing'
 
 const RECENT = 4
-
-function StatCard({ icon: Icon, value, label, tone }) {
-  return (
-    <li className="flex flex-col justify-between gap-4 rounded-xl border-l-4 border-brand bg-linear-to-br from-white/8 to-brand/15 p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-lg sm:size-11 ${tone}`}>
-          <Icon aria-hidden="true" className="size-6" />
-        </span>
-        <span className="text-xl font-semibold min-[380px]:text-2xl sm:text-3xl lg:text-[34px]">{value}</span>
-      </div>
-      <span className="text-sm text-brand-light">{label}</span>
-    </li>
-  )
-}
 
 const th = 'px-5 py-3 text-left text-sm font-medium whitespace-nowrap'
 const td = 'px-5 py-3 text-sm whitespace-nowrap'

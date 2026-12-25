@@ -70,6 +70,7 @@ export const PATHS = {
   vendorProduct: '/vendor/products/:id',
   vendorEditProduct: '/vendor/products/:id/edit',
   vendorAnalytics: '/vendor/analytics',
+  vendorAnalyticsProduct: '/vendor/analytics/:id',
   vendorMessages: '/vendor/messages',
   vendorConversation: '/vendor/messages/:id',
   vendorNotifications: '/vendor/notifications',

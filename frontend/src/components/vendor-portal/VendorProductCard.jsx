@@ -11,8 +11,8 @@ function StockTag({ stock }) {
   return <span className="bg-emerald-400/90 text-black">In stock</span>
 }
 
-/** One of the vendor's own products, linking to its details. */
-export default function VendorProductCard({ product }) {
+/** One of the vendor's own products. `to` replaces the link to its details; `rank` and `children` add analytics. */
+export default function VendorProductCard({ product, to, rank, children }) {
   const discounted = isDiscountActive(product)
 
   return (
@@ -31,6 +31,11 @@ export default function VendorProductCard({ product }) {
           <span className="absolute top-2 left-2 inline-flex items-center gap-1.5 rounded-sm bg-black/75 px-2 py-1 text-xs">
             <EyeOff aria-hidden="true" className="size-3.5" />
             Hidden
+          </span>
+        )}
+        {rank && (
+          <span className="absolute bottom-2 left-2 rounded-sm bg-linear-to-r from-brand-blue to-brand px-2 py-1 text-xs font-semibold">
+            <span className="sr-only">Rank </span>#{rank}
           </span>
         )}
         {product.mixDesign && <span className="absolute top-2 right-2 rounded-sm bg-[#4457ff] px-2 py-1 text-xs">Mix Design</span>}
@@ -54,13 +59,14 @@ export default function VendorProductCard({ product }) {
         </div>
         <h2 className="text-lg font-medium">
           <Link
-            to={generatePath(PATHS.vendorProduct, { id: product.id })}
+            to={to ?? generatePath(PATHS.vendorProduct, { id: product.id })}
             className="outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand"
           >
             {product.name}
           </Link>
         </h2>
         <p className="text-sm text-white/55">{categoryLabel(product.category)}</p>
+        {children}
       </div>
     </article>
   )

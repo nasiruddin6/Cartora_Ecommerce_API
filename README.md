@@ -147,7 +147,9 @@ Closed roles stay listed but cannot be applied to.
 | `/vendor/products/new` | Add a product: details, up to 6 photos, sizes, discount, mix and custom design options |
 | `/vendor/products/:id` | One product: photos, price, sizes, stock and details; hide, show, delete or edit it |
 | `/vendor/products/:id/edit` | Edit a product with the same form |
-| `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
+| `/vendor/analytics` | Units sold, order value, orders and returns for all time, 30 or 7 days, and the most selling products |
+| `/vendor/analytics/:id` | One product's sales: total sold, order value, returns, sold by size and recent sales |
+| `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
 
 The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
 previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
@@ -158,7 +160,8 @@ return or request keeps its reason. Changes are saved in the browser. Orders, re
 customers and messages are samples; replies, prices and problem reports are not sent to anyone yet.
 Products start from the sample shop's catalogue items. Added, edited, hidden and deleted products
 are saved in this browser only (new photos are shrunk to fit) and do not change the storefront until
-the products API is connected.
+the products API is connected. Analytics are worked out from the orders: every order placed counts as a sale,
+and items returned for a refund are taken off.
 
 **Notifications**
 
