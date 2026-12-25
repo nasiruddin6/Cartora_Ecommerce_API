@@ -17,7 +17,7 @@ const loadEvents = () => {
 export default function EventsProvider({ children }) {
   const [events, setEvents] = useState(loadEvents)
 
-  useEffect(() => writeList(EVENTS_KEY, events), [events])
+  useEffect(() => { writeList(EVENTS_KEY, events) }, [events])
 
   const update = (id, change) =>
     setEvents((current) => current.map((event) => (event.id === id ? change(event) : event)))

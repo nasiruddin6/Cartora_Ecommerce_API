@@ -31,3 +31,14 @@ export const formatEventDate = (date, time) => {
   const value = new Date(`${date}T${time || '00:00'}`)
   return Number.isNaN(value.getTime()) ? date : time ? dateTime.format(value) : eventDate.format(value)
 }
+
+/** Today's date as YYYY-MM-DD in the visitor's time zone, the format of a date input. */
+export const todayInputValue = () => {
+  const now = new Date()
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10)
+}
+
+const day = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
+
+/** Formats a YYYY-MM-DD date input value without shifting it across time zones. */
+export const formatInputDate = (value) => day.format(new Date(`${value}T00:00:00`))

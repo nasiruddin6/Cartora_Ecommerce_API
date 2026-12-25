@@ -6,9 +6,10 @@ import { smallButton, vendorCard } from '../../components/vendor-portal/styles'
 import StockBadge from '../../components/product/StockBadge'
 import { useVendor } from '../../context/vendorContext'
 import { orderTotal } from '../../data/vendorPortal'
+import { imageSrc, vendorSalePrice } from '../../data/vendorProducts'
 import { PATHS } from '../../routes/paths'
 import { formatDateTime } from '../../utils/dates'
-import { formatPrice, getSalePrice } from '../../utils/pricing'
+import { formatPrice } from '../../utils/pricing'
 
 const RECENT = 4
 
@@ -91,18 +92,18 @@ export default function VendorDashboardPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
-              {products.toReversed().slice(0, RECENT).map((product) => (
-                <tr key={product.slug}>
+              {products.slice(0, RECENT).map((product) => (
+                <tr key={product.id}>
                   <td className={td}>
                     <span className="flex items-center gap-3">
-                      <img src={product.image} alt="" className="size-9 rounded-sm bg-white object-cover" />
+                      <img src={imageSrc(product.images[0])} alt="" className="size-9 rounded-sm bg-white object-cover" />
                       {product.name}
                     </span>
                   </td>
-                  <td className={td}>{formatPrice(getSalePrice(product))}</td>
+                  <td className={td}>{formatPrice(vendorSalePrice(product))}</td>
                   <td className={td}><StockBadge stock={product.stock} /></td>
                   <td className={`${td} text-right`}>
-                    <Link to={generatePath(PATHS.product, { slug: product.slug })} aria-label={`View ${product.name}`} className={smallButton}>
+                    <Link to={generatePath(PATHS.vendorProduct, { id: product.id })} aria-label={`View ${product.name}`} className={smallButton}>
                       View Details
                     </Link>
                   </td>

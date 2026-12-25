@@ -67,6 +67,8 @@ export const PATHS = {
   vendorRequest: '/vendor/custom-requests/:id',
   vendorProducts: '/vendor/products',
   vendorAddProduct: '/vendor/products/new',
+  vendorProduct: '/vendor/products/:id',
+  vendorEditProduct: '/vendor/products/:id/edit',
   vendorAnalytics: '/vendor/analytics',
   vendorMessages: '/vendor/messages',
   vendorConversation: '/vendor/messages/:id',

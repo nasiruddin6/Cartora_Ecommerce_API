@@ -43,7 +43,7 @@ export default function AccountProvider({ children }) {
       // Storage can be full or blocked. The profile still works until the page reloads.
     }
   }, [profile])
-  useEffect(() => writeList(CARDS_KEY, cards), [cards])
+  useEffect(() => { writeList(CARDS_KEY, cards) }, [cards])
 
   const value = {
     profile,

@@ -32,7 +32,7 @@ export default function VendorRequestsPage() {
     <div>
       <h1 className="mb-5 font-heading text-3xl font-semibold">Custom Requests</h1>
       <section className={vendorCard}>
-        <ListTools filters={FILTERS} filter={filter} onFilter={(value) => params.set({ status: value })} query={query} onSearch={(value) => params.set({ q: value })} searchLabel="Search requests" />
+        <ListTools filters={FILTERS} filter={filter} onFilter={(value) => params.set({ status: value })} query={query} onSearch={(value) => params.set({ q: value })} searchLabel="Search requests" placeholder="Search request or customer" />
         <div className="overflow-x-auto">
           <table className="w-full min-w-180">
             <thead className="border-y border-white/30 bg-white/5">

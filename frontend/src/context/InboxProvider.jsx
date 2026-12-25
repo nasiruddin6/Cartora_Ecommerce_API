@@ -20,7 +20,7 @@ export default function InboxProvider({ children }) {
   const [conversations, setConversations] = useState(SAMPLE_CONVERSATIONS)
   const [designRequests, setDesignRequests] = useState(loadRequests)
 
-  useEffect(() => writeList(REQUESTS_KEY, designRequests), [designRequests])
+  useEffect(() => { writeList(REQUESTS_KEY, designRequests) }, [designRequests])
 
   const sendMessage = (vendorSlug, content) =>
     setConversations((current) => ({

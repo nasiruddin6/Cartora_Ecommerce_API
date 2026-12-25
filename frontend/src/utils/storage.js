@@ -7,10 +7,12 @@ export const readList = (key) => {
   }
 }
 
+/** Saves a list. Returns false when storage is full or blocked; the list still works until reload. */
 export const writeList = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value))
+    return true
   } catch {
-    // Storage can be full or blocked. The lists still work until the page reloads.
+    return false
   }
 }

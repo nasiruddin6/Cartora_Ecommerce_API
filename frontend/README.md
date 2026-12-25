@@ -107,6 +107,7 @@ frontend/
         ├── vendor/             ← VendorCard
         ├── vendor-portal/      ← VendorNavbar, VendorSidebar, OrderStatusSelect, CustomerAvatar, list tools,
         │                         detail cards, return and request actions, quote and reason modals
+        │                         product card, product form, image and size pickers, Toggle
         ├── vendor-signup/      ← ShowroomHours, CameraModal, hour helpers
         └── navbar/
             ├── Navbar.jsx      ← main navbar: desktop layout + hamburger button

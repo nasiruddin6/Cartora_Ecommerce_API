@@ -28,8 +28,8 @@ export default function OrdersProvider({ children }) {
   const [orders, setOrders] = useState(loadOrders)
   const [deliveries, setDeliveries] = useState(loadDeliveries)
 
-  useEffect(() => writeList(ORDERS_KEY, orders), [orders])
-  useEffect(() => writeList(DELIVERIES_KEY, deliveries), [deliveries])
+  useEffect(() => { writeList(ORDERS_KEY, orders) }, [orders])
+  useEffect(() => { writeList(DELIVERIES_KEY, deliveries) }, [deliveries])
 
   const updateOrder = (id, change) =>
     setOrders((current) => current.map((line) => (line.id === id ? change(line) : line)))

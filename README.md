@@ -143,7 +143,11 @@ Closed roles stay listed but cannot be applied to.
 | `/vendor/returns/:id` | One return: accept, or decline with a reason; mark as received; report a problem |
 | `/vendor/custom-requests` | Custom design requests: accept with a price per piece, or decline with a reason |
 | `/vendor/custom-requests/:id` | One custom request with the design details and the customer |
-| `/vendor/products`, `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
+| `/vendor/products` | The shop's products with stock, hidden and discount filters, search and pages of 12 |
+| `/vendor/products/new` | Add a product: details, up to 6 photos, sizes, discount, mix and custom design options |
+| `/vendor/products/:id` | One product: photos, price, sizes, stock and details; hide, show, delete or edit it |
+| `/vendor/products/:id/edit` | Edit a product with the same form |
+| `/vendor/analytics`, `/vendor/notifications`, `/vendor/profile` | Linked, coming next |
 
 The vendor area has its own navbar and shop navigation. Vendor sign in is not connected yet, so it
 previews the sample shop Northlane Cobblers (its products come from the catalogue) and says so at
@@ -152,6 +156,9 @@ After that the driver takes over (driver accepted, picked up, delivered), and on
 can be marked as collected by the vendor. Returns go requested, accepted, received; a declined
 return or request keeps its reason. Changes are saved in the browser. Orders, returns, requests,
 customers and messages are samples; replies, prices and problem reports are not sent to anyone yet.
+Products start from the sample shop's catalogue items. Added, edited, hidden and deleted products
+are saved in this browser only (new photos are shrunk to fit) and do not change the storefront until
+the products API is connected.
 
 **Notifications**
 

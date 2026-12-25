@@ -6,7 +6,7 @@ const controlStyle = (error) =>
     error ? 'border-danger' : 'border-white/60'
   }`
 
-/** Outlined text input, or a select when `options` is given. */
+/** Outlined text input, or a select when `options` is given (strings, or [value, label] pairs). */
 export default function FormField({ label, error, options, placeholder, icon: Icon, ...props }) {
   const id = useId()
   const errorId = `${id}-error`
@@ -26,11 +26,14 @@ export default function FormField({ label, error, options, placeholder, icon: Ic
         {options ? (
           <select {...controlProps} className={`${controlStyle(error)} cursor-pointer appearance-none pr-10 *:bg-field`}>
             <option value="">{placeholder}</option>
-            {options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
+            {options.map((option) => {
+              const [value, text] = Array.isArray(option) ? option : [option, option]
+              return (
+                <option key={value} value={value}>
+                  {text}
+                </option>
+              )
+            })}
           </select>
         ) : (
           <input

@@ -43,8 +43,8 @@ export default function ShopProvider({ children }) {
   const [cart, setCart] = useState(loadCart)
   const [wishlist, setWishlist] = useState(loadWishlist)
 
-  useEffect(() => writeList(CART_KEY, cart), [cart])
-  useEffect(() => writeList(WISHLIST_KEY, wishlist), [wishlist])
+  useEffect(() => { writeList(CART_KEY, cart) }, [cart])
+  useEffect(() => { writeList(WISHLIST_KEY, wishlist) }, [wishlist])
 
   const addToCart = (slug, { size, quantity } = {}) =>
     setCart((current) => addItem(current, { slug, size, quantity }))
